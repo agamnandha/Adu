@@ -31,7 +31,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:34px;margin:0;li
 .presets button.on{border-color:var(--ink);background:var(--ink);color:#fff}
 .custom{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:10px}
 .custom input{width:52px;border:1px solid var(--line);border-radius:5px;padding:4px;font:inherit;font-size:13px}
-.tctl{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.tctl{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .tstats{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--soft)}
 .tstats b{color:var(--ink)}
 .mins{font-size:12px;color:var(--soft);margin-left:4px}
@@ -276,7 +276,15 @@ var PRESETS={"50":{f:50,b:10,l:20},"25":{f:25,b:5,l:15}};
 var tOpen=false,TK="adu-timer",tm,actx=null,flashT=null,baseTitle=document.title;
 try{tm=JSON.parse(localStorage.getItem(TK)||"null")}catch(e){}
 if(!tm)tm={preset:"50",cf:40,cb:10,mode:"idle",end:0,left:0,run:false,topic:"",tsubj:"",count:0};
-function tSave(){try{localStorage.setItem(TK,JSON.stringify(tm))}catch(e){}}
+setTimeout(function(){staleCheck();render()},0);
+function tSave(){tm.last=Date.now();tm.day=dkey();try{localStorage.setItem(TK,JSON.stringify(tm))}catch(e){}}
+var STALE=30*60000;
+/* Start a fresh 4-session cycle when she has been away: a timer that ran out 30+ min ago,
+   30+ min idle since the last session or break, a session paused for 3+ hours, or a new day. */
+function staleCheck(){var now=Date.now(),last=tm.last||0,newDay=tm.day&&tm.day!==dkey();
+ if(tm.run&&tm.end&&now-tm.end>STALE){tm.mode="idle";tm.run=false;tm.left=0;tm.count=0;tm.topic="";tSave();return}
+ if(!tm.run&&tm.mode!=="idle"&&(now-last>3*3600000||newDay)){tm.mode="idle";tm.left=0;tm.count=0;tm.topic="";tSave();return}
+ if(tm.mode==="idle"&&tm.count&&(now-last>STALE||newDay)){tm.count=0;tm.topic="";tSave()}}
 function lens(){if(tm.preset==="c")return{f:Math.max(1,+tm.cf||25),b:Math.max(1,+tm.cb||5),l:Math.max(1,(+tm.cb||5)*2)};return PRESETS[tm.preset]}
 function remain(){if(tm.mode==="idle")return lens().f*60000;return tm.run?Math.max(0,tm.end-Date.now()):tm.left}
 function fmt(ms){var s=Math.ceil(ms/1000),m=Math.floor(s/60);s=s%60;return(m<10?"0":"")+m+":"+(s<10?"0":"")+s}
@@ -329,7 +337,8 @@ function timerHTML(){var cls=tm.mode==="focus"&&tm.run?" run":tm.mode==="brk"?" 
   if(tm.preset==="c")h+='<div class="custom">Focus <input type="number" min="1" max="180" id="cf" value="'+tm.cf+'"> min, break <input type="number" min="1" max="60" id="cb" value="'+tm.cb+'"> min</div>';
   h+='<div class="tctl">';
   if(tm.run)h+='<button class="btn alt" data-t="pause">Pause</button>';else h+='<button class="btn" data-t="start">'+(tm.mode==="idle"?"Start":"Resume")+'</button>';
-  if(tm.mode!=="idle")h+='<button class="btn alt" data-t="skip">Skip</button><button class="link" data-t="reset">Reset</button>';
+  if(tm.mode!=="idle")h+='<button class="btn alt" data-t="skip">Skip</button><button class="btn alt" data-t="new">New session</button><button class="link" data-t="reset">Quit</button>';
+  else if(tm.count)h+='<button class="link" data-t="reset">Start from session 1</button>';
   h+='</div>';
   var td=todayMins(),parts=[];Object.keys(SUBJ).forEach(function(k){if(td.o[k])parts.push(SUBJ[k].name+" "+hm(td.o[k]))});
   h+='<div class="tstats">Today: <b>'+hm(td.t)+'</b>'+(parts.length?'<br>'+esc(parts.join(", ")):"")+'<br>Streak: <b>'+streak()+' day'+(streak()===1?"":"s")+'</b></div></div>'}
@@ -359,19 +368,20 @@ function tick(){if(tm.run&&tm.end<=Date.now()){tm.run=false;if(tm.mode==="focus"
  var a=document.getElementById("tmt"),b=document.getElementById("tbig");
  if(a&&tm.mode!=="idle")a.textContent=(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" paused");if(b)b.textContent=fmt(remain());if(!windPending)applyDial()}
 setInterval(tick,1000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){var c=tm.count,m=tm.mode;staleCheck();if(c!==tm.count||m!==tm.mode)render();tick()}});
 window.addEventListener("focus",stopFlash);
 document.addEventListener("click",function(e){var b=e.target.closest("button");
  if(tOpen&&!e.target.closest(".twrap")&&!e.target.closest(".veil")){tOpen=false;render();return}
  if(!b||b.closest(".veil"))return;
  if(b.id==="tmb"){tOpen=!tOpen;stopFlash();render();return}
  if(b.dataset.pre){if(tm.mode==="idle"){tm.preset=b.dataset.pre;tSave();render()}return}
- if(b.dataset.focus){unlockAudio();tm.topic=b.dataset.focus;tm.tsubj=subj;var fresh=tm.mode!=="focus";if(fresh){startMode("focus",lens().f)}else tSave();tOpen=true;window.scrollTo(0,0);if(fresh)wind();else render();return}
+ if(b.dataset.focus){unlockAudio();tm.topic=b.dataset.focus;tm.tsubj=subj;staleCheck();var fresh=tm.mode!=="focus";if(fresh){startMode("focus",lens().f)}else tSave();tOpen=true;window.scrollTo(0,0);if(fresh)wind();else render();return}
  if(b.dataset.t){var a=b.dataset.t;unlockAudio();stopFlash();
-  if(a==="start"){if(tm.mode==="idle"){startMode("focus",lens().f);wind();return}else{tm.end=Date.now()+tm.left;tm.run=true;tSave()}}
+  if(a==="start"){staleCheck();if(tm.mode==="idle"){startMode("focus",lens().f);wind();return}else{tm.end=Date.now()+tm.left;tm.run=true;tSave()}}
   else if(a==="pause"){tm.left=remain();tm.run=false;tSave()}
   else if(a==="skip"){tm.run=false;if(tm.mode==="focus"){tm.mode="idle";tSave()}else{tm.mode="idle";tSave()}}
   else if(a==="reset"){tm.mode="idle";tm.run=false;tm.left=0;tm.topic="";tm.count=0;tSave()}
+  else if(a==="new"){tm.mode="idle";tm.run=false;tm.left=0;tm.count=0;startMode("focus",lens().f);wind();return}
   render();return}
 },true);
 document.addEventListener("change",function(e){if(e.target.id==="cf"||e.target.id==="cb"){tm[e.target.id]=Math.max(1,Math.min(180,+e.target.value||1));tSave()}});
