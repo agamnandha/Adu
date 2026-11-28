@@ -217,10 +217,10 @@ function practise(id){var t=findT(id),x=T(id),r=x.r||"";
   if(b.dataset.x==="0"){v.remove();return}
   if(b.dataset.x==="1"){if(!r){v.querySelector("p").textContent="Pick how confident you feel first.";return}
    var was=x.s;x.s=2;x.r=r;v.remove();render();
-   if(was===2){save();return}
+   var rerate=was===2;
    var u=UNITS[cur];
-   if(UNITS.every(uDone))celebrate("EVERY. SINGLE. TOPIC.","Adu finished Class 11 "+SUBJ[subj].name+". Legend.",6000);
-   else if(uDone(u))celebrate(pick(UNIT_MSGS),"All of "+u.n+", done.",5500);
+   if(!rerate&&UNITS.every(uDone))celebrate("EVERY. SINGLE. TOPIC.","Adu finished Class 11 "+SUBJ[subj].name+". Legend.",6000);
+   else if(!rerate&&uDone(u))celebrate(pick(UNIT_MSGS),"All of "+u.n+", done.",5500);
    else if(r==="weak"||r==="okay"){var sp=SOFT_REWARDS.filter(function(x){return x.img});
     if(sp.length){var q=pick(sp);reward({img:q.img,msg:q.msg||pick(SOFT_MSGS)},"Added to 'needs another look'.")}
     else cheer(pick(SOFT_MSGS),"Added to 'needs another look'.",3800)}
