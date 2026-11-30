@@ -502,6 +502,30 @@ body.night.t-blue,body.night.t-plum,body.night.t-cocoa{background-color:var(--bg
 .th .sw i{flex:1}
 body .th:hover{transform:scale(1.06);box-shadow:0 0 14px 3px var(--glow)}
 @media(max-width:760px){.thmenu{left:0;top:100%;bottom:auto}}
+
+/* ===== Update log ===== */
+.verbtn{position:relative;border:2px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;padding:6px 12px;box-shadow:2px 2px 0 var(--line)}
+.verbtn i{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:var(--weak);border:1.5px solid var(--line)}
+body .verbtn:hover{transform:scale(1.06);box-shadow:2px 2px 0 var(--line),0 0 14px 3px var(--glow)}
+.log .ver{border-top:1.5px dashed rgba(138,74,58,.35);padding:10px 0 4px}
+.log .ver:first-of-type{border-top:0}
+.log .vh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.log .vh b{font-family:"Courier Prime",monospace;font-size:16px}
+.log .vh span{font-size:11px;color:var(--soft)}
+.log .vt{font-size:13px;font-weight:700;margin:2px 0 4px}
+.log ul{margin:0 0 6px;padding-left:18px;font-size:12px;line-height:1.6}
+.log .cur{background:var(--hover);border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.log .cur .tag{display:inline-block;font-size:10px;font-weight:700;border:1.5px solid var(--line);border-radius:4px;padding:0 6px;background:var(--folder);color:#241a2e;margin-left:6px;vertical-align:middle}
+body.night .log .ver{border-top-color:rgba(242,195,173,.3)}
+
+/* ===== Terms ===== */
+.terms p{font-size:13px;line-height:1.6;margin:0 0 12px}
+.terms label{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--hover);cursor:pointer}
+.terms input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex-shrink:0}
+.sadcat{text-align:center}
+.sadcat img{width:200px;border:2px solid var(--line);border-radius:8px;display:block;margin:4px auto 12px}
+.sadcat p{font-size:14px;font-weight:700;margin:0 0 6px}
+.sadcat .hl{font-size:13px;color:var(--soft);margin-bottom:14px}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -913,7 +937,7 @@ function chromeHTML(){var path=page==="today"?"today":page==="badges"?"badges":S
 function tbName(el){var h=el.querySelector("h2,h3,h4");var t=(h?h.textContent:"window").trim().toLowerCase().replace(/^\d+\.\s*/,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(t.length>28)t=t.slice(0,28);return t+".txt"}
 function decorate(root){(root||document).querySelectorAll(".panel,.tcard,.weakbox,.card:not(.cheer),.tpanel,.celmenu,.thmenu").forEach(function(el){if(el.firstElementChild&&el.firstElementChild.classList.contains("tbar"))return;
  var nm=el.classList.contains("panel")?SUBJ[subj].name.toLowerCase().replace(/ /g,"_")+"/unit_"+(cur+1)+".txt":el.classList.contains("tpanel")?"tomato_timer.exe":el.classList.contains("celmenu")?"celebrations":el.classList.contains("thmenu")?"themes":tbName(el);
- var isM=el.classList.contains("card");el.insertAdjacentHTML("afterbegin",'<div class="tbar"><span>'+esc(nm)+'</span>'+(isM?'<button class="tbx" aria-label="Close">x</button>':'')+'</div>')})}
+ var isM=el.classList.contains("card")&&!el.classList.contains("terms");el.insertAdjacentHTML("afterbegin",'<div class="tbar"><span>'+esc(nm)+'</span>'+(isM?'<button class="tbx" aria-label="Close">x</button>':'')+'</div>')})}
 document.addEventListener("click",function(e){var x=e.target.closest(".tbx");if(!x)return;e.stopPropagation();var v=x.closest(".veil");if(!v)return;v.click();if(v.parentNode)v.remove();if(typeof holding!=="undefined"&&!document.querySelector(".veil.reward"))holding=false},true);
 
 
@@ -945,7 +969,7 @@ function sideHTML(){var h='<aside class="side"><div class="me"><div class="av">'
 function topHTML(title){var d=new Date(),n=dueList().due.length;
  return '<div class="topbar"><div><h1>'+title+'</h1><div class="dt">'+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</div></div>'
  +'<div class="tools"><div class="search"><input id="q" type="text" placeholder="Search topics" autocomplete="off" value="'+esc(qText)+'">'+IC.search+'<div class="qres" id="qres"></div></div>'
- +'<button class="ibtn" data-go="rev" title="Due for revision">'+IC.bell+(n?'<i>'+n+'</i>':'')+'</button></div></div>'}
+ +'<button class="verbtn" data-go="log" title="What is new">v'+VER+(verSeen()?'':'<i></i>')+'</button><button class="ibtn" data-go="rev" title="Due for revision">'+IC.bell+(n?'<i>'+n+'</i>':'')+'</button></div></div>'}
 function shell(title,inner){return '<div class="wrap shell">'+chromeHTML()+'<div class="app">'+sideHTML()+'<div class="mainc">'+topHTML(title)+inner+'</div></div></div>'}
 function nextSlot(){var d=new Date().getDay(),pl=((st.pl||{})[dkey()])||{},nowM=new Date().getHours()*60+new Date().getMinutes(),best=-1;
  PLAN[d].forEach(function(s,i){if(best<0&&s[3]&&!pl[i]&&slotMin(s)+s[4]>nowM)best=i});
@@ -1167,6 +1191,49 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-adv]
  else if(b.dataset.rev||b.dataset.shaky)lastSubj=subjOf(b.dataset.rev||b.dataset.shaky);
  else lastSubj=subj},true);
 function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").toUpperCase()}
+
+
+/* ---------- Update log ---------- */
+var VERSIONS=[
+["2.4","30 Nov 2026","Terms and conditions",["Terms and conditions to accept after every update","A helpline for when the boxes are left unticked"]],
+["2.3","30 Nov 2026","New stickers and themes",["Theme picker in the sidebar: Day, Night, Midnight, Plum and Cocoa","New stickers: PARTYYYYYY, GOOOOOOD JOBBBBBBB, YOU EMOTING ON [SUBJECT], COOOL DANCE, YOU PLAYING WITH [SUBJECT]","[SUBJECT] in a sticker message fills in the real subject, like CHEMISTRY","Moon in the night picture fixed for every theme","This update log"]],
+["2.2","30 Nov 2026","Better weeks, clearer nights",["This week: day-by-day bars, comparison with last week","Full-week pop-up with past weeks, best day and topics practised","Sunday reflection boxes saved for every week","Night mode text and buttons made easier to read"]],
+["2.1","30 Nov 2026","Bigger and bouncier",["Site fills the whole screen","Buttons glow and grow on hover","Calendar days and revision cards open detail pop-ups","Month arrows on the calendar","Timer moved into the sidebar","x buttons only on pop-ups, where they close them"]],
+["2.0","29 Nov 2026","The dashboard",["New layout with a sidebar: Dashboard, Subjects, Timer, Badges, Stickers","Topic search and a revision bell","Today's timeline, brief, calendar and progress rings","Sticker celebrations for plan blocks, revisions, breaks and whole days"]],
+["1.6","29 Nov 2026","Retro look",["Hand-drawn retro computer theme with window title bars","Pink sky by day, moon and stars by night"]],
+["1.5","29 Nov 2026","Today page",["Today's plan from the timetable","Due-for-revision schedule","Weekly wrap-up and 15 badges","Night mode"]],
+["1.4","28 Nov 2026","Focus timer",["Pomodoro timer with a rotating tomato dial","Full-screen timer, long breaks, minutes and streak tracking","New session and Quit buttons; cycles reset after time away"]],
+["1.3","28 Nov 2026","All five subjects",["Computer Science and English Literature added","GitHub version that saves on her device"]],
+["1.2","17 Nov 2026","More subjects",["Chemistry and Maths tabs"]],
+["1.1","17 Nov 2026","Celebrations",["Funny messages and sticker pop-ups","Celebration picker","Calm stickers for weak or okay topics"]],
+["1.0","17 Nov 2026","First version",["Physics units and topics","Not started, notes made, practised","Weak, okay or strong ratings","Progress weighted by exam marks","Backup code"]]];
+var VER=VERSIONS[0][0];
+function verSeen(){try{return localStorage.getItem("adu-ver-seen")===VER}catch(e){return true}}
+function logModal(){try{localStorage.setItem("adu-ver-seen",VER)}catch(e){}
+ var h='<div class="log"><h3>What\'s new</h3>';
+ VERSIONS.forEach(function(v,i){var items='<ul>'+v[3].map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+  if(i===0)h+='<div class="cur"><div class="vh"><b>v'+v[0]+'<span class="tag">current</span></b><span>'+v[1]+'</span></div><div class="vt">'+esc(v[2])+'</div>'+items+'</div>';
+  else h+='<div class="ver"><div class="vh"><b>v'+v[0]+'</b><span>'+v[1]+'</span></div><div class="vt">'+esc(v[2])+'</div>'+items+'</div>'});
+ var v=modal(h+'</div>',"dm");v.addEventListener("click",function(e){if(e.target===v)v.remove()});render()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go='log']");if(!b||b.closest(".veil"))return;logModal()});
+setTimeout(function(){if(document.querySelector(".veil"))return;if(!termsOk())termsModal(function(){if(!verSeen())logModal()});else if(!verSeen())logModal()},1500);
+
+
+/* ---------- Terms & conditions (shown once per version) ---------- */
+var CRY="data:image/webp;base64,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";
+function termsOk(){try{return localStorage.getItem("adu-terms")===VER}catch(e){return true}}
+function termsModal(after){
+ var h='<div class="terms"><h3>Terms and conditions</h3><p>A new version (v'+VER+') is here. Before you continue, please read and tick both boxes.</p>'
+ +'<label><input type="checkbox" id="tc1"><span>I agree to take my breaks, drink water and not skip my revisions.</span></label>'
+ +'<label><input type="checkbox" id="tc2"><span>I, Adu, promise to tell Agam whatever I need.</span></label>'
+ +'<div class="acts"><button class="btn" data-x="ok">Accept</button></div></div>';
+ var v=modal(h,"dm terms");
+ v.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.dataset.x!=="ok")return;
+  var a=v.querySelector("#tc1").checked,c=v.querySelector("#tc2").checked;v.remove();
+  if(a&&c){try{localStorage.setItem("adu-terms",VER)}catch(_){}if(after)after()}else sadModal(after)})}
+function sadModal(after){
+ var v=modal('<div class="sadcat"><h3>Uh oh</h3><img alt="Crying cat" src="'+CRY+'"><p>Please talk to 9878702703 (Adu helpline).</p><div class="hl">Both boxes need a tick to continue.</div><div class="acts" style="justify-content:center"><button class="btn" data-x="again">Try again</button></div></div>',"dm terms");
+ v.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.x==="again"){v.remove();termsModal(after)}})}
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
