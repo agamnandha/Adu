@@ -378,6 +378,12 @@ body .weakbox{margin-top:0}
 @media(max-width:980px){.dash,.sgrid{grid-template-columns:1fr}.dright{grid-template-columns:1fr}.brief{grid-template-columns:1fr}}
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:2px solid var(--line);border-radius:0;padding:8px;gap:4px}.me{display:none}.sn{margin:0;border-radius:10px;border-right:2px solid transparent;width:auto;min-width:72px}.sn.on{border-right:2px solid var(--line);margin:0;width:auto}.side .spacer{display:none}.side .celmenu{left:0;top:100%}.search input{width:190px}.bpage{grid-template-columns:repeat(2,1fr)}.wk{grid-template-columns:1fr 1fr}.wk>div:first-child{grid-column:1/-1}}
 body.night .ill{background-color:#2c2847}
+
+.sidet{position:relative}
+.side .tpanel{left:calc(100% - 4px);top:0;right:auto;z-index:8}
+.sn.run .ic{background:var(--pink)}.sn.brk .ic{background:var(--title)}
+.sn #tmt{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.side .tpanel{left:0;top:100%}.side{flex-wrap:wrap;overflow:visible!important}}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -650,7 +656,7 @@ function breakAsk(){
   if(b.dataset.b==="1"){unlockAudio();startMode("focus",lens().f);render()}})}
 function tick(){if(tm.run&&tm.end<=Date.now()){tm.run=false;if(tm.mode==="focus")focusDone();else if(tm.mode==="brk")breakDone();return}
  var a=document.getElementById("tmt"),b=document.getElementById("tbig");
- if(a&&tm.mode!=="idle")a.textContent=(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" paused");if(b)b.textContent=fmt(remain());if(!windPending)applyDial()}
+ if(a&&tm.mode!=="idle")a.textContent=(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||");if(b)b.textContent=fmt(remain());if(!windPending)applyDial()}
 setInterval(tick,1000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){var c=tm.count,m=tm.mode;staleCheck();if(c!==tm.count||m!==tm.mode)render();tick()}});
 window.addEventListener("focus",stopFlash);
@@ -810,7 +816,7 @@ function dueList(){var now=Date.now(),due=[],soon=[];allTopics().forEach(functio
  due.sort(function(a,b){return a[1].due-b[1].due});soon.sort(function(a,b){return a[1].due-b[1].due});return{due:due,soon:soon}}
 function sideHTML(){var h='<aside class="side"><div class="me"><div class="av">'+tomato(58,"focus")+'</div><b>Adu</b></div>';
  function it(pg,ic,lb){return '<button class="sn'+(page===pg?" on":"")+'" data-pg="'+pg+'"><span class="ic">'+IC[ic]+'</span>'+lb+'</button>'}
- h+=it("today","home","Dashboard")+it("subjects","book","Subjects")+'<button class="sn" data-t="fs"><span class="ic">'+IC.timer+'</span>Timer</button>'+it("badges","star","Badges");
+ h+=it("today","home","Dashboard")+it("subjects","book","Subjects")+sideTimer()+it("badges","star","Badges");
  h+='<div class="spacer"></div><div class="celwrap"><button class="sn" id="celb"><span class="ic">'+IC.smile+'</span>Stickers</button>';
  if(menuOpen){var pool=REWARDS.map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x.img}),sel=(typeof st.cel==="number"&&REWARDS[st.cel]&&REWARDS[st.cel].img)?st.cel:"random";
   h+='<div class="celmenu"><h4>Choose your celebration</h4><div class="tiles"><button class="tile'+(sel==="random"?" on":"")+'" data-cel="random"><span class="rnd">?</span><span class="cap">Random</span></button>';
@@ -819,7 +825,7 @@ function sideHTML(){var h='<aside class="side"><div class="me"><div class="av">'
 function topHTML(title){var d=new Date(),n=dueList().due.length;
  return '<div class="topbar"><div><h1>'+title+'</h1><div class="dt">'+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</div></div>'
  +'<div class="tools"><div class="search"><input id="q" type="text" placeholder="Search topics" autocomplete="off" value="'+esc(qText)+'">'+IC.search+'<div class="qres" id="qres"></div></div>'
- +'<button class="ibtn" data-go="rev" title="Due for revision">'+IC.bell+(n?'<i>'+n+'</i>':'')+'</button>'+timerHTML()+'</div></div>'}
+ +'<button class="ibtn" data-go="rev" title="Due for revision">'+IC.bell+(n?'<i>'+n+'</i>':'')+'</button></div></div>'}
 function shell(title,inner){return '<div class="wrap shell">'+chromeHTML()+'<div class="app">'+sideHTML()+'<div class="mainc">'+topHTML(title)+inner+'</div></div></div>'}
 function nextSlot(){var d=new Date().getDay(),pl=((st.pl||{})[dkey()])||{},nowM=new Date().getHours()*60+new Date().getMinutes(),best=-1;
  PLAN[d].forEach(function(s,i){if(best<0&&s[3]&&!pl[i]&&slotMin(s)+s[4]>nowM)best=i});
@@ -908,6 +914,12 @@ var DSKY="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22
 
 function softCel(big,small){var sp=SOFT_REWARDS.filter(function(x){return x.img});if(sp.length){var q=pick(sp);reward({img:q.img,msg:big},small)}else cheer(big,small,3200)}
 function markDay(){var k=dkey(),d=new Date().getDay(),pl=((st.pl||{})[k])||{},all=PLAN[d].every(function(s,i){return s[5]||pl[i]});st.dayDone=st.dayDone||{};if(all&&!st.dayDone[k]){st.dayDone[k]=1;return true}return false}
+
+
+function sideTimer(){var t=timerHTML(),k=t.indexOf("</button>")+9,panel=t.slice(k,t.length-6),running=tm.mode!=="idle";
+ var cls=tm.mode==="focus"&&tm.run?" run":tm.mode==="brk"?" brk":"";
+ var lbl=tm.mode==="idle"?"Timer":(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||");
+ return '<div class="twrap sidet"><button class="sn'+(tOpen?" on":"")+cls+'" id="tmb"><span class="ic">'+(running?tomato(30,tm.mode==="brk"?"brk":(tm.run?"focus":"")):IC.timer)+'</span><span id="tmt">'+lbl+'</span></button>'+panel+'</div>'}
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
