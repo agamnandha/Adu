@@ -190,6 +190,11 @@ body .wrap{max-width:1120px}
 .ctabs{display:flex;align-items:flex-end;padding:8px 10px 0}
 .ctab{background:var(--paper);border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:4px 14px;font-family:"Courier Prime",monospace;font-weight:700;font-size:15px;color:var(--ink);display:flex;gap:12px;align-items:center;margin-bottom:-2px;position:relative;z-index:1}
 .ctab i{font-style:normal;color:var(--soft)}
+.ctab2{background:var(--folder);margin-left:6px;cursor:pointer;font-size:13px;padding:3px 12px;z-index:0}
+body .ctab2:hover{opacity:1;transform:translateY(-1px);box-shadow:0 0 10px 2px var(--glow)}
+.ctab2.live{opacity:1;background:var(--folder)}
+.ctab2.live i{color:var(--ink)}
+.ctab2 i{font-size:11px;font-weight:400}
 .cbar{display:flex;align-items:center;gap:10px;background:var(--paper);border-top:2px solid var(--line);padding:6px 10px}
 .cbar svg{flex-shrink:0}
 .addr{flex:1;border:2px solid var(--line);border-radius:20px;padding:2px 12px;font-size:13px;color:var(--soft);background:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -565,6 +570,41 @@ body.night .log .ver{border-top-color:rgba(242,195,173,.3)}
 @media(max-width:760px){.pe th:nth-child(5),.pe td:nth-child(5){display:none}}
 body.night .evl li,body.night .pe td{border-color:rgba(242,195,173,.3)}
 .cal span.evdots{position:absolute;bottom:3px;left:0;right:0;aspect-ratio:auto;background:none;display:flex;gap:2px;justify-content:center;border:0;padding:0}
+
+/* ===== Break arcade ===== */
+.arcade{position:fixed;inset:0;z-index:11;background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2234%22%20height%3D%2234%22%3E%3Cpath%20d%3D%22M34%200H0v34%22%20fill%3D%22none%22%20stroke%3D%22%23f3cdbb%22%20stroke-width%3D%221%22/%3E%3C/svg%3E");display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.arc{background:var(--paper);border:2px solid var(--line);border-radius:12px;width:min(560px,96vw);box-shadow:4px 4px 0 var(--line)}
+.arc .tbar{margin:0;border-radius:10px 10px 0 0}
+.arcb{padding:18px 20px 20px}
+.arcb h3{font-family:"Courier Prime",monospace;font-size:22px;margin:0 0 4px}
+.arcb .sub2{font-size:12px;color:var(--soft);margin:0 0 14px}
+.gmenu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gm{border:2px solid var(--line);border-radius:10px;background:var(--hover);padding:14px 10px;text-align:center;font:inherit;color:var(--ink);cursor:pointer}
+.gm b{display:block;font-family:"Courier Prime",monospace;font-size:16px;margin:8px 0 2px}
+.gm span{font-size:11px;color:var(--soft)}
+body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
+.ghd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+.ghd b{font-family:"Courier Prime",monospace;font-size:16px}
+.garea{display:flex;justify-content:center}
+.garea canvas{border:2px solid var(--line);border-radius:10px;background:var(--hover);touch-action:none;max-width:100%}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.mc{aspect-ratio:1;border:2px solid var(--line);border-radius:10px;background:var(--title);padding:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.mc img{width:100%;height:100%;object-fit:contain;display:none}
+.mc.up img,.mc.ok img{display:block}
+.mc.up,.mc.ok{background:var(--paper)}
+.mc.ok{opacity:.55}
+.mc .q{font-family:"Courier Prime",monospace;font-weight:700;font-size:26px;color:var(--ink)}
+.mc.up .q,.mc.ok .q{display:none}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:360px}
+.wh{aspect-ratio:1;border:2px solid var(--line);border-radius:50%;background:var(--hover);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;cursor:pointer}
+.wh img{width:100%;height:100%;object-fit:contain;animation:pop .2s ease-out}
+.gover{text-align:center;padding:10px 0}
+.gover img{height:120px;margin:6px auto;display:block}
+.gover p{margin:4px 0;font-size:14px}
+.gover .best{font-family:"Courier Prime",monospace;font-weight:700;font-size:20px;color:var(--weak)}
+.gacts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.gtip{font-size:11px;color:var(--soft);text-align:center;margin-top:8px}
+body.night .arcade{background-color:var(--bg)}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -786,6 +826,7 @@ function ctlHTML(){var h='';
  if(tm.run)h+='<button class="btn alt" data-t="pause">Pause</button>';else h+='<button class="btn" data-t="start">'+(tm.mode==="idle"?"Start":"Resume")+'</button>';
  if(tm.mode!=="idle")h+='<button class="btn alt" data-t="skip">Skip</button><button class="btn alt" data-t="new">New session</button><button class="link" data-t="reset">Quit</button>';
  else if(tm.count)h+='<button class="link" data-t="reset">Start from session 1</button>';
+ if(tm.mode==="brk")h+='<button class="btn" data-play="1">Play a game</button>';
  return h}
 function fsHTML(){var sz=Math.round(Math.min(window.innerHeight*0.56,window.innerWidth*0.82,560)),tn=tm.topic?topicName(tm.topic,tm.tsubj):"";
  return '<div class="fs"><button class="link fsx" data-t="fs">Exit full screen</button>'
@@ -830,7 +871,7 @@ function askTopic(id){var x=T(id),n=topicName(id,subj);
  var v=modal('<h3>'+esc(n)+'</h3><p>How far did you get?</p><div class="acts" style="justify-content:flex-start;flex-wrap:wrap">'+(x.s===0?'<button class="btn alt" data-a="1">Notes made</button>':'')+'<button class="btn" data-a="2">Practised</button><button class="link" data-a="0">Not yet</button></div>');
  v.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===v){v.remove();holding=false;save(300);return}if(!b)return;v.remove();holding=false;
   if(b.dataset.a==="1"){x.s=1;render();save(300)}else if(b.dataset.a==="2")practise(id);else save(300)})}
-function breakDone(){tm.mode="idle";tm.run=false;tm.left=0;tSave();chime();flash("Break over!");render();
+function breakDone(){if(typeof closeArcade==="function")closeArcade();tm.mode="idle";tm.run=false;tm.left=0;tSave();chime();flash("Break over!");render();
  celebrate("Break over!","Ready for the next one?",3000);var bw=setInterval(function(){if(holding)return;clearInterval(bw);breakAsk()},150)}
 function breakAsk(){
  var v=modal('<h3>Break over</h3><p>Ready for the next one?</p><div class="acts"><button class="link" data-b="0">Later</button><button class="btn" data-b="1">Start focus</button></div>');
@@ -932,6 +973,7 @@ var BADGES=[
 ["s7","7-day streak",function(){return streak()>=7}],
 ["cycle","Full 4-session cycle",function(){return (st.cycles||0)>=1}],
 ["rev5","5 revisions",function(){return totalRev()>=5}],
+["arcade","Break champion: played all 4 games",function(){var g=st.games||{};return ["mem","catch","flap","whack"].every(function(k){return g[k]!=null})}],
 ["comeback","Weak to strong",function(){return (st.comeback||0)>=1}]];
 var bqueue=[];
 function checkBadges(){st.badges=st.badges||{};BADGES.forEach(function(b){if(!st.badges[b[0]]){var ok=false;try{ok=b[2]()}catch(e){}if(ok){st.badges[b[0]]=Date.now();bqueue.push(b[1])}}})}
@@ -972,12 +1014,12 @@ document.addEventListener("click",function(e){var b=e.target.closest("button,a[d
 var ICONS='<svg width="64" height="16" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8H2M5 4.5L2 8l3 3.5"/><path d="M18 8h8M23 4.5L26 8l-3 3.5"/><path d="M42 5a5 5 0 1 0 1 4M43 3v3h-3"/><path d="M52 8l5-4.5L62 8M54 7v6h6V7"/></svg>';
 var STAR='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="var(--folder)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 function chromeHTML(){var path=page==="today"?"today":page==="badges"?"badges":page==="plan"?"timetable":SUBJ[subj].name.toLowerCase().replace(/ /g,"-")+"/unit-"+(cur+1);
- return '<div class="chrome"><div class="ctabs"><div class="ctab">adu\'s_tracker</div></div><div class="cbar" style="color:var(--line)">'+ICONS+'<div class="addr">adu://'+esc(path)+'</div>'+STAR+'</div></div>'}
+ return '<div class="chrome"><div class="ctabs"><div class="ctab">adu\'s_tracker</div><button class="ctab ctab2" data-play="1" title="Mini games">arcade.exe</button></div><div class="cbar" style="color:var(--line)">'+ICONS+'<div class="addr">adu://'+esc(path)+'</div>'+STAR+'</div></div>'}
 function tbName(el){var h=el.querySelector("h2,h3,h4");var t=(h?h.textContent:"window").trim().toLowerCase().replace(/^\d+\.\s*/,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(t.length>28)t=t.slice(0,28);return t+".txt"}
 function decorate(root){(root||document).querySelectorAll(".panel,.tcard,.weakbox,.card:not(.cheer),.tpanel,.celmenu,.thmenu").forEach(function(el){if(el.firstElementChild&&el.firstElementChild.classList.contains("tbar"))return;
  var nm=el.classList.contains("panel")?SUBJ[subj].name.toLowerCase().replace(/ /g,"_")+"/unit_"+(cur+1)+".txt":el.classList.contains("tpanel")?"tomato_timer.exe":el.classList.contains("celmenu")?"celebrations":el.classList.contains("thmenu")?"themes":tbName(el);
  var isM=el.classList.contains("card")&&!el.classList.contains("terms");el.insertAdjacentHTML("afterbegin",'<div class="tbar"><span>'+esc(nm)+'</span>'+(isM?'<button class="tbx" aria-label="Close">x</button>':'')+'</div>')})}
-document.addEventListener("click",function(e){var x=e.target.closest(".tbx");if(!x)return;e.stopPropagation();var v=x.closest(".veil");if(!v)return;v.click();if(v.parentNode)v.remove();if(typeof holding!=="undefined"&&!document.querySelector(".veil.reward"))holding=false},true);
+document.addEventListener("click",function(e){var x=e.target.closest(".tbx");if(!x)return;var v=x.closest(".veil");if(!v)return;e.stopPropagation();v.click();if(v.parentNode)v.remove();if(typeof holding!=="undefined"&&!document.querySelector(".veil.reward"))holding=false},true);
 
 
 /* ---------- Dashboard layout ---------- */
@@ -1237,6 +1279,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["2.6","1 Dec 2026","Break arcade",["Four mini games for breaks: Sticker memory, Tomato catcher, Flappy tomato and Whack-a-sticker","An arcade.exe tab at the top of the window opens the games any time, with or without the timer","Outside an official break, free play lasts up to 30 minutes, then the arcade rests for an hour","A Play a game button also appears in the timer during breaks; during a break, the arcade closes when the break ends","High scores for each game, and a new badge for playing all four"]],
 ["2.5","30 Nov 2026","Your own calendar and timetable",["Add projects, vivas, tests and deadlines to any date, then edit them or mark them done","Coloured dots on the calendar for each one, and a list of what is coming up with countdowns","Today's events show at the top of the timeline, and the brief shows what is next","New Timetable page: change times, subjects and lengths, add or remove blocks, copy a day, or reset it"]],
 ["2.4","30 Nov 2026","Terms and conditions",["Terms and conditions to accept after every update","A helpline for when the boxes are left unticked"]],
 ["2.3","30 Nov 2026","New stickers and themes",["Theme picker in the sidebar: Day, Night, Midnight, Plum and Cocoa","New stickers: PARTYYYYYY, GOOOOOOD JOBBBBBBB, YOU EMOTING ON [SUBJECT], COOOL DANCE, YOU PLAYING WITH [SUBJECT]","[SUBJECT] in a sticker message fills in the real subject, like CHEMISTRY","Moon in the night picture fixed for every theme","This update log"]],
@@ -1346,6 +1389,101 @@ document.addEventListener("click",function(e){if(e.target.closest(".veil"))retur
  if(b.dataset.pcopy){var src=+b.dataset.pcopy,vv=modal('<h3>Copy '+DN[src]+' to...</h3><div class="pe-days">'+[1,2,3,4,5,6,0].filter(function(x){return x!==src}).map(function(x){return '<button data-to="'+x+'">'+DN[x]+'</button>'}).join("")+'</div><p class="none">This replaces that day\'s blocks.</p>',"dm");
   vv.addEventListener("click",function(ev){var bb=ev.target.closest("button");if(ev.target===vv){vv.remove();return}if(!bb||bb.dataset.to==null)return;PLAN[+bb.dataset.to]=JSON.parse(JSON.stringify(PLAN[src]));vv.remove();savePlan();render();cheer("Copied.",DN[src]+" copied to "+DN[+bb.dataset.to]+".",1800)});return}
 });
+
+
+/* ---------- Break arcade: 4 mini games ---------- */
+var arcEl=null,gLoop=null,gTimers=[];
+var GAMES=[["mem","Sticker memory","find the pairs","moves"],["catch","Tomato catcher","catch tomatoes, dodge bugs","tomatoes"],["flap","Flappy tomato","fly through the pencils","pencils"],["whack","Whack-a-sticker","30 seconds, tap fast","hits"]];
+function gcol(v){return getComputedStyle(document.body).getPropertyValue(v).trim()}
+function stopGame(){if(gLoop)cancelAnimationFrame(gLoop);gLoop=null;gTimers.forEach(function(t){clearInterval(t);clearTimeout(t)});gTimers=[];document.onkeydown=null}
+function closeArcade(){stopGame();if(arcEl){arcEl.remove();arcEl=null}}
+function arcShell(title,inner){return '<div class="arc"><div class="tbar"><span>'+title+'</span><button class="tbx" data-g="close" aria-label="Close">x</button></div><div class="arcb">'+inner+'</div></div>'}
+function bestOf(id){return (st.games||{})[id]}
+function bestTxt(id){var b=bestOf(id);if(b==null)return "no best yet";return "best: "+b+(id==="mem"?" moves":"")}
+function openArcade(){if(tm.mode!=="brk"&&!freeOk())return;
+ if(!arcEl){arcEl=document.createElement("div");arcEl.className="arcade";document.body.appendChild(arcEl);arcEl.addEventListener("click",arcClick)}
+ stopGame();var h='<h3>Break arcade</h3><p class="sub2">'+(tm.mode==="brk"?'Break left: <span id="gbl">'+fmt(remain())+'</span>. The arcade closes when your break ends.':'Free play left: <span id="gbl">'+fmt(freeLeft())+'</span>. Up to 30 minutes, then back to it.')+'</p><div class="gmenu">';
+ GAMES.forEach(function(g){h+='<button class="gm" data-g="'+g[0]+'">'+gameIcon(g[0])+'<b>'+g[1]+'</b><span>'+g[2]+' · '+bestTxt(g[0])+'</span></button>'});
+ arcEl.innerHTML=arcShell("arcade.exe",h+'</div>');
+ gTimers.push(setInterval(function(){var e=document.getElementById("gbl");if(e)e.textContent=fmt(tm.mode==="brk"?remain():freeLeft())},1000))}
+function gameIcon(id){if(id==="mem")return '<svg width="44" height="36" viewBox="0 0 44 36"><rect x="2" y="4" width="18" height="28" rx="3" fill="var(--title)" stroke="var(--line)" stroke-width="2"/><rect x="24" y="4" width="18" height="28" rx="3" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><text x="11" y="23" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="13" fill="var(--ink)">?</text><circle cx="33" cy="18" r="5" fill="var(--accent)"/></svg>';
+ if(id==="catch")return '<svg width="44" height="36" viewBox="0 0 44 36"><circle cx="22" cy="10" r="7" fill="#e2553f" stroke="var(--line)" stroke-width="1.5"/><path d="M22 3l-2-3 3 1 2-2v4z" fill="#5f8f4e"/><path d="M8 26h28l-3 8H11z" fill="var(--folder)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/></svg>';
+ if(id==="flap")return '<svg width="44" height="36" viewBox="0 0 44 36"><rect x="30" y="0" width="10" height="12" fill="#f8c98a" stroke="var(--line)" stroke-width="1.5"/><path d="M30 12h10l-5 6z" fill="#f6c0b6" stroke="var(--line)" stroke-width="1.5"/><rect x="30" y="26" width="10" height="10" fill="#f8c98a" stroke="var(--line)" stroke-width="1.5"/><circle cx="14" cy="19" r="8" fill="#e2553f" stroke="var(--line)" stroke-width="1.5"/></svg>';
+ return '<svg width="44" height="36" viewBox="0 0 44 36"><ellipse cx="22" cy="28" rx="16" ry="6" fill="var(--hover)" stroke="var(--line)" stroke-width="2"/><circle cx="22" cy="17" r="9" fill="var(--folder)" stroke="var(--line)" stroke-width="2"/><circle cx="19" cy="16" r="1.5" fill="var(--line)"/><circle cx="25" cy="16" r="1.5" fill="var(--line)"/></svg>'}
+function arcClick(e){if(e.target===arcEl){closeArcade();return}var b=e.target.closest("button");if(!b)return;var g=b.dataset.g;if(!g)return;
+ if(g==="close"){closeArcade();return}if(g==="menu"){openArcade();return}
+ if(g==="mem")playMem();else if(g==="catch")playCatch();else if(g==="flap")playFlap();else if(g==="whack")playWhack()}
+function gameOver(id,score,label,lowerBetter){stopGame();st.games=st.games||{};var old=st.games[id],best=old==null||(lowerBetter?score<old:score>old);if(best)st.games[id]=score;save(400);
+ var pool=REWARDS.filter(function(x){return x.img}),img=best&&pool.length?'<img alt="" src="'+pick(pool).img+'">':'';
+ var name=GAMES.filter(function(x){return x[0]===id})[0][1];
+ arcEl.innerHTML=arcShell(id+".exe",'<div class="gover"><h3>'+name+'</h3>'+img+(best&&old!=null?'<p class="best">NEW BEST!</p>':best?'<p class="best">First score!</p>':'')+'<p><b>'+score+'</b> '+label+'</p><p style="color:var(--soft);font-size:12px">'+bestTxt(id)+'</p><div class="gacts"><button class="btn" data-g="'+id+'">Play again</button><button class="btn alt" data-g="menu">Other games</button></div></div>')}
+function gHead(id,txt){return '<div class="ghd"><b>'+GAMES.filter(function(x){return x[0]===id})[0][1]+'</b><span id="gst">'+txt+'</span><button class="link" data-g="menu">menu</button></div>'}
+/* 1. Memory */
+function playMem(){stopGame();var pool=REWARDS.filter(function(x){return x.img}).slice();pool.sort(function(){return Math.random()-.5});var six=pool.slice(0,6),cards=six.concat(six).map(function(x,i){return{img:x.img,k:six.indexOf(x)}});cards.sort(function(){return Math.random()-.5});
+ var h=gHead("mem","0 moves")+'<div class="mgrid">'+cards.map(function(c,i){return '<button class="mc" data-mc="'+i+'"><span class="q">?</span><img alt="" src="'+c.img+'"></button>'}).join("")+'</div><p class="gtip">Tap two cards to flip them. Match all six pairs.</p>';
+ arcEl.innerHTML=arcShell("memory.exe",h);var open=[],moves=0,done=0,lock=false;
+ arcEl.querySelector(".mgrid").addEventListener("click",function(e){var b=e.target.closest(".mc");if(!b||lock||b.classList.contains("up")||b.classList.contains("ok"))return;b.classList.add("up");open.push(b);
+  if(open.length===2){moves++;document.getElementById("gst").textContent=moves+" moves";var a=cards[+open[0].dataset.mc],c=cards[+open[1].dataset.mc];
+   if(a.k===c.k){open.forEach(function(x){x.classList.remove("up");x.classList.add("ok")});open=[];done++;if(done===6)setTimeout(function(){gameOver("mem",moves,"moves",true)},500)}
+   else{lock=true;gTimers.push(setTimeout(function(){open.forEach(function(x){x.classList.remove("up")});open=[];lock=false},750))}}})}
+/* canvas helper */
+function mkCanvas(id,tip){var W=360,H=480;arcEl.innerHTML=arcShell(id+".exe",gHead(id,"0")+'<div class="garea"><canvas id="gcv" width="'+W+'" height="'+H+'"></canvas></div><p class="gtip">'+tip+'</p>');var cv=document.getElementById("gcv");return{cv:cv,ctx:cv.getContext("2d"),W:W,H:H}}
+function drawTomato(ctx,x,y,r){ctx.fillStyle="#e2553f";ctx.strokeStyle=gcol("--line");ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();ctx.fillStyle="#5f8f4e";ctx.beginPath();ctx.moveTo(x,y-r-2);ctx.lineTo(x-r*.5,y-r+3);ctx.lineTo(x+r*.5,y-r+3);ctx.closePath();ctx.fill();ctx.fillStyle="#fff";ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(x-r*.35,y-r*.3,r*.25,0,7);ctx.fill();ctx.globalAlpha=1}
+/* 2. Catcher */
+function playCatch(){stopGame();var c=mkCanvas("catch","Drag, move the mouse or use the arrow keys. Bugs and missed tomatoes cost a heart."),ctx=c.ctx,W=c.W,H=c.H,bx=W/2,bw=74,items=[],score=0,lives=3,last=0,spawn=0,speed=2,keys={};
+ function pos(e){var r=c.cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;bx=Math.max(bw/2,Math.min(W-bw/2,(p.clientX-r.left)*W/r.width))}
+ c.cv.addEventListener("mousemove",pos);c.cv.addEventListener("touchmove",function(e){e.preventDefault();pos(e)},{passive:false});c.cv.addEventListener("touchstart",pos,{passive:true});
+ document.onkeydown=function(e){keys[e.key]=1};document.onkeyup=function(e){keys[e.key]=0};
+ function step(t){if(!last)last=t;var dt=Math.min(40,t-last)/16.7;last=t;
+  if(keys.ArrowLeft)bx=Math.max(bw/2,bx-7*dt);if(keys.ArrowRight)bx=Math.min(W-bw/2,bx+7*dt);
+  spawn-=dt;if(spawn<=0){items.push({x:20+Math.random()*(W-40),y:-14,b:Math.random()<.22});spawn=Math.max(18,48-score*.8)}
+  speed=2+score*.06;
+  ctx.fillStyle=gcol("--hover");ctx.fillRect(0,0,W,H);
+  for(var i=items.length-1;i>=0;i--){var it=items[i];it.y+=speed*dt;
+   if(it.b){ctx.strokeStyle=gcol("--line");ctx.lineWidth=2;for(var l=-1;l<=1;l++){ctx.beginPath();ctx.moveTo(it.x-12,it.y+l*5);ctx.lineTo(it.x+12,it.y+l*5);ctx.stroke()}ctx.fillStyle="#3a2a24";ctx.beginPath();ctx.arc(it.x,it.y,9,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.fillRect(it.x-4,it.y-4,2,2);ctx.fillRect(it.x+2,it.y-4,2,2)}else drawTomato(ctx,it.x,it.y,12);
+   if(it.y>H-46&&it.y<H-22&&Math.abs(it.x-bx)<bw/2+6){items.splice(i,1);if(it.b)lives--;else score++;continue}
+   if(it.y>H+16){items.splice(i,1);if(!it.b)lives--}}
+  ctx.fillStyle=gcol("--folder");ctx.strokeStyle=gcol("--line");ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(bx-bw/2,H-40);ctx.lineTo(bx+bw/2,H-40);ctx.lineTo(bx+bw/2-8,H-16);ctx.lineTo(bx-bw/2+8,H-16);ctx.closePath();ctx.fill();ctx.stroke();
+  document.getElementById("gst").textContent=score+" tomatoes · "+"♥".repeat(Math.max(0,lives));
+  if(lives<=0){gameOver("catch",score,"tomatoes caught");return}gLoop=requestAnimationFrame(step)}
+ gLoop=requestAnimationFrame(step)}
+/* 3. Flappy */
+function playFlap(){stopGame();var c=mkCanvas("flap","Tap, click or press space to flap."),ctx=c.ctx,W=c.W,H=c.H,y=H/2,vy=0,pipes=[],score=0,started=false,last=0,sp=0,gap=150;
+ function flap(){started=true;vy=-6.4}
+ c.cv.addEventListener("mousedown",flap);c.cv.addEventListener("touchstart",function(e){e.preventDefault();flap()},{passive:false});
+ document.onkeydown=function(e){if(e.code==="Space"||e.key===" "||e.key==="ArrowUp"){e.preventDefault();flap()}};
+ function pencil(x,top,h,down){ctx.fillStyle="#f8c98a";ctx.strokeStyle=gcol("--line");ctx.lineWidth=2;ctx.fillRect(x,top,52,h);ctx.strokeRect(x,top,52,h);ctx.fillStyle="#f6c0b6";ctx.beginPath();if(down){ctx.moveTo(x,top+h);ctx.lineTo(x+52,top+h);ctx.lineTo(x+26,top+h+18)}else{ctx.moveTo(x,top);ctx.lineTo(x+52,top);ctx.lineTo(x+26,top-18)}ctx.closePath();ctx.fill();ctx.stroke()}
+ function step(t){if(!last)last=t;var dt=Math.min(40,t-last)/16.7;last=t;ctx.fillStyle=gcol("--hover");ctx.fillRect(0,0,W,H);
+  if(started){vy+=.36*dt;y+=vy*dt;sp-=dt;if(sp<=0){pipes.push({x:W,g:90+Math.random()*(H-gap-180),p:false});sp=95}
+   pipes.forEach(function(p){p.x-=2.3*dt;if(!p.p&&p.x+52<70){p.p=true;score++}});pipes=pipes.filter(function(p){return p.x>-60})}
+  pipes.forEach(function(p){pencil(p.x,0,p.g-18,true);pencil(p.x,p.g+gap+18,H-p.g-gap-18,false)});
+  ctx.fillStyle=gcol("--title");ctx.fillRect(0,H-14,W,14);
+  drawTomato(ctx,80,y,14);
+  if(!started){ctx.fillStyle=gcol("--ink");ctx.font="bold 18px Courier Prime, monospace";ctx.textAlign="center";ctx.fillText("Tap to start",W/2,H/2-60)}
+  document.getElementById("gst").textContent=score+" pencils";
+  var hit=y>H-28||y<-20;pipes.forEach(function(p){if(80+12>p.x&&80-12<p.x+52&&(y-12<p.g||y+12>p.g+gap))hit=true});
+  if(hit){gameOver("flap",score,"pencils passed");return}gLoop=requestAnimationFrame(step)}
+ gLoop=requestAnimationFrame(step)}
+/* 4. Whack-a-sticker */
+function playWhack(){stopGame();var pool=REWARDS.filter(function(x){return x.img}),score=0,left=30,act=-1;
+ arcEl.innerHTML=arcShell("whack.exe",gHead("whack","30s · 0 hits")+'<div class="garea"><div class="wgrid">'+[0,1,2,3,4,5,6,7,8].map(function(i){return '<button class="wh" data-wh="'+i+'"></button>'}).join("")+'</div></div><p class="gtip">Tap the stickers as they pop up.</p>');
+ var holes=arcEl.querySelectorAll(".wh");
+ function show(){holes.forEach(function(h){h.innerHTML=""});var n;do{n=Math.floor(Math.random()*9)}while(n===act);act=n;holes[n].innerHTML='<img alt="" src="'+pick(pool).img+'">'}
+ function upd(){document.getElementById("gst").textContent=left+"s · "+score+" hits"}
+ arcEl.querySelector(".wgrid").addEventListener("click",function(e){var b=e.target.closest(".wh");if(!b)return;if(+b.dataset.wh===act&&b.innerHTML){score++;b.innerHTML="";act=-1;upd()}});
+ show();gTimers.push(setInterval(function(){if(left>0)show()},Math.max(450,800)));
+ gTimers.push(setInterval(function(){left--;upd();if(left<=0)gameOver("whack",score,"hits")},1000))}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-play]");if(!b)return;openArcade()});
+/* free play outside official breaks: 30 min, then a 1 hour rest */
+var FREE=30*60000,REST=60*60000;
+document.addEventListener("keydown",function(e){if(arcEl&&e.key==="Escape")closeArcade()});
+function freeStart(){try{return +localStorage.getItem("adu-arc-free")||0}catch(e){return 0}}
+function freeLeft(){var s=freeStart();return s?Math.max(0,s+FREE-Date.now()):FREE}
+function freeOk(){var s=freeStart(),now=Date.now();if(s&&now-s<FREE)return true;
+ if(s&&now-s<FREE+REST){var m=Math.ceil((s+FREE+REST-now)/60000);cheer("The arcade is resting.","Free play comes back in "+m+" min. Or start the timer and play on your break.",3200);return false}
+ try{localStorage.setItem("adu-arc-free",String(now))}catch(e){}return true}
+setInterval(function(){if(!arcEl||tm.mode==="brk")return;if(freeLeft()<=0){closeArcade();cheer("Time's up!","30 minutes of games done. Back to it, Adu.",4000)}},1000);
+
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
