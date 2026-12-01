@@ -605,6 +605,27 @@ body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
 .gacts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .gtip{font-size:11px;color:var(--soft);text-align:center;margin-top:8px}
 body.night .arcade{background-color:var(--bg)}
+/* ===== v2.7 tasks ===== */
+#tdcard{margin-top:16px}
+.pe-mode{border-bottom:1px dashed var(--line);padding-bottom:12px}
+.pe-date{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--soft)}
+.pe-date input{font:inherit;font-size:13px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:5px 8px}
+.pe-lbl{font-size:12px;color:var(--soft);align-self:center}
+.tdf{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.tdf input[type=text],.tdf input[type=time]{font:inherit;font-size:13px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:6px 8px}
+.tdf input[type=text]{flex:1;min-width:140px}
+.tdf label{font-size:12px;display:flex;align-items:center;gap:4px;color:var(--soft)}
+.tdl{list-style:none;margin:0;padding:0}
+.tdl li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tdl li:last-child{border-bottom:0}
+.tdc{width:20px;height:20px;border:2px solid var(--line);border-radius:5px;background:var(--paper);flex:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:700;font-size:13px}
+.tdl li.done .tdc{background:var(--folder)}
+.tdl li.done .tdt{text-decoration:line-through;color:var(--soft)}
+.tdt{flex:1}
+.tdtm{font-family:"Courier Prime",monospace;font-weight:700;font-size:12px;min-width:44px}
+.tdg{font-size:10px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--soft)}
+.tdx{background:none;border:0;font:inherit;font-size:11px;color:var(--soft);text-decoration:underline;cursor:pointer;padding:0}
+
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -827,6 +848,7 @@ function ctlHTML(){var h='';
  if(tm.mode!=="idle")h+='<button class="btn alt" data-t="skip">Skip</button><button class="btn alt" data-t="new">New session</button><button class="link" data-t="reset">Quit</button>';
  else if(tm.count)h+='<button class="link" data-t="reset">Start from session 1</button>';
  if(tm.mode==="brk")h+='<button class="btn" data-play="1">Play a game</button>';
+ h+='<button class="btn alt" data-pop="1" title="Keep the timer on screen when you switch tabs">Pop out</button>';
  return h}
 function fsHTML(){var sz=Math.round(Math.min(window.innerHeight*0.56,window.innerWidth*0.82,560)),tn=tm.topic?topicName(tm.topic,tm.tsubj):"";
  return '<div class="fs"><button class="link fsx" data-t="fs">Exit full screen</button>'
@@ -879,7 +901,8 @@ function breakAsk(){
   if(b.dataset.b==="1"){unlockAudio();startMode("focus",lens().f);render()}})}
 function tick(){if(tm.run&&tm.end<=Date.now()){tm.run=false;if(tm.mode==="focus")focusDone();else if(tm.mode==="brk")breakDone();return}
  var a=document.getElementById("tmt"),b=document.getElementById("tbig");
- if(a&&tm.mode!=="idle")a.textContent=(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||");if(b)b.textContent=fmt(remain());if(!windPending)applyDial()}
+ if(a&&tm.mode!=="idle")a.textContent=(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||");if(b)b.textContent=fmt(remain());if(!windPending)applyDial();
+ if(typeof flashT!=="undefined"&&!flashT&&typeof baseTitle==="string")document.title=tm.mode==="idle"?baseTitle:(tm.mode==="brk"?"Break ":"Focus ")+fmt(remain())+(tm.run?"":" (paused)")+" · "+baseTitle}
 setInterval(tick,1000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden){var c=tm.count,m=tm.mode;staleCheck();if(c!==tm.count||m!==tm.mode)render();tick()}});
 window.addEventListener("focus",stopFlash);
@@ -1094,7 +1117,7 @@ function weekHTML(){var w=weekStats(),goal=0;[0,1,2,3,4,5,6].forEach(function(d)
  var top="",mx=0;for(var k in w.per)if(w.per[k]>mx){mx=w.per[k];top=SUBJ[k]?SUBJ[k].name:""}
  var h='<div class="tcard wide" id="wrap"><h2>This week</h2><div class="wk"><div><p><b>'+hm(w.tot)+'</b> focused out of a '+hm(goal)+' plan. <b>'+w.pr+'</b> topic'+(w.pr===1?"":"s")+' practised, <b>'+w.rv+'</b> revision'+(w.rv===1?"":"s")+', '+streak()+'-day streak.</p><p style="color:var(--soft)">'+(top?"Most time on "+esc(top)+". ":"")+'Read this in your Sunday 7:30 review.</p></div>';
  h+=ring(w.tot/Math.max(1,goal),"var(--done)","weekly goal")+ring(all/tw,"var(--accent)","whole syllabus")+'</div></div>';return h}
-function dashHTML(){return '<div class="dash"><div>'+timelineHTML()+'</div><div class="dright">'+briefHTML()+calHTML()+eventsCardHTML()+revCardsHTML()+weekHTML()+'</div></div>'}
+function dashHTML(){return '<div class="dash"><div>'+timelineHTML()+todoHTML()+'</div><div class="dright">'+briefHTML()+calHTML()+eventsCardHTML()+revCardsHTML()+weekHTML()+'</div></div>'}
 function subjectsHTML(){var u=UNITS[cur],a=topics(u),o=Math.round(overall()*100),h='<div class="tabs subtabs">';
  Object.keys(SUBJ).forEach(function(k){h+='<button class="tab'+(k===subj?" on":"")+'" data-s="'+k+'">'+SUBJ[k].name+'</button>'});h+='</div><div class="sgrid"><div>';
  h+='<div class="tcard"><h2>units</h2><div class="overall" style="margin-bottom:12px"><div class="num">'+o+'%</div><div class="lbl">of '+SUBJ[subj].name+(subj==="s"||subj==="e"?", by topics done":", weighted by exam marks")+'</div><div class="bar"><i style="width:'+o+'%"></i></div></div><ul class="units">';
@@ -1165,7 +1188,7 @@ function dayModal(y,m,dd){var d=new Date(y,m,dd),k=dkey(d),today=new Date();toda
  var s0=d.getTime(),s1=s0+DAY,pr=[],bd=[];
  for(var id in (st.pd||{}))if(st.pd[id]>=s0&&st.pd[id]<s1){var mt=topicMeta(id);if(mt)pr.push(mt)}
  for(var b in (st.badges||{}))if(st.badges[b]>=s0&&st.badges[b]<s1){BADGES.forEach(function(x){if(x[0]===b)bd.push(x[1])})}
- var rv=(st.revlog||{})[k]||0,pl=((st.pl||{})[k])||{},plan=PLAN[d.getDay()];
+ var rv=(st.revlog||{})[k]||0,pl=((st.pl||{})[k])||{},plan=planOn(d);
  var h='<h3>'+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</h3>';
  if(!fut){h+='<div class="tmrow"><span>'+hm(tot)+' focused</span><span>'+pr.length+' practised</span><span>'+rv+' revision'+(rv===1?"":"s")+'</span></div>';
   h+='<h4>Focus time</h4>';var any=false;h+='<ul class="dl">';Object.keys(SUBJ).forEach(function(sk){if(o[sk]){any=true;h+='<li>'+SUBJ[sk].name+'<span>'+hm(o[sk])+'</span></li>'}});h+='</ul>';if(!any)h=h.replace('<ul class="dl"></ul>','<p class="none">No focus sessions logged.</p>');
@@ -1214,7 +1237,7 @@ document.addEventListener("click",function(e){if(e.target.closest(".veil"))retur
 function wStart(off){var d=new Date(weekStart());d.setDate(d.getDate()+off*7);return d}
 function weekData(off){var ws=wStart(off),L=st.log||{},days=[],per={},tot=0,pr=[],rv=0,tick=0,plan=0,R=st.revlog||{},bd=[];
  for(var i=0;i<7;i++){var d=new Date(ws);d.setDate(d.getDate()+i);var k=dkey(d),o=L[k]||{},t=0;for(var s in o){t+=o[s];per[s]=(per[s]||0)+o[s]}days.push({d:d,t:t});tot+=t;rv+=R[k]||0;
-  var pl=((st.pl||{})[k])||{};PLAN[d.getDay()].forEach(function(sl,j){if(!sl[5]&&sl[3]){plan++;if(pl[j])tick++}})}
+  var pl=((st.pl||{})[k])||{};planOn(d).forEach(function(sl,j){if(!sl[5]&&sl[3]){plan++;if(pl[j])tick++}})}
  var s0=ws.getTime(),e=new Date(ws);e.setDate(e.getDate()+7);var s1=e.getTime();
  for(var id in (st.pd||{}))if(st.pd[id]>=s0&&st.pd[id]<s1){var mt=topicMeta(id);if(mt)pr.push(mt)}
  for(var b in (st.badges||{}))if(st.badges[b]>=s0&&st.badges[b]<s1)BADGES.forEach(function(x){if(x[0]===b)bd.push(x[1])});
@@ -1279,6 +1302,8 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["2.8","1 Dec 2026","One-off timetable changes",["Edit your timetable has two modes: Every week, or One date only","One date only changes just that day, so a meeting next Monday does not show up every Monday","Dates with changes are listed so you can open or undo them"]],
+["2.7","1 Dec 2026","Pop-out timer and daily tasks",["Pop out button in the timer: a small floating timer that stays on screen when you switch tabs or apps, with pause and resume","The browser tab title now shows the time left","Today's tasks on the dashboard: add meetings or anything else with an optional time, tick them off, or set them to repeat every day","Unfinished one-off tasks carry over to the next day"]],
 ["2.6","1 Dec 2026","Break arcade",["Four mini games for breaks: Sticker memory, Tomato catcher, Flappy tomato and Whack-a-sticker","An arcade.exe tab at the top of the window opens the games any time, with or without the timer","Outside an official break, free play lasts up to 30 minutes, then the arcade rests for an hour","A Play a game button also appears in the timer during breaks; during a break, the arcade closes when the break ends","High scores for each game, and a new badge for playing all four"]],
 ["2.5","30 Nov 2026","Your own calendar and timetable",["Add projects, vivas, tests and deadlines to any date, then edit them or mark them done","Coloured dots on the calendar for each one, and a list of what is coming up with countdowns","Today's events show at the top of the timeline, and the brief shows what is next","New Timetable page: change times, subjects and lengths, add or remove blocks, copy a day, or reset it"]],
 ["2.4","30 Nov 2026","Terms and conditions",["Terms and conditions to accept after every update","A helpline for when the boxes are left unticked"]],
@@ -1362,32 +1387,45 @@ function eventModal(e,iso){var isNew=!e;e=e||{id:"e"+Date.now(),title:"",type:"p
 var DEF_PLAN=JSON.parse(JSON.stringify(PLAN));
 if(st.plan){PLAN=st.plan;[0,1,2,3,4,5,6].forEach(function(d){if(!PLAN[d])PLAN[d]=JSON.parse(JSON.stringify(DEF_PLAN[d]))})}
 var peDay=1;
+/* one-date changes: st.over[YYYY-MM-DD] replaces that weekday for that date only */
+var BASE=PLAN,peDate="";
+function cloneD(a){return JSON.parse(JSON.stringify(a))}
+function wkDate(k){var t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+((k-t.getDay()+7)%7));return isoOf(t)}
+function planOn(d){var o=(st.over||{})[isoOf(d)];return o||BASE[d.getDay()]}
+PLAN=new Proxy(BASE,{get:function(t,k){if(typeof k==="string"&&/^[0-6]$/.test(k)){var o=(st.over||{})[wkDate(+k)];if(o)return o}return t[k]}});
+function EP(d,w){if(peDate){st.over=st.over||{};if(w&&!st.over[peDate])st.over[peDate]=cloneD(BASE[d]);return st.over[peDate]||BASE[d]}return BASE[d]}
+function peLabel(k){return fdate(new Date(k+"T00:00").getTime())}
 function to24(s){var m=slotMin([s]);return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
 function from24(v){var p=v.split(":"),h=+p[0],mi=p[1],ap=h>=12?"pm":"am",h12=h%12||12;return h12+":"+mi+" "+ap}
-function sortDay(d){PLAN[d].sort(function(a,b){return slotMin(a)-slotMin(b)})}
-function savePlan(){st.plan=PLAN;save(600)}
-function planEditorHTML(){var h='<div class="tcard"><h2>Edit your timetable</h2><div class="meta">Change times, subjects and lengths, add or remove blocks. Changes save as you go.</div><div class="pe-days">';
- [1,2,3,4,5,6,0].forEach(function(d){h+='<button data-peday="'+d+'" class="'+(d===peDay?"on":"")+'">'+DN[d]+'</button>'});h+='</div>';
+function sortDay(d){EP(d,1).sort(function(a,b){return slotMin(a)-slotMin(b)})}
+function savePlan(){st.plan=BASE;save(600)}
+function planEditorHTML(){var h='<div class="tcard"><h2>Edit your timetable</h2><div class="meta">Change times, subjects and lengths, add or remove blocks. Changes save as you go.</div><div class="pe-days pe-mode"><button data-pemode="week" class="'+(peDate?"":"on")+'">Every week</button><button data-pemode="date" class="'+(peDate?"on":"")+'">One date only</button></div>';
+ if(!peDate){h+='<div class="pe-days">';[1,2,3,4,5,6,0].forEach(function(d){h+='<button data-peday="'+d+'" class="'+(d===peDay?"on":"")+'">'+DN[d]+'</button>'});h+='</div>'}
+ else{var wd=DN[new Date(peDate+"T00:00").getDay()],ch=st.over&&st.over[peDate];h+='<div class="pe-date"><input type="date" id="pedate" value="'+peDate+'" min="'+isoOf(new Date())+'"><span>'+(ch?'Changed for '+peLabel(peDate)+' only. Every other '+wd+' stays the same.':'This is the usual '+wd+'. Anything you change here only applies to '+peLabel(peDate)+'.')+'</span></div>';
+  var od=Object.keys(st.over||{}).filter(function(k){return k>=isoOf(new Date())}).sort();if(od.length)h+='<div class="pe-days"><span class="pe-lbl">Dates with changes:</span>'+od.map(function(k){return '<button data-pedate="'+k+'" class="'+(k===peDate?"on":"")+'">'+peLabel(k)+'</button>'}).join("")+'</div>'}
  h+='<table class="pe"><tr><th>Start</th><th>What</th><th>Subject</th><th>Minutes</th><th>Class</th><th></th></tr>';
- PLAN[peDay].forEach(function(s,i){var k=peDay+"|"+i;
+ EP(peDay).forEach(function(s,i){var k=peDay+"|"+i;
   h+='<tr><td><input type="time" data-pe="t|'+k+'" value="'+to24(s[0])+'"></td><td><input type="text" data-pe="l|'+k+'" value="'+esc(s[2])+'" maxlength="60"></td>';
   h+='<td><select data-pe="s|'+k+'"><option value="">None</option>'+Object.keys(SUBJ).map(function(x){return '<option value="'+x+'"'+(x===s[3]?" selected":"")+'>'+SUBJ[x].name+'</option>'}).join("")+'</select></td>';
   h+='<td><input type="number" min="5" max="300" step="5" data-pe="m|'+k+'" value="'+s[4]+'"></td><td><input type="checkbox" data-pe="c|'+k+'"'+(s[5]?" checked":"")+'></td><td><button class="del" data-pdel="'+k+'" title="Remove">x</button></td></tr>'});
- h+='</table><div class="pe-acts"><button class="btn" data-padd="'+peDay+'">Add block</button><button class="btn alt" data-pcopy="'+peDay+'">Copy this day to...</button><button class="link" data-preset="'+peDay+'">Reset '+DN[peDay]+' to the original</button></div>';
+ h+='</table><div class="pe-acts"><button class="btn" data-padd="'+peDay+'">Add block</button>'+(peDate?(st.over&&st.over[peDate]?'<button class="link" data-pundo="1">Undo changes for this date</button>':''):'<button class="btn alt" data-pcopy="'+peDay+'">Copy this day to...</button><button class="link" data-preset="'+peDay+'">Reset '+DN[peDay]+' to the original</button>')+'</div>';
  h+='<div class="pe-note">Blocks with a subject get a Focus button and count towards that subject. Tick Class for lessons you attend, so they show as classes, not study.</div></div>';
  return '<div style="max-width:980px">'+h+'</div>'}
-document.addEventListener("change",function(e){var a=e.target.dataset&&e.target.dataset.pe;if(!a)return;var q=a.split("|"),d=+q[1],i=+q[2],s=PLAN[d][i];if(!s)return;
+document.addEventListener("change",function(e){if(e.target.id==="pedate"){if(e.target.value){peDate=e.target.value;peDay=new Date(peDate+"T00:00").getDay();render()}return}var a=e.target.dataset&&e.target.dataset.pe;if(!a)return;var q=a.split("|"),d=+q[1],i=+q[2],s=EP(d,1)[i];if(!s)return;
  if(q[0]==="t"&&e.target.value){s[0]=from24(e.target.value);sortDay(d)}else if(q[0]==="l")s[2]=e.target.value.trim()||"Study";else if(q[0]==="s")s[3]=e.target.value||null;else if(q[0]==="m")s[4]=Math.max(5,Math.min(300,+e.target.value||30));else if(q[0]==="c")s[5]=e.target.checked?1:0;
  savePlan();render()});
 document.addEventListener("click",function(e){if(e.target.closest(".veil"))return;var b=e.target.closest("button");if(!b)return;
  if(b.dataset.ev){eventModal(findEv(b.dataset.ev));return}
  if(b.dataset.evadd!=null){eventModal(null,b.dataset.evadd||null);return}
  if(b.dataset.peday){peDay=+b.dataset.peday;render();return}
- if(b.dataset.padd){var d=+b.dataset.padd,last=PLAN[d][PLAN[d].length-1],m=last?Math.min(23*60,slotMin(last)+last[4]+10):18*60;PLAN[d].push([from24(("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)),0,"New block","p",45]);sortDay(d);savePlan();render();return}
- if(b.dataset.pdel){var q=b.dataset.pdel.split("|");PLAN[+q[0]].splice(+q[1],1);savePlan();render();return}
- if(b.dataset.preset){var d2=+b.dataset.preset;PLAN[d2]=JSON.parse(JSON.stringify(DEF_PLAN[d2]));savePlan();render();cheer("Reset.",DN[d2]+" is back to the original plan.",1800);return}
+ if(b.dataset.pemode){if(b.dataset.pemode==="date"){if(!peDate)peDate=isoOf(new Date());peDay=new Date(peDate+"T00:00").getDay()}else peDate="";render();return}
+ if(b.dataset.pedate){peDate=b.dataset.pedate;peDay=new Date(peDate+"T00:00").getDay();render();return}
+ if(b.dataset.pundo){if(st.over)delete st.over[peDate];savePlan();render();cheer("Undone.",peLabel(peDate)+" is back to the usual plan.",1800);return}
+ if(b.dataset.padd){var d=+b.dataset.padd,last=EP(d,1)[EP(d,1).length-1],m=last?Math.min(23*60,slotMin(last)+last[4]+10):18*60;EP(d,1).push([from24(("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)),0,"New block",peDate?null:"p",45]);sortDay(d);savePlan();render();return}
+ if(b.dataset.pdel){var q=b.dataset.pdel.split("|");EP(+q[0],1).splice(+q[1],1);savePlan();render();return}
+ if(b.dataset.preset){var d2=+b.dataset.preset;BASE[d2]=JSON.parse(JSON.stringify(DEF_PLAN[d2]));savePlan();render();cheer("Reset.",DN[d2]+" is back to the original plan.",1800);return}
  if(b.dataset.pcopy){var src=+b.dataset.pcopy,vv=modal('<h3>Copy '+DN[src]+' to...</h3><div class="pe-days">'+[1,2,3,4,5,6,0].filter(function(x){return x!==src}).map(function(x){return '<button data-to="'+x+'">'+DN[x]+'</button>'}).join("")+'</div><p class="none">This replaces that day\'s blocks.</p>',"dm");
-  vv.addEventListener("click",function(ev){var bb=ev.target.closest("button");if(ev.target===vv){vv.remove();return}if(!bb||bb.dataset.to==null)return;PLAN[+bb.dataset.to]=JSON.parse(JSON.stringify(PLAN[src]));vv.remove();savePlan();render();cheer("Copied.",DN[src]+" copied to "+DN[+bb.dataset.to]+".",1800)});return}
+  vv.addEventListener("click",function(ev){var bb=ev.target.closest("button");if(ev.target===vv){vv.remove();return}if(!bb||bb.dataset.to==null)return;BASE[+bb.dataset.to]=JSON.parse(JSON.stringify(BASE[src]));vv.remove();savePlan();render();cheer("Copied.",DN[src]+" copied to "+DN[+bb.dataset.to]+".",1800)});return}
 });
 
 
@@ -1484,6 +1522,48 @@ function freeOk(){var s=freeStart(),now=Date.now();if(s&&now-s<FREE)return true;
  try{localStorage.setItem("adu-arc-free",String(now))}catch(e){}return true}
 setInterval(function(){if(!arcEl||tm.mode==="brk")return;if(freeLeft()<=0){closeArcade();cheer("Time's up!","30 minutes of games done. Back to it, Adu.",4000)}},1000);
 
+
+
+/* ---------- v2.7: daily tasks ---------- */
+function tdToday(){return isoOf(new Date())}
+function tdList(){var d=tdToday();return (st.todos||[]).filter(function(t){return t.rep||t.date===d||(t.date<d&&!t.doneAt)}).sort(function(a,b){return (a.time||"99")<(b.time||"99")?-1:(a.time||"99")>(b.time||"99")?1:0})}
+function tdDone(t){return t.rep?!!(t.days&&t.days[tdToday()]):!!t.doneAt}
+function tdTime(v){if(!v)return "";var h=+v.slice(0,2),m=v.slice(3);return (h%12||12)+":"+m+(h<12?" am":" pm")}
+function todoHTML(){var l=tdList(),d=tdToday(),h='<div class="tcard" id="tdcard"><h2 style="display:none">tasks</h2><h2>Today\'s tasks</h2><div class="meta">Meetings, errands, anything for today</div>';
+ h+='<div class="tdf"><input type="text" id="tdin" placeholder="Add a task" maxlength="80"><input type="time" id="tdtime"><label><input type="checkbox" id="tdrep">every day</label><button class="btn" data-tdadd="1">Add</button></div>';
+ if(!l.length)h+='<p class="rt">Nothing for today yet.</p>';
+ else h+='<ul class="tdl">'+l.map(function(t){var dn=tdDone(t);return '<li class="'+(dn?"done":"")+'"><button class="tdc" data-td="'+t.id+'" aria-label="Tick">'+(dn?"✓":"")+'</button><span class="tdtm">'+tdTime(t.time)+'</span><span class="tdt">'+esc(t.t)+'</span>'+(t.rep?'<span class="tdg">daily</span>':t.date<d?'<span class="tdg">from '+fdate(t.date)+'</span>':'')+'<button class="tdx" data-tdx="'+t.id+'">remove</button></li>'}).join("")+'</ul>';
+ var n=l.filter(tdDone).length;if(l.length)h+='<div class="soon">'+n+' of '+l.length+' done</div>';
+ return h+'</div>'}
+function tdAdd(){var i=document.getElementById("tdin");if(!i)return;var v=i.value.trim();if(!v){i.focus();return}
+ st.todos=st.todos||[];st.todos.push({id:"t"+Date.now().toString(36),t:v,time:document.getElementById("tdtime").value||"",rep:document.getElementById("tdrep").checked,date:tdToday()});save();render();
+ var n=document.getElementById("tdin");if(n)n.focus()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-td],[data-tdx],[data-tdadd]");if(!b)return;
+ if(b.dataset.tdadd){tdAdd();return}
+ var id=b.dataset.td||b.dataset.tdx,t=(st.todos||[]).filter(function(x){return x.id===id})[0];if(!t)return;
+ if(b.dataset.tdx){st.todos=st.todos.filter(function(x){return x.id!==id});save();render();return}
+ var was=tdDone(t);if(t.rep){t.days=t.days||{};if(was)delete t.days[tdToday()];else t.days[tdToday()]=1}else t.doneAt=was?0:Date.now();save();render();
+ if(!was){var l=tdList();if(l.length>1&&l.every(tdDone))celebrate("All tasks done!","Everything on today's list is ticked.",4500);else cheer(pick(["Done.","Ticked.","One less thing."]),esc(t.t),1800)}});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="tdin"){e.preventDefault();tdAdd()}});
+/* ---------- v2.7: pop-out timer ---------- */
+var pipW=null,pipV=null;
+function pipState(){var lab=tm.mode==="brk"?"Break":tm.mode==="focus"?"Focus":"Timer";var sub=tm.mode==="focus"&&tm.tsubj&&SUBJ[tm.tsubj]?SUBJ[tm.tsubj].name:"";
+ return{lab:lab+(tm.mode!=="idle"&&!tm.run?" (paused)":""),time:tm.mode==="idle"?"--:--":fmt(remain()),sub:sub,p:tm.mode==="idle"||!tm.total?0:Math.max(0,Math.min(1,1-remain()/tm.total))}}
+function pipToggle(){unlockAudio();if(tm.mode==="idle"){startMode("focus",lens().f);wind();return}if(tm.run){tm.left=remain();tm.run=false}else{tm.end=Date.now()+tm.left;tm.run=true}tSave();render()}
+function popTimer(){if(pipW&&!pipW.closed){try{pipW.focus()}catch(e){}return}
+ if(window.documentPictureInPicture&&window.top===window){documentPictureInPicture.requestWindow({width:240,height:210}).then(function(w){pipW=w;buildPip(w)}).catch(function(){popVideo()});return}
+ popVideo()}
+function buildPip(w){var c={bg:gcol("--paper"),ink:gcol("--ink"),line:gcol("--line"),acc:gcol("--folder"),tl:gcol("--title")},d=w.document;d.title="Adu's timer";
+ d.body.innerHTML='<style>body{margin:0;font-family:"Courier Prime",ui-monospace,monospace;background:'+c.bg+';color:'+c.ink+';display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:6px;border:3px solid '+c.line+';box-sizing:border-box}#l{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}#t{font-size:52px;font-weight:700;line-height:1}#s{font-size:12px;opacity:.7;min-height:14px}#bar{width:80%;height:8px;border:2px solid '+c.line+';border-radius:6px;overflow:hidden}#f{height:100%;background:'+c.acc+';width:0}button{font:inherit;font-weight:700;font-size:13px;border:2px solid '+c.line+';border-radius:8px;background:'+c.tl+';color:'+c.ink+';padding:4px 14px;cursor:pointer;margin-top:4px}</style><div id="l"></div><div id="t"></div><div id="s"></div><div id="bar"><div id="f"></div></div><button id="b"></button>';
+ d.getElementById("b").onclick=pipToggle;
+ var up=function(){if(w.closed)return;tick();var s=pipState();d.getElementById("l").textContent=s.lab;d.getElementById("t").textContent=s.time;d.getElementById("s").textContent=s.sub;d.getElementById("f").style.width=Math.round(s.p*100)+"%";d.getElementById("b").textContent=tm.mode==="idle"?"Start":tm.run?"Pause":"Resume"};
+ up();w.setInterval(up,500);w.addEventListener("pagehide",function(){pipW=null})}
+function popVideo(){var v;try{if(pipV){document.exitPictureInPicture();return}var cv=document.createElement("canvas");cv.width=320;cv.height=180;var x=cv.getContext("2d");v=document.createElement("video");v.muted=true;v.playsInline=true;
+ var draw=function(){var s=pipState();x.fillStyle=gcol("--paper");x.fillRect(0,0,320,180);x.fillStyle=gcol("--ink");x.textAlign="center";x.font="bold 18px monospace";x.fillText(s.lab.toUpperCase(),160,38);x.font="bold 64px monospace";x.fillText(s.time,160,108);x.font="14px monospace";x.fillText(s.sub,160,136);x.fillStyle=gcol("--folder");x.fillRect(40,152,240*s.p,10);x.strokeStyle=gcol("--line");x.lineWidth=2;x.strokeRect(40,152,240,10)};
+ draw();v.srcObject=cv.captureStream(4);v.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none";document.body.appendChild(v);
+ v.play().then(function(){return v.requestPictureInPicture()}).then(function(){pipV=v;var iv=setInterval(function(){tick();draw()},500);v.addEventListener("leavepictureinpicture",function(){clearInterval(iv);v.remove();pipV=null})}).catch(function(){v.remove();pipFail()})}catch(e){if(v)v.remove();pipFail()}}
+function pipFail(){cheer("Pop-out isn't available here.","Open the tracker from the bookmarked link in Chrome or Safari to use it. The tab title still shows the time.",4200)}
+document.addEventListener("click",function(e){if(e.target.closest("[data-pop]"))popTimer()});
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
