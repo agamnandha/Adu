@@ -607,6 +607,16 @@ body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
 body.night .arcade{background-color:var(--bg)}
 /* ===== v2.7 tasks ===== */
 #tdcard{margin-top:16px}
+.remrow{display:flex;flex-direction:column;gap:4px;margin:8px 0 4px;font-size:12px}
+.remrow label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.nudge{position:fixed;right:18px;bottom:18px;z-index:12;width:290px;background:var(--paper);border:2px solid var(--line);border-radius:10px;box-shadow:4px 4px 0 var(--line);transform:translateY(140%);transition:transform .35s ease;cursor:pointer}
+.nudge.on{transform:none}
+.nudge .tbar{margin:0;border-radius:8px 8px 0 0}
+.nudge .nb{padding:12px 14px}
+.nudge b{font-family:"Courier Prime",monospace;font-size:16px}
+.nudge p{margin:6px 0 4px;font-size:13px;line-height:1.4}
+.nudge .nt{font-size:10px;color:var(--soft)}
+
 .pe-mode{border-bottom:1px dashed var(--line);padding-bottom:12px}
 .pe-date{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--soft)}
 .pe-date input{font:inherit;font-size:13px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:5px 8px}
@@ -872,7 +882,7 @@ function timerHTML(){var cls=tm.mode==="focus"&&tm.run?" run":tm.mode==="brk"?" 
   h+='<div class="tbig" id="tbig">'+fmt(remain())+'</div><div class="tmode">'+(tm.mode==="brk"?"Break":tm.mode==="focus"?"Focus":"Ready")+' · session '+(tm.count%4+1)+' of 4</div>';
   h+='<div class="presets"><button data-pre="50" class="'+(tm.preset==="50"?"on":"")+'">50 + 10</button><button data-pre="25" class="'+(tm.preset==="25"?"on":"")+'">25 + 5</button><button data-pre="c" class="'+(tm.preset==="c"?"on":"")+'">Custom</button></div>';
   if(tm.preset==="c")h+='<div class="custom">Focus <input type="number" min="1" max="180" id="cf" value="'+tm.cf+'"> min, break <input type="number" min="1" max="60" id="cb" value="'+tm.cb+'"> min</div>';
-  h+='<div class="tctl">'+ctlHTML()+'</div><div class="tctl"><button class="link" data-t="fs">Full screen</button></div>';
+  h+='<div class="tctl">'+ctlHTML()+'</div>'+remHTML()+'<div class="tctl"><button class="link" data-t="fs">Full screen</button></div>';
   var td=todayMins(),parts=[];Object.keys(SUBJ).forEach(function(k){if(td.o[k])parts.push(SUBJ[k].name+" "+hm(td.o[k]))});
   h+='<div class="tstats">Today: <b>'+hm(td.t)+'</b>'+(parts.length?'<br>'+esc(parts.join(", ")):"")+'<br>Streak: <b>'+streak()+' day'+(streak()===1?"":"s")+'</b></div></div>'}
  return h+'</div>'}
@@ -1302,6 +1312,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["2.9","2 Dec 2026","Posture and water reminders",["During focus time the timer reminds you to fix your posture every 15 minutes and to drink water every 30 minutes","A small note pops up in the corner with a soft chime; if you are on another tab, the tab title flashes and the pop-out timer shows it","Turn either reminder on or off in the timer panel"]],
 ["2.8","1 Dec 2026","One-off timetable changes",["Edit your timetable has two modes: Every week, or One date only","One date only changes just that day, so a meeting next Monday does not show up every Monday","Dates with changes are listed so you can open or undo them"]],
 ["2.7","1 Dec 2026","Pop-out timer and daily tasks",["Pop out button in the timer: a small floating timer that stays on screen when you switch tabs or apps, with pause and resume","The browser tab title now shows the time left","Today's tasks on the dashboard: add meetings or anything else with an optional time, tick them off, or set them to repeat every day","Unfinished one-off tasks carry over to the next day"]],
 ["2.6","1 Dec 2026","Break arcade",["Four mini games for breaks: Sticker memory, Tomato catcher, Flappy tomato and Whack-a-sticker","An arcade.exe tab at the top of the window opens the games any time, with or without the timer","Outside an official break, free play lasts up to 30 minutes, then the arcade rests for an hour","A Play a game button also appears in the timer during breaks; during a break, the arcade closes when the break ends","High scores for each game, and a new badge for playing all four"]],
@@ -1556,7 +1567,7 @@ function popTimer(){if(pipW&&!pipW.closed){try{pipW.focus()}catch(e){}return}
 function buildPip(w){var c={bg:gcol("--paper"),ink:gcol("--ink"),line:gcol("--line"),acc:gcol("--folder"),tl:gcol("--title")},d=w.document;d.title="Adu's timer";
  d.body.innerHTML='<style>body{margin:0;font-family:"Courier Prime",ui-monospace,monospace;background:'+c.bg+';color:'+c.ink+';display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:6px;border:3px solid '+c.line+';box-sizing:border-box}#l{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}#t{font-size:52px;font-weight:700;line-height:1}#s{font-size:12px;opacity:.7;min-height:14px}#bar{width:80%;height:8px;border:2px solid '+c.line+';border-radius:6px;overflow:hidden}#f{height:100%;background:'+c.acc+';width:0}button{font:inherit;font-weight:700;font-size:13px;border:2px solid '+c.line+';border-radius:8px;background:'+c.tl+';color:'+c.ink+';padding:4px 14px;cursor:pointer;margin-top:4px}</style><div id="l"></div><div id="t"></div><div id="s"></div><div id="bar"><div id="f"></div></div><button id="b"></button>';
  d.getElementById("b").onclick=pipToggle;
- var up=function(){if(w.closed)return;tick();var s=pipState();d.getElementById("l").textContent=s.lab;d.getElementById("t").textContent=s.time;d.getElementById("s").textContent=s.sub;d.getElementById("f").style.width=Math.round(s.p*100)+"%";d.getElementById("b").textContent=tm.mode==="idle"?"Start":tm.run?"Pause":"Resume"};
+ var up=function(){if(w.closed)return;tick();var s=pipState();d.getElementById("l").textContent=s.lab;d.getElementById("t").textContent=s.time;d.getElementById("s").textContent=pipNote&&Date.now()-pipNoteT<20000?pipNote+"!":s.sub;d.getElementById("f").style.width=Math.round(s.p*100)+"%";d.getElementById("b").textContent=tm.mode==="idle"?"Start":tm.run?"Pause":"Resume"};
  up();w.setInterval(up,500);w.addEventListener("pagehide",function(){pipW=null})}
 function popVideo(){var v;try{if(pipV){document.exitPictureInPicture();return}var cv=document.createElement("canvas");cv.width=320;cv.height=180;var x=cv.getContext("2d");v=document.createElement("video");v.muted=true;v.playsInline=true;
  var draw=function(){var s=pipState();x.fillStyle=gcol("--paper");x.fillRect(0,0,320,180);x.fillStyle=gcol("--ink");x.textAlign="center";x.font="bold 18px monospace";x.fillText(s.lab.toUpperCase(),160,38);x.font="bold 64px monospace";x.fillText(s.time,160,108);x.font="14px monospace";x.fillText(s.sub,160,136);x.fillStyle=gcol("--folder");x.fillRect(40,152,240*s.p,10);x.strokeStyle=gcol("--line");x.lineWidth=2;x.strokeRect(40,152,240,10)};
@@ -1564,6 +1575,30 @@ function popVideo(){var v;try{if(pipV){document.exitPictureInPicture();return}va
  v.play().then(function(){return v.requestPictureInPicture()}).then(function(){pipV=v;var iv=setInterval(function(){tick();draw()},500);v.addEventListener("leavepictureinpicture",function(){clearInterval(iv);v.remove();pipV=null})}).catch(function(){v.remove();pipFail()})}catch(e){if(v)v.remove();pipFail()}}
 function pipFail(){cheer("Pop-out isn't available here.","Open the tracker from the bookmarked link in Chrome or Safari to use it. The tab title still shows the time.",4200)}
 document.addEventListener("click",function(e){if(e.target.closest("[data-pop]"))popTimer()});
+
+
+/* ---------- v2.9: posture and water nudges during focus ---------- */
+var REM={p:1,w:1,ap:0,aw:0},nudgeEl=null,nudgeT=null,remSaveN=0;
+try{var _r=JSON.parse(localStorage.getItem("adu-rem")||"null");if(_r)for(var _k in _r)REM[_k]=_r[_k]}catch(e){}
+function remSave(){try{localStorage.setItem("adu-rem",JSON.stringify(REM))}catch(e){}}
+function remHTML(){return '<div class="remrow"><label><input type="checkbox" data-rem="p"'+(REM.p?" checked":"")+'>Posture check every 15 min</label><label><input type="checkbox" data-rem="w"'+(REM.w?" checked":"")+'>Water reminder every 30 min</label></div>'}
+var POSTURE=["Sit up straight. Shoulders down, back against the chair.","Posture check: feet flat, screen at eye level.","Uncurl that back. Roll your shoulders twice.","Chin up, not down at the page. Back straight."];
+var WATER=["Drink some water. A few sips at least.","Water break: have a glass, then carry on.","Hydration check. Sip, sip.","You promised to drink water. Now's the time."];
+function nudge(kinds){var p=kinds.indexOf("p")>=0,w=kinds.indexOf("w")>=0;
+ var title=p&&w?"Posture and water":p?"Fix your posture":"Drink water",body=(p?pick(POSTURE):"")+(p&&w?" ":"")+(w?pick(WATER):"");
+ try{chime()}catch(e){}
+ if(!nudgeEl){nudgeEl=document.createElement("div");nudgeEl.className="nudge";document.body.appendChild(nudgeEl);nudgeEl.addEventListener("click",function(){nudgeEl.classList.remove("on")})}
+ nudgeEl.innerHTML='<div class="tbar"><span>reminder.txt</span></div><div class="nb"><b>'+title+'</b><p>'+esc(body)+'</p><span class="nt">tap to close</span></div>';
+ nudgeEl.classList.add("on");clearTimeout(nudgeT);nudgeT=setTimeout(function(){nudgeEl.classList.remove("on")},12000);
+ pipNote=title;pipNoteT=Date.now();
+ if(document.hidden){flash(title+"!");setTimeout(stopFlash,10000)}}
+var pipNote="",pipNoteT=0;
+var remLast=Date.now();
+setInterval(function(){var now=Date.now(),dt=Math.min(120000,now-remLast);remLast=now;if(tm.mode!=="focus"||!tm.run)return;var due=[];
+ if(REM.p){REM.ap+=dt;if(REM.ap>=15*60000){REM.ap=0;due.push("p")}}
+ if(REM.w){REM.aw+=dt;if(REM.aw>=30*60000){REM.aw=0;due.push("w")}}
+ if(due.length)nudge(due);if(due.length||++remSaveN%10===0)remSave()},1000);
+document.addEventListener("change",function(e){var k=e.target.dataset&&e.target.dataset.rem;if(!k)return;REM[k]=e.target.checked?1:0;if(k==="p")REM.ap=0;else REM.aw=0;remSave()});
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
