@@ -1805,6 +1805,17 @@ function bdayCheck(){if(!isBday())return;var y=String(new Date().getFullYear());
   v.addEventListener("click",function(e){if(e.target.closest("[data-ok]")){v.remove();confettiRain(60)}})},1200)}
 setTimeout(bdayCheck,600);
 
+
+/* ---------- one-time note from Agam ---------- */
+var NOTE={id:"test-2026-12-04",title:"Congratulations Aduuuuu!",body:"I’m so proud of you, you studied so hard for this, rest little little and appreciate yourself for your productivity. Always here to support you."};
+(function(){var seen=false;try{seen=localStorage.getItem("adu-note")===NOTE.id}catch(e){}if(seen)return;
+ var t=setInterval(function(){if(holding||document.querySelector(".veil"))return;clearInterval(t);try{localStorage.setItem("adu-note",NOTE.id)}catch(e){}
+  var pool=REWARDS.filter(function(x){return x.img&&/PROUD/i.test(x.msg||"")});if(!pool.length)pool=REWARDS.filter(function(x){return x.img});var img=pool.length?'<img alt="" src="'+pick(pool).img+'" style="height:130px;display:block;margin:4px auto 8px">':'';
+  confettiRain(110);var v=modal('<div class="verdict">'+img+'<h3>'+esc(NOTE.title)+'</h3><p style="font-size:15px;line-height:1.55;margin:10px 0 14px">'+esc(NOTE.body)+'</p><p class="none" style="margin-bottom:12px">From Agam</p><button class="btn" data-ok="1">Continue</button></div>',"terms");
+  if(!document.getElementById("dancecss")){var cs=document.createElement("style");cs.id="dancecss";cs.textContent=".notedance{position:absolute;left:-92px;bottom:18px;pointer-events:none;transform-origin:50% 90%;animation:tdance .45s ease-in-out infinite alternate}.notedance2{left:auto;right:-92px;animation-delay:.22s}@keyframes tdance{0%{transform:rotate(-14deg) translateY(0)}100%{transform:rotate(14deg) translateY(-16px)}}@media (max-width:640px){.notedance{left:-14px;bottom:auto;top:-46px}.notedance2{right:-14px;left:auto}}";document.head.appendChild(cs)}
+  var cd=v.querySelector(".card");if(cd){cd.style.position="relative";cd.style.overflow="visible";var d1=document.createElement("div");d1.className="notedance";d1.innerHTML=tomato(96,"focus");cd.appendChild(d1);var d2=document.createElement("div");d2.className="notedance notedance2";d2.innerHTML=tomato(96,"focus");cd.appendChild(d2)}
+  v.addEventListener("click",function(e){if(e.target.closest("[data-ok]")){v.remove();confettiRain(50)}})},1000)})();
+
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
 if(window.claude&&window.claude.use){window.claude.use("artifact").then(function(a){art=a;if(a)setStatus("Saved automatically")},function(){})}
