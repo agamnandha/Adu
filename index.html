@@ -605,6 +605,60 @@ body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
 .gacts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .gtip{font-size:11px;color:var(--soft);text-align:center;margin-top:8px}
 body.night .arcade{background-color:var(--bg)}
+/* ===== v3.3 exams ===== */
+.exgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.exgrid>div>.tcard+.tcard{margin-top:18px}
+@media (max-width:980px){.exgrid{grid-template-columns:1fr}}
+.exhero{display:flex;align-items:center;gap:18px}
+.exhero .big{font-family:"Courier Prime",monospace;font-weight:700;font-size:54px;line-height:1;color:var(--ink)}
+.exhero .big small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.exhero b{font-family:"Courier Prime",monospace;font-size:18px;display:block}
+.exhero p{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.exchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.exchips span{border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;background:var(--hover)}
+.exl{list-style:none;margin:6px 0 0;padding:0}
+.exl>li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.exl>li:last-child{border-bottom:0}
+.exl>li.past{opacity:.55}
+.exdate{flex:none;width:58px;border:2px solid var(--line);border-radius:10px;overflow:hidden;text-align:center;background:var(--paper);box-shadow:2px 2px 0 var(--line)}
+.exdate i{display:block;font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;background:var(--title);border-bottom:2px solid var(--line);padding:2px 0}
+.exdate b{display:block;font-family:"Courier Prime",monospace;font-size:22px;line-height:1.1;padding-top:3px}
+.exdate em{display:block;font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;padding-bottom:3px;color:var(--soft)}
+.exbody{flex:1;min-width:0}
+.exbody h4{margin:0;font-family:"Courier Prime",monospace;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exmeta{font-size:12px;color:var(--soft);margin-top:3px}
+.exbar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:700}
+.exbar .tr{flex:1;height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+.exbar .tr i{display:block;height:100%;background:var(--done)}
+.exnote{font-size:12px;margin-top:6px}
+.exnote .w{color:var(--weak);font-weight:700}
+.dl2{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;background:var(--folder);font-family:"Space Mono",monospace}
+.dl2.soon{background:var(--accent)}
+.dl2.past{background:var(--hover)}
+.exsyl{margin-top:8px;border:2px solid var(--line);border-radius:10px;background:var(--hover);padding:8px 12px}
+.exsyl .ur{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0}
+.exsyl .ur span{flex:1;min-width:0}
+.exsyl .ur .tr{width:90px;height:8px;border:2px solid var(--line);border-radius:5px;overflow:hidden;background:var(--paper);flex:none}
+.exsyl .ur .tr i{display:block;height:100%;background:var(--done)}
+.exsyl .ur em{font-style:normal;font-weight:700;width:34px;text-align:right}
+.exsyl .skip{font-size:11px;color:var(--soft);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.exck{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:8px;cursor:pointer;background:none;border:0;padding:0;color:var(--ink);font-family:inherit}
+.exck .bx{width:18px;height:18px;border:2px solid var(--line);border-radius:5px;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:12px}
+.exck.on .bx{background:var(--done)}
+.dcl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dcl li{border:2px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;background:var(--paper)}
+.dcl li.next{background:var(--accent)}
+.dcl li.past{opacity:.45}
+.rules{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.aft{list-style:none;margin:6px 0 0;padding:0;font-size:13px}
+.aft li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.aft li:last-child{border-bottom:0}
+.aft li b{font-family:"Courier Prime",monospace;white-space:nowrap}
+.ev-exam{background:#e2553f}.ev-viva2{background:#7aa7e8}.ev-doubt{background:#f6c94c}
+.exday{border:2px solid var(--line);border-radius:10px;background:var(--hover);padding:8px 12px;margin:4px 0 10px;font-size:13px}
+.exday b{font-family:"Courier Prime",monospace}
+.sexcl{font-size:10px;border:1px solid var(--line);border-radius:6px;padding:0 5px;color:var(--soft);margin-left:6px;white-space:nowrap}
+
 /* ===== v3.1 ===== */
 .mailbtn{position:fixed;right:22px;bottom:22px;z-index:9;border:2px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:3px 3px 0 var(--line);padding:8px 12px 8px 8px;display:flex;align-items:center;gap:8px;font:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;animation:mailwig 2.8s ease-in-out infinite}
 @keyframes mailwig{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-7deg)}88%{transform:rotate(7deg)}92%{transform:rotate(-4deg)}96%{transform:rotate(3deg)}}
@@ -770,11 +824,16 @@ var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:
 {n:"Statements and Scope",w:4,g:[["",["Conditionals and the ternary operator","Loops","Break and continue","Block, method and class scope"]]]},
 {n:"Methods and Constructors",w:5,g:[["",["Formal and actual arguments","Static methods and variables","The this keyword","Constructors and new","Multiple constructors"]]]},
 {n:"Arrays and Strings",w:5,g:[["",["Single and multi-dimensional arrays","Searching","Bubble, selection and insertion sort","String class methods","Substrings, concatenation and indexing"]]]},
-{n:"Basic Input/Output",w:4,g:[["",["Scanner class","Tokens and whitespace","StringTokenizer and delimiters","Input/output exceptions"]]]},
+{n:"Basic Input/Output",w:4,g:[["",["Scanner class","Tokens and whitespace","StringTokenizer and delimiters","Input/output exceptions","Text file handling (reading and writing)"]]]},
 {n:"Recursion",w:4,g:[["",["Concept of recursion and base case","Factorial and GCD","Recursive binary search","Recursive base conversion"]]]},
-{n:"Trends in Computing and Ethics",w:5,g:[["",["AI, IoT, VR and AR","Cyber security, privacy and phishing","Intellectual property, copyright and patents","Software licensing and piracy","Free and open source software"]]]}]},e:{name:"English Literature",units:[{n:"Drama: Macbeth (Acts I and II)",w:6,g:[["",["Act I, Scenes 1 to 3","Act I, Scenes 4 to 7","Act II, Scenes 1 and 2","Act II, Scenes 3 and 4","Characters: Macbeth, Lady Macbeth, Banquo","Themes, imagery and key quotes"]]]},
+{n:"Trends in Computing and Ethics",w:5,g:[["",["AI, IoT, VR and AR","Cyber security, privacy and phishing","Intellectual property, copyright and patents","Software licensing and piracy","Free and open source software"]]]},
+{n:"Encodings",w:4,g:[["",["Integers: sign-magnitude and two's complement","Real numbers: mantissa and exponent","Characters: ASCII, ISCII and Unicode"]]]},
+{n:"Introduction to Python",w:4,g:[["",["Python syntax, variables and data types","Input, output and operators","Conditionals and loops","Lists and strings","Functions"]]]}]},e:{name:"English",units:[{n:"Drama: Macbeth (Acts I and II)",w:6,g:[["",["Act I, Scenes 1 to 3","Act I, Scenes 4 to 7","Act II, Scenes 1 and 2","Act II, Scenes 3 and 4","Characters: Macbeth, Lady Macbeth, Banquo","Themes, imagery and key quotes"]]]},
 {n:"Prism: Short Stories",w:5,g:[["",["A Living God (Lafcadio Hearn)","Advice to Youth (Mark Twain)","The Paper Menagerie (Ken Liu)","The Great Automatic Grammatizator (Roald Dahl)","Thank You, Ma'am (Langston Hughes)"]]]},
-{n:"Rhapsody: Poems",w:5,g:[["",["Abhisara: The Tryst (Rabindranath Tagore)","Why I Like the Hospital (Tony Hoagland)","Sonnet 116 (William Shakespeare)","Death of a Naturalist (Seamus Heaney)","Strange Meeting (Wilfred Owen)"]]]}]}};
+{n:"Rhapsody: Poems",w:5,g:[["",["Abhisara: The Tryst (Rabindranath Tagore)","Why I Like the Hospital (Tony Hoagland)","Sonnet 116 (William Shakespeare)","Death of a Naturalist (Seamus Heaney)","Strange Meeting (Wilfred Owen)"]]]},
+{n:"Language: Composition",w:5,g:[["",["Narrative and descriptive composition","Argumentative and reflective composition","Short story","Planning, structure and timing"]]]},
+{n:"Language: Directed Writing",w:5,g:[["",["Article writing","Book review","Report writing","Blog writing","Statement of purpose","Proposal writing"]]]},
+{n:"Language: Grammar and Comprehension",w:5,g:[["",["Functional grammar","Unseen comprehension"]]]}]}};
 var subj="p",UNITS=SUBJ.p.units;
 /* REWARDS: sticker + message pop-ups after a topic is practised. Fill the empty slots later. */
 var REWARDS=[
@@ -1146,7 +1205,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button,a[d
 /* ---------- Retro window chrome ---------- */
 var ICONS='<svg width="64" height="16" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8H2M5 4.5L2 8l3 3.5"/><path d="M18 8h8M23 4.5L26 8l-3 3.5"/><path d="M42 5a5 5 0 1 0 1 4M43 3v3h-3"/><path d="M52 8l5-4.5L62 8M54 7v6h6V7"/></svg>';
 var STAR='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="var(--folder)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-function chromeHTML(){var path=page==="today"?"today":page==="badges"?"badges":page==="plan"?"timetable":SUBJ[subj].name.toLowerCase().replace(/ /g,"-")+"/unit-"+(cur+1);
+function chromeHTML(){var path=page==="today"?"today":page==="badges"?"badges":page==="plan"?"timetable":page==="exams"?"exams":SUBJ[subj].name.toLowerCase().replace(/ /g,"-")+"/unit-"+(cur+1);
  return '<div class="chrome"><div class="ctabs"><div class="ctab">adu\'s_tracker</div><button class="ctab ctab2" data-play="1" title="Mini games">arcade.exe</button></div><div class="cbar" style="color:var(--line)">'+ICONS+'<div class="addr">adu://'+esc(path)+'</div>'+STAR+'</div></div>'}
 function tbName(el){var h=el.querySelector("h2,h3,h4");var t=(h?h.textContent:"window").trim().toLowerCase().replace(/^\d+\.\s*/,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(t.length>28)t=t.slice(0,28);return t+".txt"}
 function decorate(root){(root||document).querySelectorAll(".panel,.tcard,.weakbox,.card:not(.cheer),.tpanel,.celmenu,.thmenu").forEach(function(el){if(el.firstElementChild&&el.firstElementChild.classList.contains("tbar"))return;
@@ -1156,9 +1215,9 @@ document.addEventListener("click",function(e){var x=e.target.closest(".tbx");if(
 
 
 /* ---------- Dashboard layout ---------- */
-if(location.hash==="#badges")page="badges";else if(location.hash==="#timetable")page="plan";else if(!location.hash)page="today";
+if(location.hash==="#badges")page="badges";else if(location.hash==="#timetable")page="plan";else if(location.hash==="#exams")page="exams";else if(!location.hash)page="today";
 var qText="";
-var IC={cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>',home:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
+var IC={exam:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></svg>',cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>',home:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
  book:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg>',
  timer:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 14V10.5M9.5 4.5c1-1 4-1 5 0M12 7V5.5"/></svg>',
  star:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>',
@@ -1169,12 +1228,12 @@ var IC={cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
  search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
  play:'<svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>',
  tick:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="var(--line)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
-function goPage(p){page=p;var h=p==="today"?"#today":p==="badges"?"#badges":p==="plan"?"#timetable":"#"+subj+"-"+(cur+1);try{history.replaceState(null,"",h)}catch(_){location.hash=h}render();window.scrollTo(0,0)}
+function goPage(p){page=p;var h=p==="today"?"#today":p==="badges"?"#badges":p==="plan"?"#timetable":p==="exams"?"#exams":"#"+subj+"-"+(cur+1);try{history.replaceState(null,"",h)}catch(_){location.hash=h}render();window.scrollTo(0,0)}
 function dueList(){var now=Date.now(),due=[],soon=[];allTopics().forEach(function(t){var r=rvInfo(t.id);if(!r)return;if(r.due<=now)due.push([t,r]);else soon.push([t,r])});
  due.sort(function(a,b){return a[1].due-b[1].due});soon.sort(function(a,b){return a[1].due-b[1].due});return{due:due,soon:soon}}
 function sideHTML(){var h='<aside class="side"><div class="me"><button class="av" data-outfit="1" title="Tap: wardrobe. Double-tap: a trick">'+tomato(58,typeof isSleepy==="function"&&isSleepy()?"brk":"focus")+'</button><div class="mename"><b>Adu</b>'+flameHTML()+'</div></div>';
  function it(pg,ic,lb){return '<button class="sn'+(page===pg?" on":"")+'" data-pg="'+pg+'"><span class="ic">'+IC[ic]+'</span>'+lb+'</button>'}
- h+=it("today","home","Dashboard")+it("subjects","book","Subjects")+it("plan","cal","Timetable")+sideTimer()+it("badges","star","Badges");
+ h+=it("today","home","Dashboard")+it("subjects","book","Subjects")+it("plan","cal","Timetable")+it("exams","exam","Exams")+sideTimer()+it("badges","star","Badges");
  h+='<div class="spacer"></div><div class="celwrap"><button class="sn" id="celb"><span class="ic">'+IC.smile+'</span>Stickers</button>';
  if(menuOpen){var pool=REWARDS.map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x.img}),sel=(typeof st.cel==="number"&&REWARDS[st.cel]&&REWARDS[st.cel].img)?st.cel:"random";
   h+='<div class="celmenu"><h4>Choose your celebration</h4><div class="tiles"><button class="tile'+(sel==="random"?" on":"")+'" data-cel="random"><span class="rnd">?</span><span class="cap">Random</span></button>';
@@ -1251,8 +1310,8 @@ function badgesPage(){var got=Object.keys(st.badges||{}).length,h='<div class="b
  [[got+" / "+BADGES.length,"badges"],[hm(totalMins()),"focused in total"],[cnt(function(x){return x.s===2}),"topics practised"],[totalRev(),"revisions"]].forEach(function(s){h+='<div class="stat"><div class="v">'+s[0]+'</div><div class="k">'+s[1]+'</div></div>'});
  return h+'</div>'+badgesHTML()}
 function render(){var qf=document.activeElement&&document.activeElement.id==="q";
- var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":"Adu's "+SUBJ[subj].name;
- var inner=page==="today"?dashHTML():page==="badges"?badgesPage():page==="plan"?planEditorHTML():subjectsHTML();
+ var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":page==="exams"?"Adu's Exams":"Adu's "+SUBJ[subj].name;
+ var inner=page==="today"?dashHTML():page==="badges"?badgesPage():page==="plan"?planEditorHTML():page==="exams"?examsPage():subjectsHTML();
  var h=shell(title,inner);if(fsOn)h+=fsHTML();
  $("#app").innerHTML=h;document.documentElement.style.setProperty("--sky",'url("'+(night?NSKY:DSKY)+'")');decorate();
  if(qf){var q=document.getElementById("q");q.focus();q.setSelectionRange(q.value.length,q.value.length);showResults()}}
@@ -1304,7 +1363,7 @@ function dayModal(y,m,dd){var d=new Date(y,m,dd),k=dkey(d),today=new Date();toda
   h+='<h4>Focus time</h4>';var any=false;h+='<ul class="dl">';Object.keys(SUBJ).forEach(function(sk){if(o[sk]){any=true;h+='<li>'+SUBJ[sk].name+'<span>'+hm(o[sk])+'</span></li>'}});h+='</ul>';if(!any)h=h.replace('<ul class="dl"></ul>','<p class="none">No focus sessions logged.</p>');
   h+='<h4>Topics practised</h4>'+(pr.length?'<ul class="dl">'+pr.map(function(p){return '<li>'+esc(p.t.n)+'<span>'+SUBJ[p.k].name+'</span></li>'}).join("")+'</ul>':'<p class="none">None this day.</p>');
   if(bd.length)h+='<h4>Badges earned</h4><ul class="dl">'+bd.map(function(x){return '<li>'+esc(x)+'<span>unlocked</span></li>'}).join("")+'</ul>'}
- var iso=isoOf(d),evs=evOn(iso);h+='<h4>Projects and events</h4>'+(evs.length?'<ul class="evl">'+evs.map(evRow).join("")+'</ul>':'<p class="none">Nothing added for this day.</p>')+'<div class="acts" style="justify-content:flex-start;margin:4px 0 6px"><button class="btn alt" data-x="addev">Add to this day</button></div>';
+ var iso=isoOf(d),evs=evOn(iso);h+=examDayHTML(iso)+'<h4>Projects and events</h4>'+(evs.length?'<ul class="evl">'+evs.map(evRow).join("")+'</ul>':'<p class="none">Nothing added for this day.</p>')+'<div class="acts" style="justify-content:flex-start;margin:4px 0 6px"><button class="btn alt" data-x="addev">Add to this day</button></div>';
  h+='<h4>'+(fut?"Planned":"Plan")+'</h4><ul class="dl">'+plan.map(function(s,i){return '<li>'+esc(s[2])+'<span>'+s[0]+(fut||s[5]?"":(pl[i]?" · done":" · not ticked"))+'</span></li>'}).join("")+'</ul>';
  if(fut){var due=dueList(),cnt2=due.soon.filter(function(x){return x[1].due>=s0&&x[1].due<s1}).length;h+='<p class="none">'+cnt2+' revision'+(cnt2===1?"":"s")+' due this day.</p>'}
  if(isT)h+='<div class="acts"><button class="btn" data-x="now">Start next block</button></div>';
@@ -1412,6 +1471,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["3.3","21 Dec 2026","Exams page",["New Exams page in the sidebar with the full Grade 11 year-end datesheet: theory papers, practicals and vivas, doubt clearing days","Countdown to the next exam, and a readiness bar for each paper based on the topics you have practised","Tap see syllabus on any paper to check each unit, and what is not in the exam","Exam days and doubt clearing days now show on the calendar","Added the exam syllabus topics that were missing: English Language, CS Encodings, Introduction to Python and text file handling"]],
 ["3.2","7 Dec 2026","Daily postcards",["The travelling tomato now sends a postcard every day, not just on weekends","18 new places, from Halifax and St. John's to Yellowknife and the Bay of Fundy, so a full month before any repeat","New postcard scenes: the sea and the northern lights"]],
 ["3.1","5 Dec 2026","Tomato life",["Fan mail: every few days the tomato writes you a letter","Pet tricks: double-tap the tomato in the sidebar. Badges teach it new tricks","Sleepy mode after 11 pm: the site dims and the tomato goes to bed","Clear a whole unit and every sticker rains down to celebrate","Weekend postcards: the tomato travels around Canada and writes to you"]],
 ["3.0","3 Dec 2026","The big cosy update",["Focus streak flame next to your name: it grows every day you do a focus block","Desk check before you start studying: phone away, water, notebook, three deep breaths","Weekly contract: sign three goals on Sunday, get a verdict on Saturday","Study room in the full-screen timer: a little pixel room where the sky follows the real time of day and the tomato naps on breaks","Tomato wardrobe: badges unlock outfits for your tomato","Funny stats in your weekly summary","A secret for a special day"]],
@@ -1962,6 +2022,76 @@ function postcardCard(){var pc=postcardToday();if(!pc)return "";return '<div cla
 function postcardPop(){var pc=postcardToday();if(!pc||holding||document.querySelector(".veil"))return;var tag=pc[0]+pcDay();try{if(localStorage.getItem("adu-post")===tag)return;localStorage.setItem("adu-post",tag)}catch(e){}
  var v=modal('<h3>A postcard just arrived!</h3><div style="margin:12px 0 14px">'+postcardHTML(pc)+'</div><button class="btn" data-ok="1">Continue</button>',"terms wide");v.addEventListener("click",function(e){if(e.target.closest("[data-ok]"))v.remove()})}
 setInterval(postcardPop,4000);
+
+
+/* ==================== v3.3: year-end exams (Grade 11, 2026-27 datesheet) ==================== */
+var EXAMS=[
+{d:"2027-02-02",k:"viva",s:"e",t:"English viva",x:"Literature in English and English Language"},
+{d:"2027-02-03",k:"prac",s:"c",t:"Chemistry practical",x:"Practical, project and file"},
+{d:"2027-02-05",k:"viva",s:"m",t:"Mathematics viva",x:"Viva voce"},
+{d:"2027-02-08",k:"prac",s:"s",t:"Computer Science practical",x:"Practical and file"},
+{d:"2027-02-09",k:"prac",s:"p",t:"Physics practical",x:"Practical, project and file"},
+{d:"2027-02-15",k:"paper",s:"m",t:"Mathematics"},
+{d:"2027-02-16",k:"paper",s:"e",t:"English Language",x:"English Paper 1",u:[3,4,5]},
+{d:"2027-02-24",k:"paper",s:"e",t:"Literature in English",x:"English Paper 2",u:[0,1,2]},
+{d:"2027-02-26",k:"paper",s:"c",t:"Chemistry Theory"},
+{d:"2027-03-05",k:"paper",s:"p",t:"Physics Theory"},
+{d:"2027-03-11",k:"paper",s:"s",t:"Computer Science Theory"}];
+var DOUBT=["2027-02-13","2027-02-18","2027-02-20","2027-02-23","2027-02-25","2027-02-27","2027-03-02","2027-03-04","2027-03-10"];
+var AFTER=[["Fri 12 Mar","Paper discussion, normal school hours"],["Sat 13 Mar","Paper viewing and PTM"],["15 to 28 Mar","Off for students"],["Wed 24 Mar","Orientation for 2027-28"],["Mon 29 Mar","Grade 12 begins"]];
+/* topics in the tracker that are NOT in the year-end syllabus */
+var EXCL={"0.3":"Errors are excluded from Unit 1"};(function(){for(var i=0;i<4;i++)EXCL["s9."+i]="Recursion is not in the year-end syllabus"})();
+var exOpen={};
+function exUnits(e){var us=SUBJ[e.s].units;return (e.u||us.map(function(_,i){return i})).map(function(i){return us[i]})}
+function exTopics(e){var a=[];exUnits(e).forEach(function(u){topics(u).forEach(function(t){if(!EXCL[t.id])a.push(t)})});return a}
+function exReady(e){var a=exTopics(e),p=0,w=0;a.forEach(function(t){var x=T(t.id);p+=x.s===2?1:x.s===1?.5:0;if(x.r==="weak")w++});return{p:a.length?p/a.length:0,w:w,n:a.length}}
+function exDays(iso){return daysTo(iso)}
+function exPill(iso){var d=exDays(iso);if(d<0)return '<span class="dl2 past">done</span>';if(d===0)return '<span class="dl2 soon">today</span>';if(d===1)return '<span class="dl2 soon">tomorrow</span>';return '<span class="dl2'+(d<=7?" soon":"")+'">'+d+' days</span>'}
+function exDate(iso){var d=dOf(iso);return '<div class="exdate"><i>'+d.toLocaleDateString("en-GB",{weekday:"short"})+'</i><b>'+d.getDate()+'</b><em>'+d.toLocaleDateString("en-GB",{month:"short"})+'</em></div>'}
+function exLong(iso){return dOf(iso).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}
+function exNext(){var t=isoOf(new Date());return EXAMS.filter(function(e){return e.d>=t})[0]||null}
+function examsPage(){st.exdone=st.exdone||{};var nx=exNext(),papers=EXAMS.filter(function(e){return e.k==="paper"}),pracs=EXAMS.filter(function(e){return e.k!=="paper"}),today=isoOf(new Date());
+ var h='<div class="exgrid"><div>';
+ // theory papers
+ h+='<div class="tcard"><h2 style="display:none">theory_papers</h2><h2>Theory papers</h2><div class="meta">Report to school by 8:10 am every exam day · reading time 8:40 to 8:55 · writing 8:55 to 11:55</div><ul class="exl">';
+ papers.forEach(function(e,i){var r=exReady(e),key=e.d+e.s,prev=i?papers[i-1].d:null,gap=prev?Math.round((dOf(e.d)-dOf(prev))/DAY)-1:null,past=e.d<today;
+  h+='<li class="'+(past?"past":"")+'">'+exDate(e.d)+'<div class="exbody"><h4>'+esc(e.t)+exPill(e.d)+'</h4><div class="exmeta">'+(e.x?esc(e.x)+' · ':'')+exLong(e.d)+(gap!==null?' · '+(gap>0?gap+(gap===1?' day':' days')+' to prepare after the last paper':'the day after the last paper'):' · first paper')+'</div>';
+  h+='<div class="exbar"><div class="tr"><i style="width:'+Math.round(r.p*100)+'%"></i></div>'+Math.round(r.p*100)+'% ready</div>';
+  h+='<div class="exnote">'+(r.w?'<span class="w">'+r.w+' weak '+(r.w===1?"topic":"topics")+'</span> · ':'')+r.n+' topics in the syllabus · <button class="link" data-exsyl="'+key+'">'+(exOpen[key]?"hide syllabus":"see syllabus")+'</button></div>';
+  if(exOpen[key]){h+='<div class="exsyl">';var us=SUBJ[e.s].units,idx=e.u||us.map(function(_,j){return j});
+   idx.forEach(function(ui){var u=us[ui],a=topics(u).filter(function(t){return !EXCL[t.id]});if(!a.length)return;var p=0;a.forEach(function(t){var x=T(t.id);p+=x.s===2?1:x.s===1?.5:0});p=p/a.length;
+    h+='<div class="ur"><span>'+esc(u.n)+'</span><div class="tr"><i style="width:'+Math.round(p*100)+'%"></i></div><em>'+Math.round(p*100)+'%</em></div>'});
+   var sk=[];idx.forEach(function(ui){topics(us[ui]).forEach(function(t){if(EXCL[t.id])sk.push(t.n)})});
+   if(sk.length)h+='<div class="skip">Not in this exam: '+esc(sk.join(", "))+'</div>';
+   h+='</div>'}
+  h+='</div></li>'});
+ h+='</ul></div>';
+ // practicals and vivas
+ h+='<div class="tcard"><h2 style="display:none">practicals_and_vivas</h2><h2>Practicals and vivas</h2><div class="meta">During school hours, 2 to 9 February</div><ul class="exl">';
+ pracs.forEach(function(e){var key="v"+e.d+e.s,on=!!st.exdone[key],past=e.d<today;
+  h+='<li class="'+(past?"past":"")+'">'+exDate(e.d)+'<div class="exbody"><h4>'+esc(e.t)+exPill(e.d)+'</h4><div class="exmeta">'+esc(e.x)+' · '+exLong(e.d)+'</div>'+(e.k==="prac"?'<button class="exck'+(on?" on":"")+'" data-exck="'+key+'"><span class="bx">'+(on?"✓":"")+'</span>File and project ready</button>':'<button class="exck'+(on?" on":"")+'" data-exck="'+key+'"><span class="bx">'+(on?"✓":"")+'</span>Prepared for the viva</button>')+'</div></li>'});
+ h+='</ul></div></div><div>';
+ // countdown
+ h+='<div class="tcard"><h2 style="display:none">countdown</h2><h2>Countdown</h2>';
+ if(nx){var dn=exDays(nx.d);h+='<div class="exhero"><div class="big">'+dn+'<small>'+(dn===1?"day":"days")+'</small></div><div><b>'+esc(nx.t)+'</b><p>'+exLong(nx.d)+(nx.k==="paper"?' · theory paper':' · '+(nx.k==="prac"?"practical":"viva"))+'</p></div></div>';
+  var fp=papers.filter(function(e){return e.d>=today})[0];if(fp&&fp!==nx)h+='<p class="exmeta" style="margin-top:12px">First theory paper: <b>'+esc(fp.t)+'</b> in '+exDays(fp.d)+' days</p>'}
+ else h+='<p>All done. Grade 12 here we come.</p>';
+ var left=papers.filter(function(e){return e.d>=today}).length;h+='<div class="exchips"><span>'+left+' of '+papers.length+' papers to go</span><span>'+pracs.filter(function(e){return e.d>=today}).length+' practicals and vivas</span><span>'+DOUBT.filter(function(d){return d>=today}).length+' doubt clearing days</span></div></div>';
+ // doubt clearing
+ var nd=DOUBT.filter(function(d){return d>=today})[0];
+ h+='<div class="tcard"><h2 style="display:none">doubt_clearing</h2><h2>Doubt clearing days</h2><div class="meta">Online. Teachers share Google Meet links in advance. Keep a list of questions ready.</div><ul class="dcl">'+DOUBT.map(function(d){return '<li class="'+(d<today?"past":d===nd?"next":"")+'">'+dOf(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+'</li>'}).join("")+'</ul></div>';
+ // exam day
+ h+='<div class="tcard"><h2 style="display:none">exam_day</h2><h2>Exam day</h2><ul class="rules"><li>Be in school by <b>8:10 am</b>, whatever time the paper starts</li><li>Full school uniform, or you cannot sit the paper</li><li>Your own water bottle and all your stationery</li><li>No phone, no smartwatch, no gadgets</li><li>Car pick-up 12:10 pm, bus 12 noon</li></ul><div class="exmeta" style="margin-top:10px">To move to Grade 12 you need at least 35% in each subject (the average of all the year\'s assessments) and 75% attendance.</div></div>';
+ // after
+ h+='<div class="tcard"><h2 style="display:none">after_exams</h2><h2>After the exams</h2><ul class="aft">'+AFTER.map(function(a){return '<li><span>'+a[1]+'</span><b>'+a[0]+'</b></li>'}).join("")+'</ul></div>';
+ return h+'</div></div>'}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-exsyl]");if(b){exOpen[b.dataset.exsyl]=!exOpen[b.dataset.exsyl];render();return}
+ b=e.target.closest("[data-exck]");if(b){st.exdone=st.exdone||{};var k=b.dataset.exck,was=!!st.exdone[k];if(was)delete st.exdone[k];else st.exdone[k]=Date.now();save();render();if(!was)cheer(pick(["Ready for it.","One less worry.","Sorted."]),"",1600)}});
+function evDots(iso){var es=evOn(iso),ex=EXAMS.filter(function(e){return e.d===iso}),dc=DOUBT.indexOf(iso)>=0;if(!es.length&&!ex.length&&!dc)return "";
+ return '<span class="evdots">'+ex.map(function(e){return '<i class="'+(e.k==="paper"?"ev-exam":"ev-viva2")+'"></i>'}).join("")+(dc?'<i class="ev-doubt"></i>':'')+es.slice(0,3).map(function(e){return '<i class="ev-'+e.type+'"></i>'}).join("")+'</span>'}
+document.addEventListener("click",function(e){var b=e.target.closest(".veil [data-pg]");if(b){var v=b.closest(".veil");setTimeout(function(){if(v.parentNode)v.remove()},0)}},true);
+function examDayHTML(iso){var ex=EXAMS.filter(function(e){return e.d===iso}),dc=DOUBT.indexOf(iso)>=0;if(!ex.length&&!dc)return "";
+ return '<div class="exday">'+ex.map(function(e){return '<b>'+esc(e.t)+'</b>'+(e.k==="paper"?' · reading 8:40, writing 8:55 to 11:55':' · '+esc(e.x))}).join("<br>")+(dc?(ex.length?'<br>':'')+'<b>Doubt clearing</b> · online, Meet link from teachers':'')+'<br><button class="link" data-pg="exams">open the exams page</button></div>'}
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
