@@ -605,6 +605,17 @@ body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
 .gacts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .gtip{font-size:11px;color:var(--soft);text-align:center;margin-top:8px}
 body.night .arcade{background-color:var(--bg)}
+/* ===== v4.3 More opens as a pop-out menu ===== */
+@media(min-width:761px){.side{z-index:20}
+.side .more{position:absolute;left:calc(100% + 10px);top:118px;z-index:9;display:grid;grid-template-columns:repeat(3,92px);gap:6px;padding:0 12px 12px;background:var(--paper);border:2px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line)}}
+@media(max-width:760px){.side .more{position:absolute;left:8px;right:8px;top:100%;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 8px 8px;background:var(--paper);border:2px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--line)}}
+.side .more::before{content:"more.txt";grid-column:1/-1;margin:0 -12px 6px;padding:5px 12px;background:var(--title);border-bottom:2px solid var(--line);border-radius:9px 9px 0 0;font-family:"Courier Prime",monospace;font-weight:700;font-size:13px;color:var(--ink)}
+@media(max-width:760px){.side .more::before{margin:0 -8px 4px}}
+body .side .more .sn,body .side .more .sn.on{margin:0;width:100%;min-width:0;border:2px solid transparent;border-radius:10px}
+body .side .more .sn.on{border-color:var(--line);background:var(--hover)}
+body .side .more .sn:hover{background:var(--hover)}
+.side .more.anim{animation:moreIn .22s ease-out}
+
 /* ===== v4.2 3D book ===== */
 .bkstage{perspective:2200px;perspective-origin:50% 30%}
 .bk{rotate:x 7deg;transform-origin:50% 100%;margin-bottom:30px;box-shadow:0 0 0 6px var(--folder),0 0 0 8px var(--line)}
@@ -1591,6 +1602,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["4.3","21 Dec 2026","More menu pops out",["More now opens as a small menu beside the sidebar, so every page is one tap away without scrolling","When you are on another page, the More button shows its name","Tap outside the menu or press Esc to close it"]],
 ["4.2","21 Dec 2026","A 3D book",["A turning page no longer gets its corners cut off at the top of the screen","The book now looks like a real one: tilted towards you, with a thick stack of pages, a curved spine and a shadow underneath","Fixed the calendar squares showing through from another page"]],
 ["4.1","21 Dec 2026","A livelier book",["The book now opens from its cover when you arrive on the dashboard","Chapter names sweep across as the pages turn, and the page content slides in","A little tomato rolls along the progress line as you read","Pages bend slightly as they turn, and other pages fade in more smoothly"]],
 ["4.0","21 Dec 2026","The dashboard is a book",["Your dashboard is now a book: scroll and the pages turn. Today, Plan, Deadlines and This week each get their own spread","Use the arrows or the chapter buttons under the book to jump, or the arrow keys","The sidebar is tidier: everything except the Dashboard now lives under More","More room to breathe all round"]],
@@ -2324,6 +2336,27 @@ function bookSync(){if(page!==bkPgPrev){var first=bkPgPrev===null;bkPgPrev=page;
  var nb=document.querySelectorAll(".bkb");if(nb.length===2){nb[0].disabled=cur<=0;nb[1].disabled=cur>=b.S-1}
  var hn=document.getElementById("bkhint");if(hn)hn.style.opacity=Math.max(0,1-b.p*3);
  if(cur!==bkCur){bkCur=cur;if(!bkCalm())(wide?[2*cur,2*cur+1]:[cur]).forEach(function(pi){var el=bk.querySelector('.pgin[data-pi="'+pi+'"]');if(!el)return;el.classList.remove("stag");void el.offsetWidth;el.style.setProperty("--d",intro?Math.max(0,(650-iel)/1000)+"s":".06s");el.classList.add("stag");setTimeout(function(){el.classList.remove("stag")},1700)})}}
+
+
+/* ==================== v4.3: More is a pop-out menu, so it never needs scrolling ==================== */
+var MORE_NAMES={subjects:"Subjects",plan:"Timetable",exams:"Exams",badges:"Badges"};
+function sideHTML(){var open=moreOpen||tOpen||menuOpen||(typeof thOpen!=="undefined"&&thOpen),running=tm.mode!=="idle",away=page!=="today";
+ var h='<aside class="side"><div class="me"><button class="av" data-outfit="1" title="Tap: wardrobe. Double-tap: a trick">'+tomato(58,typeof isSleepy==="function"&&isSleepy()?"brk":"focus")+'</button><div class="mename"><b>Adu</b>'+flameHTML()+'</div></div>';
+ function it(pg,ic,lb){return '<button class="sn'+(page===pg?" on":"")+'" data-pg="'+pg+'"><span class="ic">'+IC[ic]+'</span>'+lb+'</button>'}
+ h+=it("today","home","Dashboard");
+ var lbl=!open&&running?'<span id="tmt">'+(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||")+'</span>':(away&&MORE_NAMES[page]?MORE_NAMES[page]:"More");
+ h+='<button class="sn'+(open?" open":"")+(away||open?" on":"")+'" data-more="1" aria-expanded="'+open+'"><span class="ic">'+(!open&&running?tomato(30,tm.mode==="brk"?"brk":(tm.run?"focus":"")):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>')+'</span><span>'+lbl+'<span class="chev">&#9656;</span></span></button>';
+ if(open){h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("subjects","book","Subjects")+it("plan","cal","Timetable")+it("exams","exam","Exams")+sideTimer()+it("badges","star","Badges");
+  h+='<div class="celwrap"><button class="sn" id="celb"><span class="ic">'+IC.smile+'</span>Stickers</button>';
+  if(menuOpen){var pool=REWARDS.map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x.img}),sel=(typeof st.cel==="number"&&REWARDS[st.cel]&&REWARDS[st.cel].img)?st.cel:"random";
+   h+='<div class="celmenu"><h4>Choose your celebration</h4><div class="tiles"><button class="tile'+(sel==="random"?" on":"")+'" data-cel="random"><span class="rnd">?</span><span class="cap">Random</span></button>';
+   pool.forEach(function(o){h+='<button class="tile'+(sel===o.i?" on":"")+'" data-cel="'+o.i+'"><img alt="" src="'+o.x.img+'"><span class="cap">'+esc(o.x.msg)+'</span></button>'});h+='</div></div>'}
+  h+='</div>'+themeHTML()+'</div>'}
+ moreAnim=false;return h+'</aside>'}
+document.addEventListener("click",function(e){if(!moreOpen)return;if(e.target.closest("[data-more]"))return;
+ if(e.target.closest(".more [data-pg]")){moreOpen=false;return}
+ if(!e.target.closest(".side")&&!e.target.closest(".veil")){moreOpen=false;setTimeout(function(){if(!moreOpen)render()},0)}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&moreOpen){moreOpen=false;tOpen=false;menuOpen=false;if(typeof thOpen!=="undefined")thOpen=false;render()}});
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
