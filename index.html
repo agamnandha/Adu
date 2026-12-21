@@ -605,6 +605,58 @@ body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
 .gacts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .gtip{font-size:11px;color:var(--soft);text-align:center;margin-top:8px}
 body.night .arcade{background-color:var(--bg)}
+/* ===== v4.0 book dashboard + sidebar dropdown ===== */
+.app:has(.bktrack) .mainc{padding:30px 44px 44px}
+@media(max-width:760px){.app:has(.bktrack) .mainc{padding:18px 14px 30px}}
+@media(min-width:761px){.app:has(.bktrack) .side{position:sticky;top:0;align-self:start;min-height:100vh}}
+.bktrack{position:relative;margin-top:6px}
+.bkstage{position:sticky;top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.bk{position:relative;width:100%;max-width:1180px;border:2px solid var(--line);border-radius:14px;background:var(--line);box-shadow:0 0 0 5px var(--folder),0 0 0 7px var(--line),10px 14px 0 2px rgba(58,42,36,.16)}
+.bk.one{max-width:560px}
+.bk .pg{position:absolute;top:0;bottom:0;background:var(--paper);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk.wide .pg.l{left:0;width:50%;border-radius:11px 0 0 11px}
+.bk.wide .pg.r{right:0;width:50%;border-radius:0 11px 11px 0}
+.bk.wide .pg.l::after,.bk.wide .pg.r::after{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none}
+.bk.wide .pg.l::after{right:0;background:linear-gradient(90deg,transparent,rgba(58,42,36,.13))}
+.bk.wide .pg.r::after{left:0;background:linear-gradient(270deg,transparent,rgba(58,42,36,.13))}
+.bk.one .pg{left:0;right:0;border-radius:11px}
+.bk .leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transform-origin:0 50%;will-change:transform}
+.bk.wide .leaf{left:50%;width:50%}
+.bk.wide .leaf .pg{left:0;right:0;width:100%}
+.bk.wide .leaf .pg.b{transform:rotateY(180deg)}
+.bk.one .leaf{left:0;right:0}
+.bk .pgsh{position:absolute;inset:0;background:#3a2a24;opacity:var(--sh,0);pointer-events:none}
+.pgin{position:absolute;inset:0;display:flex;flex-direction:column;padding:20px 34px 14px}
+.bk.one .pgin{padding:16px 20px 12px}
+.pgh{display:flex;justify-content:space-between;font-family:"Courier Prime",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:16px;flex:none}
+.pgb{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:6px;scrollbar-width:thin}
+.pgn{flex:none;text-align:center;font-family:"Courier Prime",monospace;font-size:12px;color:var(--soft);padding-top:8px}
+body .bk .tcard{border:0;background:transparent;padding:0;margin:0 0 26px!important;border-radius:0}
+body .bk .tcard>.tbar{display:none}
+body .bk .tcard>h2{font-size:24px;margin-top:0}
+body .bk .big-h{font-size:26px}
+.bk .dbtns{margin-bottom:8px}
+.bknav{display:flex;align-items:center;gap:14px;font-family:"Courier Prime",monospace}
+.bkb{width:34px;height:34px;border:2px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;line-height:1;padding:0;box-shadow:2px 2px 0 var(--line)}
+.bkb[disabled]{opacity:.35;cursor:default;box-shadow:none}
+.bkdots{display:flex;gap:8px;align-items:center}
+.bkdots button{border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:3px 12px;transition:background .25s}
+.bkdots button.on{background:var(--folder)}
+.bk.one~.bknav .bkdots button{width:12px;height:12px;padding:0;font-size:0}
+.bkprog{width:100%;max-width:1180px;height:4px;border-radius:3px;background:rgba(58,42,36,.14);overflow:hidden}
+.bkprog i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+.bkhint{position:absolute;bottom:2px;right:6px;font-size:11px;color:var(--soft);pointer-events:none;transition:opacity .3s}
+@media(max-width:760px){.bkhint{display:none}}
+/* sidebar dropdown */
+.more{display:flex;flex-direction:column}
+.more.anim{animation:moreIn .28s ease-out}
+@keyframes moreIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.sn .chev{display:inline-block;transition:transform .25s;margin-left:3px;font-size:10px}
+.sn.open .chev{transform:rotate(180deg)}
+.side .more .spacer{display:none}
+@media(max-width:760px){.more{display:contents}}
+@media(prefers-reduced-motion:reduce){.more.anim{animation:none}}
+
 /* ===== v3.4 night before ===== */
 .calm{border:2px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:4px 4px 0 var(--line);margin-bottom:18px;overflow:hidden}
 .calm .tbar{margin:0;border-radius:10px 10px 0 0}
@@ -1334,7 +1386,7 @@ function render(){var qf=document.activeElement&&document.activeElement.id==="q"
  var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":page==="exams"?"Adu's Exams":"Adu's "+SUBJ[subj].name;
  var inner=page==="today"?dashHTML():page==="badges"?badgesPage():page==="plan"?planEditorHTML():page==="exams"?examsPage():subjectsHTML();
  var h=shell(title,inner);if(fsOn)h+=fsHTML();
- $("#app").innerHTML=h;document.documentElement.style.setProperty("--sky",'url("'+(night?NSKY:DSKY)+'")');decorate();
+ $("#app").innerHTML=h;document.documentElement.style.setProperty("--sky",'url("'+(night?NSKY:DSKY)+'")');decorate();if(typeof bookSync==="function")bookSync();
  if(qf){var q=document.getElementById("q");q.focus();q.setSelectionRange(q.value.length,q.value.length);showResults()}}
 function showResults(){var box=document.getElementById("qres");if(!box)return;var q=qText.trim().toLowerCase();if(q.length<2){box.innerHTML="";return}
  var res=[];Object.keys(SUBJ).forEach(function(k){SUBJ[k].units.forEach(function(u,ui){topics(u).forEach(function(t){if(t.n.toLowerCase().indexOf(q)>=0||u.n.toLowerCase().indexOf(q)>=0)res.push([k,ui,t,u])})})});
@@ -1492,6 +1544,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["4.0","21 Dec 2026","The dashboard is a book",["Your dashboard is now a book: scroll and the pages turn. Today, Plan, Deadlines and This week each get their own spread","Use the arrows or the chapter buttons under the book to jump, or the arrow keys","The sidebar is tidier: everything except the Dashboard now lives under More","More room to breathe all round"]],
 ["3.4","21 Dec 2026","Night before an exam",["From 5 pm the evening before any paper, practical or viva, the dashboard shows a calm get-ready checklist instead of more study","A short glance-over list with your weak topics for that paper, and nothing new","Sleepy mode starts at 10 pm that night, and the tomato sends you to bed","On the morning of the exam, a good luck card with the reporting time"]],
 ["3.3","21 Dec 2026","Exams page",["New Exams page in the sidebar with the full Grade 11 year-end datesheet: theory papers, practicals and vivas, doubt clearing days","Countdown to the next exam, and a readiness bar for each paper based on the topics you have practised","Tap see syllabus on any paper to check each unit, and what is not in the exam","Exam days and doubt clearing days now show on the calendar","Added the exam syllabus topics that were missing: English Language, CS Encodings, Introduction to Python and text file handling"]],
 ["3.2","7 Dec 2026","Daily postcards",["The travelling tomato now sends a postcard every day, not just on weekends","18 new places, from Halifax and St. John's to Yellowknife and the Bay of Fundy, so a full month before any repeat","New postcard scenes: the sea and the northern lights"]],
@@ -2141,6 +2194,60 @@ function nbPop(){if(!nbOn()||holding||document.querySelector(".veil"))return;var
  if(page!=="today"){page="today";try{history.replaceState(null,"","#today")}catch(_){}}render();
  var v=modal('<div class="verdict">'+MOON+'<h3>Tomorrow is '+esc(e.t)+'</h3><p>Tonight is for getting ready and resting, not cramming. Your checklist is on the dashboard.</p><button class="btn" data-ok="1">Continue</button></div>',"terms");v.addEventListener("click",function(x){if(x.target.closest("[data-ok]"))v.remove()})}
 setInterval(nbPop,5000);
+
+
+/* ==================== v4.0: the dashboard is a book, the sidebar has a dropdown ==================== */
+function bkWide(){return window.innerWidth>=1080}
+function bookPages(){function or(h,t){return h||'<div class="tcard"><h2>'+t+'</h2><p class="rt">Nothing here yet.</p></div>'}
+ return [{c:"Today",h:briefHTML()},{c:"Today",h:timelineHTML()},{c:"Plan",h:todoHTML()},{c:"Plan",h:calHTML()},{c:"Deadlines",h:or(eventsCardHTML(),"Deadlines")},{c:"Revision",h:or(revCardsHTML(),"Revision schedule")},{c:"This week",h:or(weekHTML(),"This week")},{c:"Extras",h:contractHTML()+postcardCard()}]}
+var BKCH=["Today","Plan","Deadlines","This week"];
+function pgHTML(p,i){return '<div class="pgin"><div class="pgh"><span>'+p.c+'</span><span>adu\'s book</span></div><div class="pgb">'+p.h+'</div><div class="pgn">'+(i+1)+'</div></div><i class="pgsh"></i>'}
+function dashHTML(){var P=bookPages(),wide=bkWide(),n=P.length,S=wide?n/2:n,vh=window.innerHeight,stage=Math.max(500,vh-16),seg=Math.round(vh*(wide?.6:.5)),bh=stage-(wide?92:84),k;
+ var h=bdayCardHTML()+nightBeforeHTML()+'<div class="bktrack" id="bktrack" data-s="'+S+'" data-seg="'+seg+'" style="height:'+(stage+(S-1)*seg)+'px"><div class="bkstage" style="height:'+stage+'px"><div class="bk '+(wide?"wide":"one")+'" id="bk" style="height:'+bh+'px">';
+ if(wide){h+='<div class="pg l">'+pgHTML(P[0],0)+'</div><div class="pg r">'+pgHTML(P[n-1],n-1)+'</div>';
+  for(k=0;k<S-1;k++)h+='<div class="leaf" data-k="'+k+'"><div class="pg f">'+pgHTML(P[2*k+1],2*k+1)+'</div><div class="pg b">'+pgHTML(P[2*k+2],2*k+2)+'</div></div>'}
+ else{h+='<div class="pg">'+pgHTML(P[n-1],n-1)+'</div>';for(k=0;k<n-1;k++)h+='<div class="leaf" data-k="'+k+'"><div class="pg f">'+pgHTML(P[k],k)+'</div></div>'}
+ h+='</div><div class="bknav"><button class="bkb" data-bk="prev" aria-label="Previous page">&lsaquo;</button><div class="bkdots">';
+ for(k=0;k<S;k++)h+='<button data-bk="'+k+'" aria-label="Page '+(k+1)+'">'+(wide?BKCH[k]:"")+'</button>';
+ h+='</div><button class="bkb" data-bk="next" aria-label="Next page">&rsaquo;</button></div><div class="bkprog"><i id="bkp"></i></div><div class="bkhint" id="bkhint">scroll to turn the page</div></div></div>';return h}
+function bkInfo(){var t=document.getElementById("bktrack");if(!t)return null;var S=+t.dataset.s,seg=+t.dataset.seg,top=t.getBoundingClientRect().top+window.scrollY-8;
+ return{S:S,seg:seg,top:top,p:Math.max(0,Math.min(S-1,(window.scrollY-top)/seg))}}
+function bookSync(){var b=bkInfo();if(!b)return;var bk=document.getElementById("bk"),wide=bk.classList.contains("wide"),ls=bk.querySelectorAll(".leaf"),n=ls.length+1;
+ for(var i=0;i<ls.length;i++){var l=ls[i],k=+l.dataset.k,x=Math.max(0,Math.min(1,b.p-k)),u=Math.max(0,Math.min(1,(x-.12)/.76)),e=u*u*(3-2*u),f=l.children[0],bb=l.children[1];
+  if(wide){l.style.transform="perspective(2600px) rotateY("+(-180*e).toFixed(2)+"deg)";l.style.zIndex=e<.5?n-k:k+1;f.style.pointerEvents=e<.5?"auto":"none";if(bb)bb.style.pointerEvents=e<.5?"none":"auto";l.style.setProperty("--sh",(Math.sin(Math.PI*e)*.1).toFixed(3))}
+  else{l.style.transform="perspective(1800px) rotateY("+(-100*e).toFixed(2)+"deg)";l.style.zIndex=n-k;l.style.opacity=e<.55?1:Math.max(0,1-(e-.55)/.4);l.style.visibility=e>=.99?"hidden":"visible";l.style.pointerEvents=e>.3?"none":"auto";l.style.setProperty("--sh",(e*.12).toFixed(3))}}
+ var pr=document.getElementById("bkp");if(pr)pr.style.width=(b.S>1?b.p/(b.S-1)*100:100)+"%";
+ var cur=Math.round(b.p),ds=document.querySelectorAll(".bkdots button");for(i=0;i<ds.length;i++)ds[i].classList.toggle("on",i===cur);
+ var nb=document.querySelectorAll(".bkb");if(nb.length===2){nb[0].disabled=cur<=0;nb[1].disabled=cur>=b.S-1}
+ var hn=document.getElementById("bkhint");if(hn)hn.style.opacity=Math.max(0,1-b.p*3)}
+function bkGo(i){var b=bkInfo();if(!b)return;i=Math.max(0,Math.min(b.S-1,i));window.scrollTo({top:Math.round(b.top+i*b.seg),behavior:"smooth"})}
+var bkRaf=0,bkIdle=null,bkTouch=false;
+function bkSnap(){if(bkTouch)return;var b=bkInfo();if(!b)return;if(window.scrollY<=b.top||window.scrollY>=b.top+(b.S-1)*b.seg)return;var r=Math.round(b.p);if(Math.abs(b.p-r)>.015)bkGo(r)}
+window.addEventListener("scroll",function(){if(!bkRaf)bkRaf=requestAnimationFrame(function(){bkRaf=0;bookSync()});clearTimeout(bkIdle);bkIdle=setTimeout(bkSnap,170)},{passive:true});
+window.addEventListener("touchstart",function(){bkTouch=true},{passive:true});
+window.addEventListener("touchend",function(){bkTouch=false;clearTimeout(bkIdle);bkIdle=setTimeout(bkSnap,260)},{passive:true});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-bk]");if(!b||b.disabled)return;var i=bkInfo();if(!i)return;var c=Math.round(i.p),v=b.dataset.bk;bkGo(v==="prev"?c-1:v==="next"?c+1:+v)});
+document.addEventListener("keydown",function(e){if(page!=="today"||document.querySelector(".veil,.arcade,.fs"))return;var t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT")return;var i=bkInfo();if(!i)return;
+ if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();bkGo(Math.round(i.p)+1)}else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();bkGo(Math.round(i.p)-1)}});
+var bkW=window.innerWidth,bkRz=null;
+window.addEventListener("resize",function(){clearTimeout(bkRz);bkRz=setTimeout(function(){if(page!=="today"||window.innerWidth===bkW)return;bkW=window.innerWidth;var t=document.activeElement&&document.activeElement.tagName;if(t==="INPUT"||t==="TEXTAREA")return;render()},200)});
+/* sidebar: everything except the dashboard lives in a dropdown */
+var moreOpen=false,moreAnim=false,sidePrev=null;
+function sideHTML(){if(sidePrev!==page){if(page==="today"){if(sidePrev!==null)moreOpen=false}else moreOpen=true;sidePrev=page}
+ var open=moreOpen||tOpen||menuOpen||(typeof thOpen!=="undefined"&&thOpen),running=tm.mode!=="idle";
+ var h='<aside class="side"><div class="me"><button class="av" data-outfit="1" title="Tap: wardrobe. Double-tap: a trick">'+tomato(58,typeof isSleepy==="function"&&isSleepy()?"brk":"focus")+'</button><div class="mename"><b>Adu</b>'+flameHTML()+'</div></div>';
+ function it(pg,ic,lb){return '<button class="sn'+(page===pg?" on":"")+'" data-pg="'+pg+'"><span class="ic">'+IC[ic]+'</span>'+lb+'</button>'}
+ h+=it("today","home","Dashboard");
+ h+='<button class="sn'+(open?" open":"")+'" data-more="1" aria-expanded="'+open+'"><span class="ic">'+(!open&&running?tomato(30,tm.mode==="brk"?"brk":(tm.run?"focus":"")):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>')+'</span><span>'+(!open&&running?'<span id="tmt">'+(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||")+'</span>':'More')+'<span class="chev">&#9662;</span></span></button>';
+ if(open){h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("subjects","book","Subjects")+it("plan","cal","Timetable")+it("exams","exam","Exams")+sideTimer()+it("badges","star","Badges");
+  h+='<div class="celwrap"><button class="sn" id="celb"><span class="ic">'+IC.smile+'</span>Stickers</button>';
+  if(menuOpen){var pool=REWARDS.map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x.img}),sel=(typeof st.cel==="number"&&REWARDS[st.cel]&&REWARDS[st.cel].img)?st.cel:"random";
+   h+='<div class="celmenu"><h4>Choose your celebration</h4><div class="tiles"><button class="tile'+(sel==="random"?" on":"")+'" data-cel="random"><span class="rnd">?</span><span class="cap">Random</span></button>';
+   pool.forEach(function(o){h+='<button class="tile'+(sel===o.i?" on":"")+'" data-cel="'+o.i+'"><img alt="" src="'+o.x.img+'"><span class="cap">'+esc(o.x.msg)+'</span></button>'});h+='</div></div>'}
+  h+='</div>'+themeHTML()+'</div>'}
+ moreAnim=false;return h+'</aside>'}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-more]");if(!b)return;e.stopPropagation();var open=moreOpen||tOpen||menuOpen||(typeof thOpen!=="undefined"&&thOpen);
+ if(open){moreOpen=false;tOpen=false;menuOpen=false;if(typeof thOpen!=="undefined")thOpen=false}else{moreOpen=true;moreAnim=true}render()},true);
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
