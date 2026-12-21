@@ -605,6 +605,27 @@ body .gm:hover{transform:scale(1.04);box-shadow:0 0 14px 3px var(--glow)}
 .gacts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .gtip{font-size:11px;color:var(--soft);text-align:center;margin-top:8px}
 body.night .arcade{background-color:var(--bg)}
+/* ===== v3.4 night before ===== */
+.calm{border:2px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:4px 4px 0 var(--line);margin-bottom:18px;overflow:hidden}
+.calm .tbar{margin:0;border-radius:10px 10px 0 0}
+.calmb{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:20px;padding:16px 20px;align-items:start}
+@media (max-width:900px){.calmb{grid-template-columns:1fr}}
+.calm h3{font-family:"Courier Prime",monospace;font-size:20px;margin:0}
+.calm .csub{font-size:12px;color:var(--soft);margin:4px 0 0}
+.calm .msg{font-size:13px;line-height:1.55;margin:10px 0 0}
+.calm h5{font-family:"Courier Prime",monospace;font-size:13px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.nbl{list-style:none;margin:0;padding:0}
+.nbl li{margin:0 0 6px}
+.nbl button{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left}
+.nbl .bx{width:18px;height:18px;flex:none;border:2px solid var(--line);border-radius:5px;background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.nbl button.on .bx{background:var(--done)}
+.nbl button.on span:last-child{text-decoration:line-through;color:var(--soft)}
+.glance{list-style:none;margin:0;padding:0;font-size:13px}
+.glance li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.glance li:last-child{border-bottom:0}
+.calm .moon{flex:none}
+.calm.morning{background:var(--folder)}
+
 /* ===== v3.3 exams ===== */
 .exgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 .exgrid>div>.tcard+.tcard{margin-top:18px}
@@ -1049,7 +1070,7 @@ function unlockAudio(){try{if(!actx){var A=window.AudioContext||window.webkitAud
 function chime(){try{if(!actx)return;var t=actx.currentTime;[0,.25,.5].forEach(function(o,i){var g=actx.createGain(),os=actx.createOscillator();os.frequency.value=[660,880,990][i];os.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(.3,t+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t+o+.4);os.start(t+o);os.stop(t+o+.45)})}catch(e){}}
 function flash(msg){stopFlash();var on=false;flashT=setInterval(function(){document.title=(on=!on)?msg:baseTitle},900)}
 function stopFlash(){if(flashT){clearInterval(flashT);flashT=null;document.title=baseTitle}}
-function startMode(mode,mins){tm.mode=mode;tm.total=mins*60000;tm.end=Date.now()+mins*60000;tm.left=mins*60000;tm.run=true;tSave();if(mode==="focus"&&typeof deskGate==="function")deskGate()}
+function startMode(mode,mins){tm.mode=mode;tm.total=mins*60000;tm.end=Date.now()+mins*60000;tm.left=mins*60000;tm.run=true;tSave();if(mode==="focus"&&typeof deskGate==="function")deskGate();if(mode==="focus"&&typeof nbNudge==="function")nbNudge()}
 function focusDone(){lastSubj=tm.tsubj||null;var L=lens(),fm=Math.round((tm.total||L.f*60000)/60000);tm.count++;if(tm.count%4===0)st.cycles=(st.cycles||0)+1;if(tm.slot&&tm.slot.d===dkey()){st.pl=st.pl||{};st.pl[tm.slot.d]=st.pl[tm.slot.d]||{};st.pl[tm.slot.d][tm.slot.i]=1}tm.slot=null;
  var k=dkey();st.log=st.log||{};st.log[k]=st.log[k]||{};var sk=tm.tsubj||subj;st.log[k][sk]=(st.log[k][sk]||0)+fm;
  if(tm.topic){st.tmin=st.tmin||{};st.tmin[tm.topic]=(st.tmin[tm.topic]||0)+fm}
@@ -1286,7 +1307,7 @@ function weekHTML(){var w=weekStats(),goal=0;[0,1,2,3,4,5,6].forEach(function(d)
  var top="",mx=0;for(var k in w.per)if(w.per[k]>mx){mx=w.per[k];top=SUBJ[k]?SUBJ[k].name:""}
  var h='<div class="tcard wide" id="wrap"><h2>This week</h2><div class="wk"><div><p><b>'+hm(w.tot)+'</b> focused out of a '+hm(goal)+' plan. <b>'+w.pr+'</b> topic'+(w.pr===1?"":"s")+' practised, <b>'+w.rv+'</b> revision'+(w.rv===1?"":"s")+', '+streak()+'-day streak.</p><p style="color:var(--soft)">'+(top?"Most time on "+esc(top)+". ":"")+'Read this in your Sunday 7:30 review.</p></div>';
  h+=ring(w.tot/Math.max(1,goal),"var(--done)","weekly goal")+ring(all/tw,"var(--accent)","whole syllabus")+'</div></div>';return h}
-function dashHTML(){return bdayCardHTML()+'<div class="dash"><div>'+timelineHTML()+postcardCard()+todoHTML()+contractHTML()+'</div><div class="dright">'+briefHTML()+calHTML()+eventsCardHTML()+revCardsHTML()+weekHTML()+'</div></div>'}
+function dashHTML(){return bdayCardHTML()+nightBeforeHTML()+'<div class="dash"><div>'+timelineHTML()+postcardCard()+todoHTML()+contractHTML()+'</div><div class="dright">'+briefHTML()+calHTML()+eventsCardHTML()+revCardsHTML()+weekHTML()+'</div></div>'}
 function subjectsHTML(){var u=UNITS[cur],a=topics(u),o=Math.round(overall()*100),h='<div class="tabs subtabs">';
  Object.keys(SUBJ).forEach(function(k){h+='<button class="tab'+(k===subj?" on":"")+'" data-s="'+k+'">'+SUBJ[k].name+'</button>'});h+='</div><div class="sgrid"><div>';
  h+='<div class="tcard"><h2>units</h2><div class="overall" style="margin-bottom:12px"><div class="num">'+o+'%</div><div class="lbl">of '+SUBJ[subj].name+(subj==="s"||subj==="e"?", by topics done":", weighted by exam marks")+'</div><div class="bar"><i style="width:'+o+'%"></i></div></div><ul class="units">';
@@ -1471,6 +1492,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["3.4","21 Dec 2026","Night before an exam",["From 5 pm the evening before any paper, practical or viva, the dashboard shows a calm get-ready checklist instead of more study","A short glance-over list with your weak topics for that paper, and nothing new","Sleepy mode starts at 10 pm that night, and the tomato sends you to bed","On the morning of the exam, a good luck card with the reporting time"]],
 ["3.3","21 Dec 2026","Exams page",["New Exams page in the sidebar with the full Grade 11 year-end datesheet: theory papers, practicals and vivas, doubt clearing days","Countdown to the next exam, and a readiness bar for each paper based on the topics you have practised","Tap see syllabus on any paper to check each unit, and what is not in the exam","Exam days and doubt clearing days now show on the calendar","Added the exam syllabus topics that were missing: English Language, CS Encodings, Introduction to Python and text file handling"]],
 ["3.2","7 Dec 2026","Daily postcards",["The travelling tomato now sends a postcard every day, not just on weekends","18 new places, from Halifax and St. John's to Yellowknife and the Bay of Fundy, so a full month before any repeat","New postcard scenes: the sea and the northern lights"]],
 ["3.1","5 Dec 2026","Tomato life",["Fan mail: every few days the tomato writes you a letter","Pet tricks: double-tap the tomato in the sidebar. Badges teach it new tricks","Sleepy mode after 11 pm: the site dims and the tomato goes to bed","Clear a whole unit and every sticker rains down to celebrate","Weekend postcards: the tomato travels around Canada and writes to you"]],
@@ -1948,7 +1970,7 @@ function doTrick(el){var ok=tricksOk(),t=pick(ok);el.classList.remove("tr-wiggle
 function tricksHTML(){var n=nBadges();return '<p class="tricks">Double-tap the tomato in the sidebar for a trick. Learned: <b>'+tricksOk().map(function(t){return t[0]}).join(", ")+'</b>'+TRICKS.filter(function(t){return n<t[2]}).map(function(t,i){return (i?", ":". Still learning: ")+t[0]+" ("+t[2]+" badges)"}).join("")+'</p>'}
 
 /* ---------- sleepy mode after 11 pm ---------- */
-function isSleepy(){var h=new Date().getHours();return h>=23||h<5}
+function isSleepy(){var h=new Date().getHours();return h>=23||h<5||(h>=22&&typeof nbExam==="function"&&!!nbExam())}
 var sleepVeil=null,zzzEl=null;
 function sleepCheck(){var s=isSleepy(),was=document.body.classList.contains("sleepy");document.body.classList.toggle("sleepy",s);
  if(s&&!sleepVeil){sleepVeil=document.createElement("div");sleepVeil.className="sleepveil";document.body.appendChild(sleepVeil)}
@@ -1956,7 +1978,7 @@ function sleepCheck(){var s=isSleepy(),was=document.body.classList.contains("sle
  if(s!==was)render();
  if(!s)return;var tag=dkey(new Date(Date.now()-6*3600000));try{if(localStorage.getItem("adu-sleepy")===tag)return;localStorage.setItem("adu-sleepy",tag)}catch(e){}
  if(!zzzEl){zzzEl=document.createElement("div");zzzEl.className="zzz";document.body.appendChild(zzzEl);zzzEl.addEventListener("click",function(){zzzEl.classList.remove("on")})}
- zzzEl.innerHTML='<div class="tbar"><span>goodnight.txt</span></div><div class="nb">'+tomato(54,"brk")+'<div><b>*yawn*</b><br>The tomato is going to bed. Maybe you should too. Sleep helps everything you studied today stick.</div></div>';
+ zzzEl.innerHTML='<div class="tbar"><span>goodnight.txt</span></div><div class="nb">'+tomato(54,"brk")+'<div><b>*yawn*</b><br>'+(typeof nbExam==="function"&&nbExam()?'Big day tomorrow: '+esc(nbExam().t)+'. Sleep now. You know more than you think.':'The tomato is going to bed. Maybe you should too. Sleep helps everything you studied today stick.')+'</div></div>';
  setTimeout(function(){zzzEl.classList.add("on")},400);setTimeout(function(){zzzEl.classList.remove("on")},15000)}
 setTimeout(sleepCheck,1500);setInterval(sleepCheck,60000);
 
@@ -2092,6 +2114,33 @@ function evDots(iso){var es=evOn(iso),ex=EXAMS.filter(function(e){return e.d===i
 document.addEventListener("click",function(e){var b=e.target.closest(".veil [data-pg]");if(b){var v=b.closest(".veil");setTimeout(function(){if(v.parentNode)v.remove()},0)}},true);
 function examDayHTML(iso){var ex=EXAMS.filter(function(e){return e.d===iso}),dc=DOUBT.indexOf(iso)>=0;if(!ex.length&&!dc)return "";
  return '<div class="exday">'+ex.map(function(e){return '<b>'+esc(e.t)+'</b>'+(e.k==="paper"?' · reading 8:40, writing 8:55 to 11:55':' · '+esc(e.x))}).join("<br>")+(dc?(ex.length?'<br>':'')+'<b>Doubt clearing</b> · online, Meet link from teachers':'')+'<br><button class="link" data-pg="exams">open the exams page</button></div>'}
+
+
+/* ==================== v3.4: night before an exam ==================== */
+function nbExam(){var t=new Date();t.setDate(t.getDate()+1);var iso=isoOf(t);return EXAMS.filter(function(e){return e.d===iso})[0]||null}
+function todayExam(){var iso=isoOf(new Date());return EXAMS.filter(function(e){return e.d===iso})[0]||null}
+function nbOn(){return !!nbExam()&&new Date().getHours()>=17}
+function nbItems(e){var a=["Uniform ironed and laid out","Pens, pencils, eraser and ruler packed"];
+ if(e.s==="m")a.push("Geometry box packed");
+ if(e.k==="prac")a.push("Practical file and project in the bag");
+ a.push("Water bottle filled","Phone and smartwatch staying at home","Alarm set: in school by 8:10","In bed by 10:30 pm");return a}
+function nbGlance(e){if(e.k!=="paper"){return e.k==="prac"?["Read through your practical file once","Go over the main steps of each experiment or program"]:["Go over your project and key definitions","Think of two things you could say about each text or topic"]}
+ var w=exTopics(e).filter(function(t){return T(t.id).r==="weak"}).slice(0,4).map(function(t){return t.n});
+ return w.length?w.concat(["Formulas and key points only, no new topics"]):["Formulas, definitions and key points only","No new topics tonight"]}
+var MOON='<svg class="moon" width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" fill="#2b3366" stroke="var(--line)" stroke-width="2.5"/><path d="M36 13a17 17 0 1 0 9 26A14 14 0 1 1 36 13z" fill="#fdf1c7"/><g fill="#fde9b8"><rect x="12" y="16" width="3" height="3"/><rect x="18" y="40" width="2" height="2"/><rect x="44" y="18" width="2" height="2"/></g></svg>';
+function nightBeforeHTML(){var te=todayExam(),h=new Date().getHours();
+ if(te&&h<12)return '<div class="calm morning"><div class="tbar"><span>good_luck.txt</span></div><div class="calmb">'+tomato(70,"focus")+'<div><h3>Today: '+esc(te.t)+'</h3><p class="csub">'+exLong(te.d)+(te.k==="paper"?' · reading time 8:40, writing 8:55 to 11:55':' · '+esc(te.x))+'</p><p class="msg">Be in school by 8:10. Deep breath. You have prepared for this, and you know more than you think. Good luck, Adu.</p></div><div><h5>Before you leave</h5><ul class="glance"><li>Uniform on, bag by the door</li><li>Water bottle and stationery</li><li>Phone and smartwatch stay home</li><li>Eat something, even if you are nervous</li></ul></div></div></div>';
+ if(!nbOn())return "";var e=nbExam();st.nb=st.nb||{};var done=st.nb[e.d]||{},items=nbItems(e),n=items.filter(function(_,i){return done[i]}).length;
+ var h2='<div class="calm"><div class="tbar"><span>night_before.txt</span></div><div class="calmb">'+MOON+'<div><h3>Tomorrow: '+esc(e.t)+'</h3><p class="csub">'+exLong(e.d)+(e.k==="paper"?' · reading 8:40 · in school by 8:10':' · '+esc(e.x))+'</p><p class="msg">No new topics tonight. A quick look over the list below, get your things ready, and then sleep. A rested brain remembers more than a tired one that crammed.</p></div>';
+ h2+='<div><h5>Get ready ('+n+' of '+items.length+')</h5><ul class="nbl">'+items.map(function(t,i){return '<li><button class="'+(done[i]?"on":"")+'" data-nb="'+i+'"><span class="bx">'+(done[i]?"✓":"")+'</span><span>'+esc(t)+'</span></button></li>'}).join("")+'</ul>';
+ h2+='<h5 style="margin-top:14px">Glance over</h5><ul class="glance">'+nbGlance(e).map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul></div></div></div>';return h2}
+document.addEventListener("click",function(ev){var b=ev.target.closest("[data-nb]");if(!b)return;var e=nbExam();if(!e)return;st.nb=st.nb||{};var d=st.nb[e.d]=st.nb[e.d]||{},i=+b.dataset.nb;if(d[i])delete d[i];else d[i]=1;save();render();
+ var items=nbItems(e);if(items.every(function(_,j){return d[j]}))celebrate("All set for tomorrow!","Now close the laptop and sleep. You've got this.",4200)});
+function nbNudge(){var e=nbExam();if(e&&new Date().getHours()>=21)setTimeout(function(){cheer("Keep it light tonight.","Big day tomorrow: "+e.t+". Quick look over, then sleep.",3800)},400)}
+function nbPop(){if(!nbOn()||holding||document.querySelector(".veil"))return;var e=nbExam();try{if(localStorage.getItem("adu-nb")===e.d)return;localStorage.setItem("adu-nb",e.d)}catch(x){}
+ if(page!=="today"){page="today";try{history.replaceState(null,"","#today")}catch(_){}}render();
+ var v=modal('<div class="verdict">'+MOON+'<h3>Tomorrow is '+esc(e.t)+'</h3><p>Tonight is for getting ready and resting, not cramming. Your checklist is on the dashboard.</p><button class="btn" data-ok="1">Continue</button></div>',"terms");v.addEventListener("click",function(x){if(x.target.closest("[data-ok]"))v.remove()})}
+setInterval(nbPop,5000);
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
