@@ -977,6 +977,10 @@ body .calnav button{width:34px;height:34px}
 body .acts .link,body .exnote .link,body .tdx{padding:7px 6px;min-height:32px}
 body .wd.on span,body .thc.on span.s{color:var(--ink)}
 @media(min-width:761px){.side .more{top:190px}}
+
+/* ===== v4.6 accessibility: dark-theme text on gold, focus ring ===== */
+body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on *,body.night .thc.on,body.night .thc.on b,body.night .thc.on .s,body.night .tile.on,body.night .tile.on .cap,body.night .th.on{color:#2a1c12}
+.veil .card:focus{outline:none}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1078,7 +1082,7 @@ function render(){
    if(x.s===2&&x.r)h+='<span class="rate '+x.r+'">'+x.r+'</span>';if(st.tmin&&st.tmin[t.id])h+='<span class="mins">'+hm(st.tmin[t.id])+' focused</span>';
    h+='</div></div><div class="acts">';
    h+='<button class="link" data-focus="'+t.id+'">Focus</button>';if(x.s>0)h+='<button class="link" data-back="'+t.id+'">Step back</button>';
-   if(x.s===0)h+='<button class="btn alt" data-adv="'+t.id+'">Notes made</button>';
+   if(x.s===0)h+='<button class="btn alt" data-adv="'+t.id+'">Mark notes made</button>';
    else if(x.s===1)h+='<button class="btn" data-adv="'+t.id+'">Mark practised</button>';
    else h+='<button class="btn done" data-adv="'+t.id+'">Change rating</button>';
    h+='</div></div><input class="note" data-note="'+t.id+'" placeholder="Reminder, e.g. check Q2 of Ex 3.1" value="'+esc(x.n)+'"></div>'})});
@@ -1163,7 +1167,7 @@ function dkey(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"
 function todayMins(){var o=(st.log||{})[dkey()]||{},t=0;for(var k in o)t+=o[k];return{t:t,o:o}}
 function streak(){var n=0,d=new Date(),L=st.log||{};function has(x){var o=L[dkey(x)]||{};for(var k in o)if(o[k]>0)return true;return false}
  if(!has(d))d.setDate(d.getDate()-1);while(has(d)){n++;d.setDate(d.getDate()-1)}return n}
-function hm(m){return m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min"}
+function hm(m){return m>=60?Math.floor(m/60)+" h"+(m%60?" "+(m%60)+" min":""):m+" min"}
 function topicName(id,sk){var r="";var U=(SUBJ[sk]||{}).units||[];U.forEach(function(u){topics(u).forEach(function(t){if(t.id===id)r=t.n})});return r}
 function breakImg(){var b=SOFT_REWARDS.filter(function(x){return x.img&&/break/i.test(x.msg)})[0];return b?b.img:""}
 
@@ -1350,14 +1354,14 @@ var BADGES=[
 ["h25","25 hours focused",function(){return totalMins()>=1500}],
 ["s3","3-day streak",function(){return streak()>=3}],
 ["s7","7-day streak",function(){return streak()>=7}],
-["cycle","Full 4-session cycle",function(){return (st.cycles||0)>=1}],
+["cycle","4 focus sessions in a row",function(){return (st.cycles||0)>=1}],
 ["rev5","5 revisions",function(){return totalRev()>=5}],
 ["arcade","Break champion: played all 4 games",function(){var g=st.games||{};return ["mem","catch","flap","whack"].every(function(k){return g[k]!=null})}],
 ["comeback","Weak to strong",function(){return (st.comeback||0)>=1}]];
 var bqueue=[];
 function checkBadges(){st.badges=st.badges||{};BADGES.forEach(function(b){if(!st.badges[b[0]]){var ok=false;try{ok=b[2]()}catch(e){}if(ok){st.badges[b[0]]=Date.now();bqueue.push(b[1])}}})}
 function medal(got){return '<svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="'+(got?"#e2553f":"none")+'" stroke="'+(got?"#c4412e":"var(--line)")+'" stroke-width="2.5"/><path d="M27 13l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L27 33.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z" fill="'+(got?"#fff":"var(--line)")+'"/></svg>'}
-function badgesHTML(){var got=Object.keys(st.badges||{}).length,h='<div class="tcard wide"><h2>Badges</h2><div class="meta">'+got+' of '+BADGES.length+' unlocked</div><div class="badges">';
+function badgesHTML(){var got=Object.keys(st.badges||{}).length,h='<div class="tcard wide"><h2>Badges</h2><div class="badges">';
  BADGES.forEach(function(b){var g=st.badges&&st.badges[b[0]];h+='<div class="badge'+(g?" got":"")+'">'+medal(g)+esc(b[1])+'</div>'});return h+'</div></div><div class="tcard wide wcard" style="margin-top:16px"><h2 style="display:none">wardrobe</h2><h2>Tomato wardrobe</h2><div class="meta">Badges unlock outfits. Tap one to dress your tomato. You can also tap the tomato in the sidebar.</div>'+wardrobeHTML()+tricksHTML()+'</div>'}
 setInterval(function(){if(!bqueue.length||holding||document.querySelector(".veil"))return;var n=bqueue.shift(),pool=REWARDS.filter(function(x){return x.img});
  if(pool.length)reward({img:pick(pool).img,msg:"Badge unlocked!"},n);else cheer("Badge unlocked!",n,4000)},600);
@@ -1452,7 +1456,7 @@ function briefHTML(){var dl=dueList(),d=new Date().getDay(),pl=((st.pl||{})[dkey
  var hi=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
  var h='<div class="tcard"><h2>Brief for today</h2><div class="brief"><div><p><b>'+hi+', Adu.</b> '+esc(pick(["One block at a time.","Small steps, big marks.","You have got this.","Future you says thank you."]))+'</p><ul>';
  h+='<li>'+left+' study block'+(left===1?"":"s")+' left today</li><li>'+dl.due.length+' topic'+(dl.due.length===1?"":"s")+' due for revision</li><li>Streak: '+stk+' day'+(stk===1?"":"s")+'</li><li>Focused today: '+hm(todayMins().t)+'</li>'+(function(){var u=upcoming()[0];if(!u)return '';var d=daysTo(u.date);return '<li>Next: '+esc(EVT[u.type]+' '+u.title)+' '+(d<0?'(overdue)':d===0?'today':d===1?'tomorrow':'in '+d+' days')+'</li>'})()+'</ul>';
- h+='<button class="btn alt" data-go="rev">View revision</button></div><div class="ill">'+tomato(112,night?"brk":"focus")+'</div></div></div>';return h}
+ h+='<button class="btn alt" data-go="rev">'+(dl.due.length?"Revise "+dl.due.length+" due topic"+(dl.due.length===1?"":"s"):"See revision schedule")+'</button></div><div class="ill">'+tomato(112,night?"brk":"focus")+'</div></div></div>';return h}
 function calHTML(){var d=new Date(),y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),L=st.log||{},h='';
  h+='<div class="tcard"><h2>'+d.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+'</h2><div class="cal">';
  ["M","T","W","T","F","S","S"].forEach(function(x){h+='<span class="hd">'+x+'</span>'});
@@ -1476,7 +1480,7 @@ function weekHTML(){var w=weekStats(),goal=0;[0,1,2,3,4,5,6].forEach(function(d)
 function dashHTML(){return bdayCardHTML()+nightBeforeHTML()+'<div class="dash"><div>'+timelineHTML()+postcardCard()+todoHTML()+contractHTML()+'</div><div class="dright">'+briefHTML()+calHTML()+eventsCardHTML()+revCardsHTML()+weekHTML()+'</div></div>'}
 function subjectsHTML(){var u=UNITS[cur],a=topics(u),o=Math.round(overall()*100),h='<div class="tabs subtabs">';
  Object.keys(SUBJ).forEach(function(k){h+='<button class="tab'+(k===subj?" on":"")+'" data-s="'+k+'">'+SUBJ[k].name+'</button>'});h+='</div><div class="sgrid"><div>';
- h+='<div class="tcard"><h2>units</h2><div class="overall" style="margin-bottom:12px"><div class="num">'+o+'%</div><div class="lbl">of '+SUBJ[subj].name+(subj==="s"||subj==="e"?", by topics done":", weighted by exam marks")+'</div><div class="bar"><i style="width:'+o+'%"></i></div></div><ul class="units">';
+ h+='<div class="tcard"><h2 style="display:none">units</h2><h2>Units</h2><div class="overall" style="margin-bottom:12px"><div class="num">'+o+'%</div><div class="lbl">of '+SUBJ[subj].name+(subj==="s"||subj==="e"?", by topics done":", weighted by exam marks")+'</div><div class="bar"><i style="width:'+o+'%"></i></div></div><ul class="units">';
  UNITS.forEach(function(un,i){var p=Math.round(uProg(un)*100),aa=topics(un),d=aa.filter(function(t){return T(t.id).s===2}).length;
   h+='<li><button class="unit'+(i===cur?" on":"")+'" data-u="'+i+'"><div class="t">'+(i+1)+'. '+esc(un.n)+'</div><div class="m"><span>'+d+' of '+aa.length+' practised</span><span>'+p+'%</span></div><div class="bar"><i style="width:'+p+'%"></i></div></button></li>'});
  h+='</ul></div>';
@@ -1490,14 +1494,14 @@ function subjectsHTML(){var u=UNITS[cur],a=topics(u),o=Math.round(overall()*100)
    h+='<div class="topic" id="t-'+t.id+'"><div class="row"><div><div class="name">'+esc(t.n)+'</div><div class="stages"><span class="'+(x.s>0?"s"+x.s:"")+'">'+lab[x.s]+'</span>';
    if(x.s===2&&x.r)h+='<span class="rate '+x.r+'">'+x.r+'</span>';if(st.tmin&&st.tmin[t.id])h+='<span class="mins">'+hm(st.tmin[t.id])+' focused</span>';
    h+='</div></div><div class="acts"><button class="link" data-focus="'+t.id+'">Focus</button>'+(x.s>0?'<button class="link" data-back="'+t.id+'">Step back</button>':'');
-   h+=x.s===0?'<button class="btn alt" data-adv="'+t.id+'">Notes made</button>':x.s===1?'<button class="btn" data-adv="'+t.id+'">Mark practised</button>':'<button class="btn done" data-adv="'+t.id+'">Change rating</button>';
+   h+=x.s===0?'<button class="btn alt" data-adv="'+t.id+'">Mark notes made</button>':x.s===1?'<button class="btn" data-adv="'+t.id+'">Mark practised</button>':'<button class="btn done" data-adv="'+t.id+'">Change rating</button>';
    h+='</div></div><input class="note" data-note="'+t.id+'" placeholder="Reminder, e.g. check Q2 of Ex 3.1" value="'+esc(x.n)+'"></div>'})});
  return h+'</div></div>'}
 function badgesPage(){var got=Object.keys(st.badges||{}).length,h='<div class="bpage">';
  [[got+" / "+BADGES.length,"badges"],[hm(totalMins()),"focused in total"],[cnt(function(x){return x.s===2}),"topics practised"],[totalRev(),"revisions"]].forEach(function(s){h+='<div class="stat"><div class="v">'+s[0]+'</div><div class="k">'+s[1]+'</div></div>'});
  return h+'</div>'+badgesHTML()}
 function render(){var qf=document.activeElement&&document.activeElement.id==="q";
- var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":page==="exams"?"Adu's Exams":page==="stickers"?"Adu's Stickers":page==="themes"?"Themes":"Adu's "+SUBJ[subj].name;
+ var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":page==="exams"?"Adu's Exams":page==="stickers"?"Adu's Stickers":page==="themes"?"Adu's Themes":"Adu's "+SUBJ[subj].name;
  var inner=page==="today"?dashHTML():page==="badges"?badgesPage():page==="plan"?planEditorHTML():page==="exams"?examsPage():page==="stickers"?stickersPage():page==="themes"?themesPage():subjectsHTML();
  var h=shell(title,inner);if(fsOn)h+=fsHTML();
  $("#app").innerHTML=h;document.documentElement.style.setProperty("--sky",'url("'+(night?NSKY:DSKY)+'")');decorate();if(typeof bookSync==="function")bookSync();
@@ -1658,6 +1662,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["4.6","22 Dec 2026","Clearer words, friendlier to keyboards",["Dark themes: text on gold buttons and chips is now dark and easy to read","Popups can be used with the keyboard, and Esc closes them","Pages of the book that are turned away can no longer be reached with Tab","Timetable boxes are labelled for screen readers","Clearer wording on badges, outfits, exams and the topic buttons"]],
 ["4.5","22 Dec 2026","Easier to read and tap",["Subjects is back in the sidebar, one tap away","On a phone, the Subjects page and the timetable editor now fit the screen","Small grey text is darker and the tiniest text is bigger","Tick boxes, play buttons and small links are bigger and easier to tap"]],
 ["4.4","21 Dec 2026","Timer in the middle, new pages",["The timer now opens in the middle of the screen, fully visible, instead of hanging off the menu","Stickers has its own page with every sticker shown big","Themes has its own page with a preview of each one"]],
 ["4.3","21 Dec 2026","More menu pops out",["More now opens as a small menu beside the sidebar, so every page is one tap away without scrolling","When you are on another page, the More button shows its name","Tap outside the menu or press Esc to close it"]],
@@ -1773,9 +1778,9 @@ function planEditorHTML(){var h='<div class="tcard"><h2>Edit your timetable</h2>
   var od=Object.keys(st.over||{}).filter(function(k){return k>=isoOf(new Date())}).sort();if(od.length)h+='<div class="pe-days"><span class="pe-lbl">Dates with changes:</span>'+od.map(function(k){return '<button data-pedate="'+k+'" class="'+(k===peDate?"on":"")+'">'+peLabel(k)+'</button>'}).join("")+'</div>'}
  h+='<table class="pe"><tr><th>Start</th><th>What</th><th>Subject</th><th>Minutes</th><th>Class</th><th></th></tr>';
  EP(peDay).forEach(function(s,i){var k=peDay+"|"+i;
-  h+='<tr><td><input type="time" data-pe="t|'+k+'" value="'+to24(s[0])+'"></td><td><input type="text" data-pe="l|'+k+'" value="'+esc(s[2])+'" maxlength="60"></td>';
-  h+='<td><select data-pe="s|'+k+'"><option value="">None</option>'+Object.keys(SUBJ).map(function(x){return '<option value="'+x+'"'+(x===s[3]?" selected":"")+'>'+SUBJ[x].name+'</option>'}).join("")+'</select></td>';
-  h+='<td><input type="number" min="5" max="300" step="5" data-pe="m|'+k+'" value="'+s[4]+'"></td><td><input type="checkbox" data-pe="c|'+k+'"'+(s[5]?" checked":"")+'></td><td><button class="del" data-pdel="'+k+'" title="Remove">x</button></td></tr>'});
+  h+='<tr><td><input type="time" aria-label="Start time" data-pe="t|'+k+'" value="'+to24(s[0])+'"></td><td><input type="text" aria-label="What the block is" data-pe="l|'+k+'" value="'+esc(s[2])+'" maxlength="60"></td>';
+  h+='<td><select aria-label="Subject" data-pe="s|'+k+'"><option value="">None</option>'+Object.keys(SUBJ).map(function(x){return '<option value="'+x+'"'+(x===s[3]?" selected":"")+'>'+SUBJ[x].name+'</option>'}).join("")+'</select></td>';
+  h+='<td><input type="number" min="5" max="300" step="5" aria-label="Minutes" data-pe="m|'+k+'" value="'+s[4]+'"></td><td><input type="checkbox" aria-label="This is a class" data-pe="c|'+k+'"'+(s[5]?" checked":"")+'></td><td><button class="del" data-pdel="'+k+'" title="Remove" aria-label="Remove this block">x</button></td></tr>'});
  h+='</table><div class="pe-acts"><button class="btn" data-padd="'+peDay+'">Add block</button>'+(peDate?(st.over&&st.over[peDate]?'<button class="link" data-pundo="1">Undo changes for this date</button>':''):'<button class="btn alt" data-pcopy="'+peDay+'">Copy this day to...</button><button class="link" data-preset="'+peDay+'">Reset '+DN[peDay]+' to the original</button>')+'</div>';
  h+='<div class="pe-note">Blocks with a subject get a Focus button and count towards that subject. Tick Class for lessons you attend, so they show as classes, not study.</div></div>';
  return '<div style="max-width:980px">'+h+'</div>'}
@@ -1965,7 +1970,7 @@ var OUTFITS=[
 ["glasses","Round glasses","First topic practised","first"],
 ["headphones","Headphones","First focus session","focus1"],
 ["chef","Chef hat","10 topics with notes","notes10"],
-["party","Party hat","Full 4-session cycle","cycle"],
+["party","Party hat","4 focus sessions in a row","cycle"],
 ["cap","Graduation cap","10 hours focused","h10"],
 ["maple","Maple leaf","25 hours focused","h25"],
 ["crown","Crown","7-day streak","s7"]];
@@ -1981,7 +1986,7 @@ function outfitSVG(id){id=id||curOutfit();var L="#3a2a24";
  if(id==="crown")return '<path d="M42 41V25l9 8 9-13 9 13 9-8v16z" fill="#e8b931" stroke="'+L+'" stroke-width="2.2" stroke-linejoin="round"/><circle cx="60" cy="33" r="2.6" fill="#e2553f"/><circle cx="49" cy="36" r="2" fill="#7aa7e8"/><circle cx="71" cy="36" r="2" fill="#7aa7e8"/>';
  return ""}
 function wardrobeHTML(){var cur=curOutfit(),h='<div class="wardrobe">';
- OUTFITS.forEach(function(o){var ok=outfitOk(o);h+='<button class="wd'+(o[0]===cur?" on":"")+(ok?"":" lock")+'" data-wd="'+o[0]+'"'+(ok?"":" disabled")+'>'+tomato(64,"",null,o[0])+'<b>'+o[1]+'</b><span>'+(ok?(o[0]===cur?"Wearing it":"Tap to wear"):"Unlocks: "+o[2])+'</span></button>'});
+ OUTFITS.forEach(function(o){var ok=outfitOk(o);h+='<button class="wd'+(o[0]===cur?" on":"")+(ok?"":" lock")+'" data-wd="'+o[0]+'"'+(ok?"":" disabled")+'>'+tomato(64,"",null,o[0])+'<b>'+o[1]+'</b><span>'+(ok?(o[0]===cur?"Wearing it":"Tap to wear"):"Unlocked by: "+o[2])+'</span></button>'});
  return h+'</div>'}
 function wardrobeModal(){var v=modal('<h3>Tomato wardrobe</h3><p class="none">Badges unlock new outfits. Pick one for your tomato.</p>'+wardrobeHTML()+tricksHTML(),"wdm");
  v.addEventListener("click",function(e){var b=e.target.closest("[data-wd]");if(!b||b.disabled)return;e.stopPropagation();setOutfit(b.dataset.wd);v.remove()})}
@@ -2249,7 +2254,7 @@ function examsPage(){st.exdone=st.exdone||{};var nx=exNext(),papers=EXAMS.filter
  // theory papers
  h+='<div class="tcard"><h2 style="display:none">theory_papers</h2><h2>Theory papers</h2><div class="meta">Report to school by 8:10 am every exam day · reading time 8:40 to 8:55 · writing 8:55 to 11:55</div><ul class="exl">';
  papers.forEach(function(e,i){var r=exReady(e),key=e.d+e.s,prev=i?papers[i-1].d:null,gap=prev?Math.round((dOf(e.d)-dOf(prev))/DAY)-1:null,past=e.d<today;
-  h+='<li class="'+(past?"past":"")+'">'+exDate(e.d)+'<div class="exbody"><h4>'+esc(e.t)+exPill(e.d)+'</h4><div class="exmeta">'+(e.x?esc(e.x)+' · ':'')+exLong(e.d)+(gap!==null?' · '+(gap>0?gap+(gap===1?' day':' days')+' to prepare after the last paper':'the day after the last paper'):' · first paper')+'</div>';
+  h+='<li class="'+(past?"past":"")+'">'+exDate(e.d)+'<div class="exbody"><h4>'+esc(e.t)+exPill(e.d)+'</h4><div class="exmeta">'+(e.x?esc(e.x)+' · ':'')+exLong(e.d)+(gap!==null?' · '+(gap>0?gap+' free'+(gap===1?' day':' days')+' after the previous paper':'the day after the previous paper'):' · first paper')+'</div>';
   h+='<div class="exbar"><div class="tr"><i style="width:'+Math.round(r.p*100)+'%"></i></div>'+Math.round(r.p*100)+'% ready</div>';
   h+='<div class="exnote">'+(r.w?'<span class="w">'+r.w+' weak '+(r.w===1?"topic":"topics")+'</span> · ':'')+r.n+' topics in the syllabus · <button class="link" data-exsyl="'+key+'">'+(exOpen[key]?"hide syllabus":"see syllabus")+'</button></div>';
   if(exOpen[key]){h+='<div class="exsyl">';var us=SUBJ[e.s].units,idx=e.u||us.map(function(_,j){return j});
@@ -2327,7 +2332,7 @@ function dashHTML(){var P=bookPages(),wide=bkWide(),n=P.length,S=wide?n/2:n,vh=w
   for(k=0;k<S-1;k++)h+='<div class="leaf" data-k="'+k+'"><div class="pg f">'+pgHTML(P[2*k+1],2*k+1)+'</div><div class="pg b">'+pgHTML(P[2*k+2],2*k+2)+'</div></div>'}
  else{h+='<div class="pg">'+pgHTML(P[n-1],n-1)+'</div>';for(k=0;k<n-1;k++)h+='<div class="leaf" data-k="'+k+'"><div class="pg f">'+pgHTML(P[k],k)+'</div></div>'}
  h+='</div><div class="bknav"><button class="bkb" data-bk="prev" aria-label="Previous page">&lsaquo;</button><div class="bkdots">';
- for(k=0;k<S;k++)h+='<button data-bk="'+k+'" aria-label="Page '+(k+1)+'">'+(wide?BKCH[k]:"")+'</button>';
+ for(k=0;k<S;k++)h+='<button data-bk="'+k+'"'+(wide?'':' aria-label="Page '+(k+1)+'"')+'>'+(wide?BKCH[k]:"")+'</button>';
  h+='</div><button class="bkb" data-bk="next" aria-label="Next page">&rsaquo;</button></div><div class="bkprogw"><div class="bkprog"><i id="bkp"></i></div><span class="bkrun" id="bkrun">'+tomato(24,"focus")+'</span></div><div class="bkhint" id="bkhint">scroll to turn the page</div><div class="bkcap" id="bkcap"></div></div></div>';return h}
 function bkInfo(){var t=document.getElementById("bktrack");if(!t)return null;var S=+t.dataset.s,seg=+t.dataset.seg,top=t.getBoundingClientRect().top+window.scrollY-8;
  return{S:S,seg:seg,top:top,p:Math.max(0,Math.min(S-1,(window.scrollY-top)/seg))}}
@@ -2393,7 +2398,7 @@ function bookSync(){if(page!==bkPgPrev){var first=bkPgPrev===null;bkPgPrev=page;
  var cur=Math.round(b.p),ds=document.querySelectorAll(".bkdots button");for(i=0;i<ds.length;i++)ds[i].classList.toggle("on",i===cur);
  var nb=document.querySelectorAll(".bkb");if(nb.length===2){nb[0].disabled=cur<=0;nb[1].disabled=cur>=b.S-1}
  var hn=document.getElementById("bkhint");if(hn)hn.style.opacity=Math.max(0,1-b.p*3);
- if(cur!==bkCur){bkCur=cur;if(!bkCalm())(wide?[2*cur,2*cur+1]:[cur]).forEach(function(pi){var el=bk.querySelector('.pgin[data-pi="'+pi+'"]');if(!el)return;el.classList.remove("stag");void el.offsetWidth;el.style.setProperty("--d",intro?Math.max(0,(650-iel)/1000)+"s":".06s");el.classList.add("stag");setTimeout(function(){el.classList.remove("stag")},1700)})}}
+ if(cur!==bkCur){bkCur=cur;if(!bkCalm())(wide?[2*cur,2*cur+1]:[cur]).forEach(function(pi){var el=bk.querySelector('.pgin[data-pi="'+pi+'"]');if(!el)return;el.classList.remove("stag");void el.offsetWidth;el.style.setProperty("--d",intro?Math.max(0,(650-iel)/1000)+"s":".06s");el.classList.add("stag");setTimeout(function(){el.classList.remove("stag")},1700)})}bookA11y()}
 
 
 /* ==================== v4.3: More is a pop-out menu, so it never needs scrolling ==================== */
@@ -2458,6 +2463,26 @@ function sideHTML(){var open=moreOpen,running=tm.mode!=="idle",away=page!=="toda
  if(open)h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("plan","cal","Timetable")+it("exams","exam","Exams")+tbtn.replace('class="twrap sidet"','class="sidet"')+it("badges","star","Badges")+it("stickers","smile","Stickers")+it("themes","palette","Themes")+'</div>';
  if(tOpen&&tpan)h+='<div class="twrap tfloat">'+tpan+'</div>';
  moreAnim=false;return h+'</aside>'}
+
+
+/* ==================== v4.6: popups work with the keyboard, hidden book pages cannot take focus ==================== */
+function bookA11y(){var bk=document.getElementById("bk");if(!bk)return;var wide=bk.classList.contains("wide"),cur=Math.max(0,bkCur),vis=wide?[2*cur,2*cur+1]:[cur];
+ var ps=bk.querySelectorAll(".pgin");for(var i=0;i<ps.length;i++){var off=vis.indexOf(+ps[i].dataset.pi)<0;if(ps[i].inert!==off)ps[i].inert=off}}
+var dlgBack=null;
+function dlgFocusables(v){return [].filter.call(v.querySelectorAll("button,input,select,textarea,a[href]"),function(e){return !e.disabled&&e.offsetParent!==null})}
+function dlgSetup(v){if(!v.classList||!v.classList.contains("veil")||v.getAttribute("role"))return;
+ var f=dlgFocusables(v);
+ if(!f.length){v.setAttribute("role","status");v.setAttribute("aria-live","polite");return}
+ v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");var hd=v.querySelector("h3,h2,.big");if(hd)v.setAttribute("aria-label",hd.textContent.trim().slice(0,80));
+ if(!v.contains(document.activeElement)){if(!document.querySelector(".veil[role=dialog]:not(:last-of-type)")||!dlgBack)dlgBack=document.activeElement;var c=v.querySelector(".card")||v;c.setAttribute("tabindex","-1");try{c.focus({preventScroll:true})}catch(e){}}}
+try{new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)dlgSetup(n)});
+  [].forEach.call(m.removedNodes,function(n){if(n.nodeType===1&&n.getAttribute&&n.getAttribute("role")==="dialog"&&!document.querySelector(".veil[role=dialog]")){var b=dlgBack;dlgBack=null;if(b&&b.isConnected&&b!==document.body)try{b.focus({preventScroll:true})}catch(e){}}})})}).observe(document.body,{childList:true})}catch(e){}
+document.addEventListener("keydown",function(e){var vs=document.querySelectorAll(".veil[role=dialog]"),v=vs[vs.length-1];if(!v)return;
+ if(e.key==="Escape"){var x=v.querySelector(".tbx");if(x)x.click();else v.click();return}
+ if(e.key!=="Tab")return;var f=dlgFocusables(v);if(!f.length)return;var a=document.activeElement,first=f[0],last=f[f.length-1];
+ if(!v.contains(a)||a===v.querySelector(".card")){e.preventDefault();(e.shiftKey?last:first).focus()}
+ else if(e.shiftKey&&a===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}});
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
