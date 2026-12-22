@@ -981,6 +981,9 @@ body .wd.on span,body .thc.on span.s{color:var(--ink)}
 /* ===== v4.6 accessibility: dark-theme text on gold, focus ring ===== */
 body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on *,body.night .thc.on,body.night .thc.on b,body.night .thc.on .s,body.night .tile.on,body.night .tile.on .cap,body.night .th.on{color:#2a1c12}
 .veil .card:focus{outline:none}
+
+/* ===== v4.7 save warning ===== */
+#savewarn{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;max-width:min(92vw,520px);background:var(--weak);color:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px;font:700 13px/1.4 "Courier Prime",monospace;box-shadow:3px 3px 0 var(--line)}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1042,7 +1045,8 @@ var NOTE_MSGS=["Notes: done. Now go fight some questions.","Notes made. The ques
 var UNIT_MSGS=["A WHOLE UNIT. Who even are you?","Unit cleared. Boss level defeated.","That entire unit is now your property."];
 var $=function(s){return document.querySelector(s)};
 var st;try{st=JSON.parse(document.getElementById("state").textContent)}catch(e){st={topics:{},updated:0}}
-try{var loc=JSON.parse(localStorage.getItem("adu-physics")||"null");if(loc&&loc.updated>st.updated)st=loc}catch(e){}
+try{var loc=JSON.parse(localStorage.getItem("adu-physics")||"null");if(loc&&typeof loc==="object"&&loc.topics&&typeof loc.topics==="object"&&loc.updated>st.updated)st=loc}catch(e){}
+st=normState(st);
 Object.keys(SUBJ).forEach(function(k){var pre=k==="p"?"":k;SUBJ[k].units.forEach(function(u,ui){var c=0;u.g.forEach(function(g){g[1]=g[1].map(function(t){return{id:pre+ui+"."+(c++),n:t}})})})});
 function T(id){return st.topics[id]||(st.topics[id]={s:0,r:"",n:""})}
 function topics(u){var a=[];u.g.forEach(function(g){a=a.concat(g[1])});return a}
@@ -1079,7 +1083,7 @@ function render(){
   g[1].forEach(function(t){var x=T(t.id),lab=["Not started","Notes made","Practised"];
    h+='<div class="topic"><div class="row"><div><div class="name">'+esc(t.n)+'</div><div class="stages">';
    h+='<span class="'+(x.s>0?"s"+x.s:"")+'">'+lab[x.s]+'</span>';
-   if(x.s===2&&x.r)h+='<span class="rate '+x.r+'">'+x.r+'</span>';if(st.tmin&&st.tmin[t.id])h+='<span class="mins">'+hm(st.tmin[t.id])+' focused</span>';
+   if(x.s===2&&x.r)h+='<span class="rate '+esc(x.r)+'">'+esc(x.r)+'</span>';if(st.tmin&&st.tmin[t.id])h+='<span class="mins">'+hm(st.tmin[t.id])+' focused</span>';
    h+='</div></div><div class="acts">';
    h+='<button class="link" data-focus="'+t.id+'">Focus</button>';if(x.s>0)h+='<button class="link" data-back="'+t.id+'">Step back</button>';
    if(x.s===0)h+='<button class="btn alt" data-adv="'+t.id+'">Mark notes made</button>';
@@ -1090,7 +1094,7 @@ function render(){
  if(typeof fsOn!=="undefined"&&fsOn)h+=fsHTML();
  $("#app").innerHTML=h;decorate();
 }
-function save(delay){if(typeof checkBadges==="function")checkBadges();st.updated=Date.now();try{localStorage.setItem("adu-physics",JSON.stringify(st))}catch(e){}
+function save(delay){if(typeof checkBadges==="function")checkBadges();st.updated=Date.now();try{localStorage.setItem("adu-physics",JSON.stringify(st));saveOk()}catch(e){saveBad()}
  clearTimeout(pend);if(!holding)pend=setTimeout(flush,delay==null?1200:delay)}
 function buildDoc(){var css=document.getElementById("css").textContent,js=document.getElementById("app-js").textContent,f=document.getElementById("fonts").outerHTML;
  var json=JSON.stringify(st).replace(/</g,"\\u003c");var S="script";
@@ -1141,7 +1145,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");
   p.then(function(){setStatus("Backup code copied. Paste it somewhere safe.")},function(){var v=modal('<h3>Backup code</h3><p>Copy this and keep it somewhere safe.</p><textarea class="code" readonly>'+code+'</textarea><div class="acts"><button class="btn">Close</button></div>');v.querySelector("button").onclick=function(){v.remove()}});return}
  if(b.id==="rs"){var v2=modal('<h3>Restore from backup</h3><p>Paste a backup code. This replaces the current progress.</p><textarea class="code"></textarea><div class="acts"><button class="link" data-x="0">Cancel</button><button class="btn" data-x="1">Restore</button></div>');
   v2.addEventListener("click",function(ev){var bb=ev.target.closest("button");if(!bb)return;if(bb.dataset.x==="0"){v2.remove();return}
-   try{var n=JSON.parse(decodeURIComponent(escape(atob(v2.querySelector("textarea").value.trim()))));if(!n.topics)throw 0;st=n;v2.remove();render();save(300)}catch(_){v2.querySelector("p").textContent="That code did not work. Check it was copied in full."}});return}
+   try{var n=JSON.parse(decodeURIComponent(escape(atob(v2.querySelector("textarea").value.trim()))));if(!n||typeof n!=="object"||!n.topics||typeof n.topics!=="object")throw 0;adoptState(n);v2.remove();render();save(300)}catch(_){v2.querySelector("p").textContent="That code did not work. Check it was copied in full."}});return}
 });
 document.addEventListener("change",function(e){if(e.target.dataset&&e.target.dataset.note){T(e.target.dataset.note).n=e.target.value.slice(0,200);save(400)}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.note)e.target.blur()});
@@ -1157,7 +1161,7 @@ var STALE=30*60000;
 /* Start a fresh 4-session cycle when she has been away: a timer that ran out 30+ min ago,
    30+ min idle since the last session or break, a session paused for 3+ hours, or a new day. */
 function staleCheck(){var now=Date.now(),last=tm.last||0,newDay=tm.day&&tm.day!==dkey();
- if(tm.run&&tm.end&&now-tm.end>STALE){tm.mode="idle";tm.run=false;tm.left=0;tm.count=0;tm.topic="";tSave();return}
+ if(tm.run&&tm.end&&now-tm.end>STALE){if(tm.mode==="focus")lateAsk();tm.mode="idle";tm.run=false;tm.left=0;tm.count=0;tm.topic="";tSave();return}
  if(!tm.run&&tm.mode!=="idle"&&(now-last>3*3600000||newDay)){tm.mode="idle";tm.left=0;tm.count=0;tm.topic="";tSave();return}
  if(tm.mode==="idle"&&tm.count&&(now-last>STALE||newDay)){tm.count=0;tm.topic="";tSave()}}
 function lens(){if(tm.preset==="c")return{f:Math.max(1,+tm.cf||25),b:Math.max(1,+tm.cb||5),l:Math.max(1,(+tm.cb||5)*2)};return PRESETS[tm.preset]}
@@ -1242,10 +1246,10 @@ function flash(msg){stopFlash();var on=false;flashT=setInterval(function(){docum
 function stopFlash(){if(flashT){clearInterval(flashT);flashT=null;document.title=baseTitle}}
 function startMode(mode,mins){tm.mode=mode;tm.total=mins*60000;tm.end=Date.now()+mins*60000;tm.left=mins*60000;tm.run=true;tSave();if(mode==="focus"&&typeof deskGate==="function")deskGate();if(mode==="focus"&&typeof nbNudge==="function")nbNudge()}
 function focusDone(){lastSubj=tm.tsubj||null;var L=lens(),fm=Math.round((tm.total||L.f*60000)/60000);tm.count++;if(tm.count%4===0)st.cycles=(st.cycles||0)+1;if(tm.slot&&tm.slot.d===dkey()){st.pl=st.pl||{};st.pl[tm.slot.d]=st.pl[tm.slot.d]||{};st.pl[tm.slot.d][tm.slot.i]=1}tm.slot=null;
- var k=dkey();st.log=st.log||{};st.log[k]=st.log[k]||{};var sk=tm.tsubj||subj;st.log[k][sk]=(st.log[k][sk]||0)+fm;
+ var k=dkey(new Date(Math.min(Date.now(),tm.end||Date.now())));st.log=st.log||{};st.log[k]=st.log[k]||{};var sk=tm.tsubj||subj;st.log[k][sk]=(st.log[k][sk]||0)+fm;
  if(tm.topic){st.tmin=st.tmin||{};st.tmin[tm.topic]=(st.tmin[tm.topic]||0)+fm}
  var long=tm.count%4===0,bm=long?L.l:L.b;startMode("brk",bm);chime();flash("Focus done!");
- var tid=tm.topic,tsk=tm.tsubj;render();
+ var tid=tm.topic,tsk=tm.tsubj;persistNow();render();
  var big=long?"FOUR SESSIONS. Legendary.":pick(CHEERS),small=(long?"Long break: ":"Break time: ")+bm+" min.";if(markDay()){big="WHOLE DAY DONE!";small="Every block on today's plan is ticked. Break: "+bm+" min."}
  celebrate(big,small,long?6000:4500);
  if(tid&&tsk===subj){var x=T(tid);if(x.s<2){var wait=setInterval(function(){if(holding)return;clearInterval(wait);holding=true;askTopic(tid)},100)}}}
@@ -1259,7 +1263,7 @@ function breakAsk(){
  var v=modal('<h3>Break over</h3><p>Ready for the next one?</p><div class="acts"><button class="link" data-b="0">Later</button><button class="btn" data-b="1">Start focus</button></div>');
  v.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===v){v.remove();return}if(!b)return;v.remove();stopFlash();
   if(b.dataset.b==="1"){unlockAudio();startMode("focus",lens().f);render()}})}
-function tick(){if(tm.run&&tm.end<=Date.now()){tm.run=false;if(tm.mode==="focus")focusDone();else if(tm.mode==="brk")breakDone();return}
+function tick(){if(tm.run&&tm.end<=Date.now()){if(tickGate())return;tm.run=false;if(tm.mode==="focus")focusDone();else if(tm.mode==="brk")breakDone();return}
  var a=document.getElementById("tmt"),b=document.getElementById("tbig");
  if(a&&tm.mode!=="idle")a.textContent=(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||");if(b)b.textContent=fmt(remain());if(!windPending)applyDial();
  if(typeof flashT!=="undefined"&&!flashT&&typeof baseTitle==="string")document.title=tm.mode==="idle"?baseTitle:(tm.mode==="brk"?"Break ":"Focus ")+fmt(remain())+(tm.run?"":" (paused)")+" · "+baseTitle}
@@ -1295,7 +1299,7 @@ function goPage(p){page=p;var h=p==="today"?"#today":"#"+subj+"-"+(cur+1);try{hi
 function allTopics(){var a=[];Object.keys(SUBJ).forEach(function(k){SUBJ[k].units.forEach(function(u){topics(u).forEach(function(t){a.push({id:t.id,n:t.n,sk:k,un:u.n})})})});return a}
 function subjProg(k){var p=0,t=0;SUBJ[k].units.forEach(function(u){p+=u.w*uProg(u);t+=u.w});return p/t}
 var DAY=86400000,INT={strong:[3,7,14,30],okay:[2,5,10,21],weak:[1,3,7,14]};
-function rvInfo(id){var x=T(id);if(x.s!==2)return null;st.rv=st.rv||{};var r=st.rv[id]||{n:0,last:st.updated||Date.now()};var iv=(INT[x.r]||INT.okay)[Math.min(r.n,3)];return{n:r.n,last:r.last,due:r.last+iv*DAY,iv:iv}}
+function rvInfo(id){var x=T(id);if(x.s!==2)return null;st.rv=st.rv||{};var r=st.rv[id]||(st.rv[id]={n:0,last:(st.pd&&st.pd[id])||st.updated||Date.now()});var iv=(INT[x.r]||INT.okay)[Math.min(r.n,3)];return{n:r.n,last:r.last,due:r.last+iv*DAY,iv:iv}}
 function startOfDay(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
 function weekStart(){var d=new Date();d.setHours(0,0,0,0);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getTime()}
 function weekKey(){return dkey(new Date(weekStart()))}
@@ -1492,7 +1496,7 @@ function subjectsHTML(){var u=UNITS[cur],a=topics(u),o=Math.round(overall()*100)
  u.g.forEach(function(g){if(g[0])h+='<div class="group">'+esc(g[0])+'</div>';
   g[1].forEach(function(t){var x=T(t.id),lab=["Not started","Notes made","Practised"];
    h+='<div class="topic" id="t-'+t.id+'"><div class="row"><div><div class="name">'+esc(t.n)+'</div><div class="stages"><span class="'+(x.s>0?"s"+x.s:"")+'">'+lab[x.s]+'</span>';
-   if(x.s===2&&x.r)h+='<span class="rate '+x.r+'">'+x.r+'</span>';if(st.tmin&&st.tmin[t.id])h+='<span class="mins">'+hm(st.tmin[t.id])+' focused</span>';
+   if(x.s===2&&x.r)h+='<span class="rate '+esc(x.r)+'">'+esc(x.r)+'</span>';if(st.tmin&&st.tmin[t.id])h+='<span class="mins">'+hm(st.tmin[t.id])+' focused</span>';
    h+='</div></div><div class="acts"><button class="link" data-focus="'+t.id+'">Focus</button>'+(x.s>0?'<button class="link" data-back="'+t.id+'">Step back</button>':'');
    h+=x.s===0?'<button class="btn alt" data-adv="'+t.id+'">Mark notes made</button>':x.s===1?'<button class="btn" data-adv="'+t.id+'">Mark practised</button>':'<button class="btn done" data-adv="'+t.id+'">Change rating</button>';
    h+='</div></div><input class="note" data-note="'+t.id+'" placeholder="Reminder, e.g. check Q2 of Ex 3.1" value="'+esc(x.n)+'"></div>'})});
@@ -1514,7 +1518,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");
  if(!e.target.closest(".search")){var box=document.getElementById("qres");if(box&&box.innerHTML)box.innerHTML=""}
  if(!b)return;
  if(b.dataset.jump){var p=b.dataset.jump.split("|");subj=p[0];UNITS=SUBJ[subj].units;cur=+p[1];qText="";goPage("subjects");var el=document.getElementById("t-"+p[2]);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash")}return}
- if(b.dataset.go==="rev"){if(page!=="today")goPage("today");var r=document.getElementById("revcard");if(r)r.scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(b.dataset.go==="rev"){if(page!=="today")goPage("today");setTimeout(revTurn,80);return}
 });
 
 var DSKY="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22200%22%20viewBox%3D%220%200%20900%20200%22%3E%3Cpath%20d%3D%22M0%20200V150q60-40%20120%200t140-10%20160%2020%20170-20%20150%2010%20160-10v60z%22%20fill%3D%22%237a2e1e%22%20fill-opacity%3D%22.08%22/%3E%3Ccircle%20cx%3D%22610%22%20cy%3D%2248%22%20r%3D%2217%22%20fill%3D%22%23f8c98a%22%20stroke%3D%22%238a4a3a%22%20stroke-width%3D%222.4%22/%3E%3Cg%20transform%3D%22translate%28470%20120%29%20scale%281.25%29%22%3E%3Cpath%20d%3D%22M10%2040h80a14%2014%200%200%200-4-27%2018%2018%200%200%200-33-6%2014%2014%200%200%200-24%209%2012%2012%200%200%200-19%2024z%22%20fill%3D%22%23fff7f1%22%20stroke%3D%22%238a4a3a%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28700%2060%29%20scale%281.0%29%22%3E%3Cpath%20d%3D%22M10%2040h80a14%2014%200%200%200-4-27%2018%2018%200%200%200-33-6%2014%2014%200%200%200-24%209%2012%2012%200%200%200-19%2024z%22%20fill%3D%22%23fff7f1%22%20stroke%3D%22%238a4a3a%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28760%20140%29%20scale%281.35%29%22%3E%3Cpath%20d%3D%22M10%2040h80a14%2014%200%200%200-4-27%2018%2018%200%200%200-33-6%2014%2014%200%200%200-24%209%2012%2012%200%200%200-19%2024z%22%20fill%3D%22%23fff7f1%22%20stroke%3D%22%238a4a3a%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%28300%2020%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M10%2040h80a14%2014%200%200%200-4-27%2018%2018%200%200%200-33-6%2014%2014%200%200%200-24%209%2012%2012%200%200%200-19%2024z%22%20fill%3D%22%23fff7f1%22%20stroke%3D%22%238a4a3a%22%20stroke-width%3D%222.4%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3Cpath%20d%3D%22M560%20113l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff7f1%22/%3E%3Cpath%20d%3D%22M690%2023l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff7f1%22/%3E%3Cpath%20d%3D%22M860%2093l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff7f1%22/%3E%3Cpath%20d%3D%22M420%2063l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff7f1%22/%3E%3Cpath%20d%3D%22M250%20143l2%205%205%202-5%202-2%205-2-5-5-2%205-2z%22%20fill%3D%22%23fff7f1%22/%3E%3C/svg%3E",NSKY="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22200%22%20viewBox%3D%220%200%20900%20200%22%3E%3Cpath%20d%3D%22M0%20200V150q60-40%20120%200t140-10%20160%2020%20170-20%20150%2010%20160-10v60z%22%20fill%3D%22%23000%22%20fill-opacity%3D%22.22%22/%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%2262%22%20r%3D%2234%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%22.12%22/%3E%3Cmask%20id%3D%22mm%22%3E%3Crect%20width%3D%22900%22%20height%3D%22200%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22652%22%20cy%3D%2254%22%20r%3D%2219%22%20fill%3D%22%23000%22/%3E%3C/mask%3E%3Ccircle%20mask%3D%22url%28%23mm%29%22%20cx%3D%22640%22%20cy%3D%2262%22%20r%3D%2222%22%20fill%3D%22%23fde9b8%22%20stroke%3D%22%23e7b39c%22%20stroke-width%3D%222.4%22/%3E%3Ccircle%20cx%3D%22630%22%20cy%3D%2270%22%20r%3D%222.6%22%20fill%3D%22%23e9cf98%22/%3E%3Ccircle%20cx%3D%22638%22%20cy%3D%2278%22%20r%3D%221.6%22%20fill%3D%22%23e9cf98%22/%3E%3Cpath%20d%3D%22M520%20111l2.5%206.5%206.5%202.5-6.5%202.5-2.5%206.5-2.5-6.5-6.5-2.5%206.5-2.5z%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%221%22/%3E%3Cpath%20d%3D%22M760%20138l3.4%208.6%208.6%203.4-8.6%203.4-3.4%208.6-3.4-8.6-8.6-3.4%208.6-3.4z%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%221%22/%3E%3Cpath%20d%3D%22M830%2062l2.2%205.8%205.8%202.2-5.8%202.2-2.2%205.8-2.2-5.8-5.8-2.2%205.8-2.2z%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%221%22/%3E%3Cpath%20d%3D%22M450%2053l2.0%205.0%205.0%202.0-5.0%202.0-2.0%205.0-2.0-5.0-5.0-2.0%205.0-2.0z%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.9%22/%3E%3Cpath%20d%3D%22M700%20104l1.7%204.3%204.3%201.7-4.3%201.7-1.7%204.3-1.7-4.3-4.3-1.7%204.3-1.7z%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.8%22/%3E%3Cpath%20d%3D%22M350%20134l1.7%204.3%204.3%201.7-4.3%201.7-1.7%204.3-1.7-4.3-4.3-1.7%204.3-1.7z%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.7%22/%3E%3Cpath%20d%3D%22M780%2030l-60%2022%22%20stroke%3D%22%23fde9b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-opacity%3D%22.7%22/%3E%3Ccircle%20cx%3D%22780%22%20cy%3D%2230%22%20r%3D%222.4%22%20fill%3D%22%23fde9b8%22/%3E%3Ccircle%20cx%3D%22380%22%20cy%3D%2240%22%20r%3D%221.6%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.8%22/%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%22110%22%20r%3D%221.2%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%2270%22%20r%3D%221.8%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.9%22/%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%22160%22%20r%3D%221.2%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22120%22%20r%3D%221.5%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22700%22%20cy%3D%2230%22%20r%3D%221.3%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%2295%22%20r%3D%221.8%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.8%22/%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%2240%22%20r%3D%221.2%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22870%22%20cy%3D%22130%22%20r%3D%221.5%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2290%22%20r%3D%221.3%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22480%22%20cy%3D%22150%22%20r%3D%221.1%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22590%22%20cy%3D%2220%22%20r%3D%221.4%22%20fill%3D%22%23fde9b8%22%20fill-opacity%3D%220.7%22/%3E%3C/svg%3E";
@@ -1662,6 +1666,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["4.7","22 Dec 2026","Safer saving",["Two tabs open at once no longer overwrite each other","Restoring an old backup works properly, and a damaged save can no longer leave a blank page","If a focus session runs out while the laptop is asleep, the tracker asks whether to count it","Old practised topics now come back for revision when they should","The bell and the Revise button turn the book to the Revision page","A tab left open overnight moves to the new day, and half-typed text survives a redraw","A warning appears if the browser stops saving"]],
 ["4.6","22 Dec 2026","Clearer words, friendlier to keyboards",["Dark themes: text on gold buttons and chips is now dark and easy to read","Popups can be used with the keyboard, and Esc closes them","Pages of the book that are turned away can no longer be reached with Tab","Timetable boxes are labelled for screen readers","Clearer wording on badges, outfits, exams and the topic buttons"]],
 ["4.5","22 Dec 2026","Easier to read and tap",["Subjects is back in the sidebar, one tap away","On a phone, the Subjects page and the timetable editor now fit the screen","Small grey text is darker and the tiniest text is bigger","Tick boxes, play buttons and small links are bigger and easier to tap"]],
 ["4.4","21 Dec 2026","Timer in the middle, new pages",["The timer now opens in the middle of the screen, fully visible, instead of hanging off the menu","Stickers has its own page with every sticker shown big","Themes has its own page with a preview of each one"]],
@@ -1901,7 +1906,7 @@ setInterval(function(){if(!arcEl||tm.mode==="brk")return;if(freeLeft()<=0){close
 function tdToday(){return isoOf(new Date())}
 function tdList(){var d=tdToday();return (st.todos||[]).filter(function(t){return t.rep||t.date===d||(t.date<d&&!t.doneAt)}).sort(function(a,b){return (a.time||"99")<(b.time||"99")?-1:(a.time||"99")>(b.time||"99")?1:0})}
 function tdDone(t){return t.rep?!!(t.days&&t.days[tdToday()]):!!t.doneAt}
-function tdTime(v){if(!v)return "";var h=+v.slice(0,2),m=v.slice(3);return (h%12||12)+":"+m+(h<12?" am":" pm")}
+function tdTime(v){if(!v||!/^\d\d:\d\d$/.test(v))return "";var h=+v.slice(0,2),m=v.slice(3);return (h%12||12)+":"+m+(h<12?" am":" pm")}
 function todoHTML(){var l=tdList(),d=tdToday(),h='<div class="tcard" id="tdcard"><h2 style="display:none">tasks</h2><h2>Today\'s tasks</h2><div class="meta">Meetings, errands, anything for today</div>';
  h+='<div class="tdf"><input type="text" id="tdin" placeholder="Add a task" maxlength="80"><input type="time" id="tdtime"><label><input type="checkbox" id="tdrep">every day</label><button class="btn" data-tdadd="1">Add</button></div>';
  if(!l.length)h+='<p class="rt">Nothing for today yet.</p>';
@@ -2483,6 +2488,73 @@ document.addEventListener("keydown",function(e){var vs=document.querySelectorAll
  if(!v.contains(a)||a===v.querySelector(".card")){e.preventDefault();(e.shiftKey?last:first).focus()}
  else if(e.shiftKey&&a===first){e.preventDefault();last.focus()}
  else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}});
+
+
+/* ==================== v4.7: safer saving, restoring and timing ==================== */
+function normState(n){
+ if(!n||typeof n!=="object"||Array.isArray(n))n={};
+ function obj(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
+ function iso(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)}
+ function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+ function word(v){return typeof v==="string"?v.replace(/[^\w-]/g,""):""}
+ function slots(a){if(!Array.isArray(a))return null;return a.filter(function(s){return Array.isArray(s)}).map(function(s){
+   if(typeof s[0]!=="string"||!/^\d{1,2}:\d{2}\s?[ap]m$/i.test(s[0]))s[0]="5:00 pm";s[1]=+s[1]||0;s[2]=String(s[2]==null?"":s[2]).slice(0,60);s[3]=word(s[3])||null;var m=Math.round(+s[4]);s[4]=m>=1&&m<=600?m:30;if(s.length>5)s[5]=s[5]?1:0;return s})}
+ function cleanKeys(o,depth){if(!o||typeof o!=="object"||depth>8)return;if(Array.isArray(o)){o.forEach(function(x){cleanKeys(x,depth+1)});return}
+  Object.keys(o).forEach(function(k){if(/[<>"'&`]/.test(k))delete o[k];else cleanKeys(o[k],depth+1)})}
+ n.updated=+n.updated||0;n.topics=obj(n.topics);
+ Object.keys(n.topics).forEach(function(id){var t=n.topics[id];if(!t||typeof t!=="object"){n.topics[id]={s:0,r:"",n:""};return}
+  t.s=t.s===1||t.s===2?t.s:0;t.r=t.r==="weak"||t.r==="okay"||t.r==="strong"?t.r:"";t.n=typeof t.n==="string"?t.n.slice(0,200):""});
+ n.events=(Array.isArray(n.events)?n.events:[]).filter(function(e){return e&&typeof e==="object"});
+ n.events.forEach(function(e,i){e.id=word(String(e.id==null?"":e.id))||("e"+Date.now()+i);e.type=["project","viva","test","deadline","other"].indexOf(e.type)>=0?e.type:"other";e.title=String(e.title==null?"":e.title);if(!iso(e.date))e.date=today();e.subj=word(e.subj);e.note=String(e.note==null?"":e.note)});
+ if(n.todos!=null){n.todos=(Array.isArray(n.todos)?n.todos:[]).filter(function(t){return t&&typeof t==="object"});
+  n.todos.forEach(function(t,i){t.id=word(String(t.id==null?"":t.id))||("t"+Date.now().toString(36)+i);t.t=String(t.t==null?"":t.t);t.time=typeof t.time==="string"&&/^\d\d:\d\d$/.test(t.time)?t.time:"";if(!iso(t.date))t.date=today();if(t.days!=null)t.days=obj(t.days)})}
+ if(n.plan!=null){if(typeof n.plan!=="object"||Array.isArray(n.plan))delete n.plan;else Object.keys(n.plan).forEach(function(d){var s=/^[0-6]$/.test(d)?slots(n.plan[d]):null;if(s)n.plan[d]=s;else delete n.plan[d]})}
+ if(n.over!=null){n.over=obj(n.over);Object.keys(n.over).forEach(function(k){var s=iso(k)?slots(n.over[k]):null;if(s)n.over[k]=s;else delete n.over[k]})}
+ if(n.games!=null){n.games=obj(n.games);Object.keys(n.games).forEach(function(k){var v=+n.games[k];if(isFinite(v))n.games[k]=v;else delete n.games[k]})}
+ ["rv","pd","tmin","log","pl","badges"].forEach(function(k){if(n[k]!=null)n[k]=obj(n[k])});
+ cleanKeys(n,0);return n}
+function rebindPlan(){for(var d=0;d<7;d++){var src=st.plan&&st.plan[d];BASE[d]=Array.isArray(src)?src:cloneD(DEF_PLAN[d]||[])}if(st.plan)st.plan=BASE}
+function adoptState(n){st=normState(n);rebindPlan()}
+/* two tabs: pick up what the other tab saved instead of overwriting it */
+function syncIn(){try{var n=JSON.parse(localStorage.getItem("adu-physics")||"null");if(n&&typeof n==="object"&&n.topics&&(+n.updated||0)>(+st.updated||0)){adoptState(n);return true}}catch(e){}return false}
+function syncTimer(){try{var t=JSON.parse(localStorage.getItem(TK)||"null");if(t&&typeof t==="object"&&t.mode&&(+t.last||0)>(+tm.last||0)){tm=t;return true}}catch(e){}return false}
+function syncAll(){if(holding){setTimeout(syncAll,6000);return}var a=syncIn(),b=syncTimer();if(a||b)render()}
+window.addEventListener("storage",function(e){if(e.key===null||e.key==="adu-physics"||e.key===TK)syncAll()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)syncAll()});
+function tickGate(){syncIn();if(syncTimer()&&!(tm.run&&tm.end<=Date.now())){render();return true}
+ if(Date.now()-tm.end>STALE){staleCheck();render();return true}return false}
+/* a session that ran out while she was away: ask, then count it on the day it ended */
+function lateAsk(){var L=lens(),info={fm:Math.round((tm.total||L.f*60000)/60000),end:tm.end,sk:tm.tsubj||subj,topic:tm.topic,slot:tm.slot};
+ setTimeout(function ask(){if(holding||document.querySelector(".veil")){setTimeout(ask,1500);return}
+  var d=new Date(info.end),when=(dkey(d)===dkey()?"today":"on "+d.toLocaleDateString("en-GB",{weekday:"long"}))+" at "+d.toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",hour12:true});
+  var v=modal('<h3>Did you finish that session?</h3><p>A '+info.fm+' min focus session ended '+esc(when)+' while the tracker was closed or asleep. Count it?</p><div class="acts"><button class="link" data-x="0">No, skip it</button><button class="btn" data-x="1">Yes, count it</button></div>');
+  v.addEventListener("click",function(e){var b=e.target.closest("button[data-x]");if(!b)return;
+   if(b.dataset.x==="1"){var k=dkey(new Date(info.end));st.log=st.log||{};st.log[k]=st.log[k]||{};st.log[k][info.sk]=(st.log[k][info.sk]||0)+info.fm;if(info.topic){st.tmin=st.tmin||{};st.tmin[info.topic]=(st.tmin[info.topic]||0)+info.fm}
+    if(info.slot&&info.slot.d===k){st.pl=st.pl||{};st.pl[k]=st.pl[k]||{};st.pl[k][info.slot.i]=1}save(300)}
+   v.remove();render()})},400)}
+/* saving: write straight away after a session, and say so loudly if the browser refuses */
+var saveFail=false,statusOk=status;
+function saveBad(){if(saveFail)return;saveFail=true;setStatus("Not saved on this device");var w=document.getElementById("savewarn");if(!w){w=document.createElement("div");w.id="savewarn";w.setAttribute("role","alert");document.body.appendChild(w)}w.textContent="Your progress is not being saved on this device. Open Subjects and tap Copy backup code now."}
+function saveOk(){if(!saveFail)return;saveFail=false;setStatus(statusOk);var w=document.getElementById("savewarn");if(w)w.remove()}
+function persistNow(){st.updated=Date.now();try{localStorage.setItem("adu-physics",JSON.stringify(st));saveOk()}catch(e){saveBad()}}
+/* the bell and the revise button turn the book to the Revision page */
+function revTurn(){var r=document.getElementById("revcard");if(!r)return;var pg=r.closest(".pgin"),bk=document.getElementById("bk");
+ if(pg&&bk&&bkInfo()){var pi=+pg.dataset.pi;bkGo(bk.classList.contains("wide")?Math.floor(pi/2):pi)}else r.scrollIntoView({behavior:"smooth",block:"center"})}
+/* a tab left open past midnight moves to the new day */
+var dayShown=dkey();
+setInterval(function(){if(dkey()===dayShown)return;var a=document.activeElement;if(holding||document.querySelector(".veil")||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;dayShown=dkey();staleCheck();render()},20000);
+/* keep half-typed text when the page redraws by itself */
+var evTarget=null;["click","keydown","change"].forEach(function(t){document.addEventListener(t,function(e){evTarget=e.target;setTimeout(function(){evTarget=null},0)},true)});
+function inKey(e){if(e.id)return "#"+CSS.escape(e.id);var tag=e.tagName.toLowerCase(),s=tag;for(var i=0;i<e.attributes.length;i++){var at=e.attributes[i];if(/^data-/.test(at.name))s+="["+at.name+'="'+at.value.replace(/["\\]/g,"\\$&")+'"]'}
+ if(s===tag&&e.placeholder)s+='[placeholder="'+e.placeholder.replace(/["\\]/g,"\\$&")+'"]';return s===tag?"":s}
+var render0=render;
+render=function(){var a=document.activeElement,app=document.getElementById("app"),keep=null;
+ if(a&&app&&app.contains(a)&&a.id!=="q"&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&/^(text|number|time|search|)$/.test(a.type||"")))){
+  var same=evTarget&&(evTarget===a||(evTarget.closest&&evTarget.closest(".tcard,.card")===a.closest(".tcard,.card")));
+  if(!same){keep={k:inKey(a),v:a.value,s:null,e:null};try{keep.s=a.selectionStart;keep.e=a.selectionEnd}catch(_){}}}
+ var r=render0.apply(this,arguments);
+ if(keep&&keep.k){try{var n=document.querySelector(keep.k);if(n&&n!==document.activeElement){if(n.value!==keep.v)n.value=keep.v;n.focus({preventScroll:true});if(keep.s!=null)try{n.setSelectionRange(keep.s,keep.e)}catch(_){}}}catch(_){}}
+ return r};
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
