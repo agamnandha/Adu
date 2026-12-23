@@ -1666,6 +1666,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["4.9","23 Dec 2026","Brighter at night",["The page no longer dims after 11 pm (or after 10 pm the night before a test or paper)","The sleepy tomato and the goodnight note are still there"]],
 ["4.8","22 Dec 2026","A plan for every date",["The timeline now follows a date-by-date plan from 23 Dec to 11 Mar: classes, tests, practicals and papers are all built in","The new Physics class (Tue, Thu, Sat 3:30 to 5:30) is in","Winter break days get two morning blocks, and days between papers are full study days","To change a day, open Timetable and use One date only"]],
 ["4.7","22 Dec 2026","Safer saving",["Two tabs open at once no longer overwrite each other","Restoring an old backup works properly, and a damaged save can no longer leave a blank page","If a focus session runs out while the laptop is asleep, the tracker asks whether to count it","Old practised topics now come back for revision when they should","The bell and the Revise button turn the book to the Revision page","A tab left open overnight moves to the new day, and half-typed text survives a redraw","A warning appears if the browser stops saving"]],
 ["4.6","22 Dec 2026","Clearer words, friendlier to keyboards",["Dark themes: text on gold buttons and chips is now dark and easy to read","Popups can be used with the keyboard, and Esc closes them","Pages of the book that are turned away can no longer be reached with Tab","Timetable boxes are labelled for screen readers","Clearer wording on badges, outfits, exams and the topic buttons"]],
@@ -2158,8 +2159,7 @@ function tricksHTML(){var n=nBadges();return '<p class="tricks">Double-tap the t
 function isSleepy(){var h=new Date().getHours();return h>=23||h<5||(h>=22&&typeof nbExam==="function"&&!!nbExam())}
 var sleepVeil=null,zzzEl=null;
 function sleepCheck(){var s=isSleepy(),was=document.body.classList.contains("sleepy");document.body.classList.toggle("sleepy",s);
- if(s&&!sleepVeil){sleepVeil=document.createElement("div");sleepVeil.className="sleepveil";document.body.appendChild(sleepVeil)}
- if(!s&&sleepVeil){sleepVeil.remove();sleepVeil=null}
+  if(!s&&sleepVeil){sleepVeil.remove();sleepVeil=null}
  if(s!==was)render();
  if(!s)return;var tag=dkey(new Date(Date.now()-6*3600000));try{if(localStorage.getItem("adu-sleepy")===tag)return;localStorage.setItem("adu-sleepy",tag)}catch(e){}
  if(!zzzEl){zzzEl=document.createElement("div");zzzEl.className="zzz";document.body.appendChild(zzzEl);zzzEl.addEventListener("click",function(){zzzEl.classList.remove("on")})}
