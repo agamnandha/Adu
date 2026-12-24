@@ -987,6 +987,26 @@ body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on
 
 /* ===== v5.0 small notice when time is logged ===== */
 .ptoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:9px 14px;font:700 13px/1.4 "Courier Prime",monospace;box-shadow:3px 3px 0 var(--line);pointer-events:none}
+
+/* ===== v5.2 Adu's garden ===== */
+.gdn .gbed{display:grid;grid-template-columns:92px 1fr;align-items:end;gap:10px;padding:8px 0 6px;border-bottom:2px dashed var(--line)}
+.gdn .gbed:last-of-type{border-bottom:0}
+.gdn .gname{font:700 13px/1.25 "Courier Prime",monospace;color:var(--ink);padding-bottom:4px}
+.gdn .gname span{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.gdn .grow{display:flex;align-items:flex-end;gap:2px;min-height:48px;flex-wrap:nowrap;overflow:hidden}
+.gdn .gp{width:34px;height:44px;flex:0 0 auto}
+.gdn .gp .o{stroke:var(--ink)}
+.gdn .gseed{display:flex;align-items:flex-end;gap:6px;flex:0 0 auto}
+.gdn .gseed .gp{opacity:.85}
+.gdn .gnext{font-size:12px;color:var(--soft);padding-bottom:4px;white-space:nowrap}
+.gdn .gmore{font:700 12px "Courier Prime",monospace;color:var(--soft);padding:0 6px 6px}
+.gdn .gtot{margin:2px 0 10px}
+.gdn .gy{display:none}
+@media(max-width:600px){.gdn .gx{display:none}.gdn .gy{display:inline}}
+.gp.new{animation:gpop .9s cubic-bezier(.2,1.6,.4,1) both;transform-origin:50% 100%}
+@keyframes gpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.gp.new{animation:none}}
+@media(max-width:1079px){.gdn .gbed{grid-template-columns:1fr;gap:2px}.gdn .gname{display:flex;gap:8px;align-items:baseline;padding:0}.gdn .gname span{display:inline}.gdn .gp{width:30px;height:40px}}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1669,6 +1689,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["5.2","24 Dec 2026","Adu's garden",["A new plant grows for every 2 hours of study in a subject: sunflowers for Physics, tulips for Chemistry, tomato plants for Maths, cacti for CS and daisies for English","The garden is the last spread of the book, next to the daily postcard. The weekly contract now sits beside This week","A note pops up whenever something new grows"]],
 ["5.1","24 Dec 2026","A tomato on the tab",["The browser tab now shows a tomato instead of the plain globe","Adding the site to a phone home screen uses the tomato too"]],
 ["5.0","24 Dec 2026","Stopping early still counts",["If you skip, quit or restart a focus session part-way, the minutes you did are logged","Starting a different block mid-session logs the time from the one you left","A session left paused overnight is logged on the day you did it"]],
 ["4.9","23 Dec 2026","Brighter at night",["The page no longer dims after 11 pm (or after 10 pm the night before a test or paper)","The sleepy tomato and the goodnight note are still there"]],
@@ -2336,8 +2357,8 @@ setInterval(nbPop,5000);
 /* ==================== v4.0: the dashboard is a book, the sidebar has a dropdown ==================== */
 function bkWide(){return window.innerWidth>=1080}
 function bookPages(){function or(h,t){return h||'<div class="tcard"><h2>'+t+'</h2><p class="rt">Nothing here yet.</p></div>'}
- return [{c:"Today",h:briefHTML()},{c:"Today",h:timelineHTML()},{c:"Plan",h:todoHTML()},{c:"Plan",h:calHTML()},{c:"Deadlines",h:or(eventsCardHTML(),"Deadlines")},{c:"Revision",h:or(revCardsHTML(),"Revision schedule")},{c:"This week",h:or(weekHTML(),"This week")},{c:"Extras",h:contractHTML()+postcardCard()}]}
-var BKCH=["Today","Plan","Deadlines","This week"];
+ return [{c:"Today",h:briefHTML()},{c:"Today",h:timelineHTML()},{c:"Plan",h:todoHTML()},{c:"Plan",h:calHTML()},{c:"Deadlines",h:or(eventsCardHTML(),"Deadlines")},{c:"Revision",h:or(revCardsHTML(),"Revision schedule")},{c:"This week",h:or(weekHTML(),"This week")},{c:"This week",h:contractHTML()},{c:"Garden",h:gardenHTML()},{c:"Extras",h:or(postcardCard(),"Today\'s postcard")}]}
+var BKCH=["Today","Plan","Deadlines","This week","Garden"];
 function pgHTML(p,i){return '<div class="pgin" data-pi="'+i+'"><div class="pgh"><span>'+p.c+'</span><span>adu\'s book</span></div><div class="pgb">'+p.h+'</div><div class="pgn">'+(i+1)+'</div></div><i class="pgsh"></i>'}
 function dashHTML(){var P=bookPages(),wide=bkWide(),n=P.length,S=wide?n/2:n,vh=window.innerHeight,stage=Math.max(500,vh-16),seg=Math.round(vh*(wide?.6:.5)),bh=stage-(wide?200:184),k;
  var h=bdayCardHTML()+nightBeforeHTML()+'<div class="bktrack" id="bktrack" data-s="'+S+'" data-seg="'+seg+'" style="height:'+(stage+(S-1)*seg)+'px"><div class="bkstage" style="height:'+stage+'px"><div class="bk '+(wide?"wide":"one")+'" id="bk" style="height:'+bh+'px">';
@@ -2389,7 +2410,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-more
 
 /* ==================== v4.1: livelier book ==================== */
 var bkCur=-1,bkIntroDue=true,bkLastP=0,bkDir=1,bkPgPrev=null;
-var BKT1=["Brief","Timeline","Tasks","Calendar","Deadlines","Revision","This week","Extras"];
+var BKT1=["Brief","Timeline","Tasks","Calendar","Deadlines","Revision","This week","Contract","Garden","Postcard"];
 function bkCalm(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
 var bkIntroT0=0;
 function bkIntro(bk,el){if(bkCalm())return;var c=document.createElement("div");c.className="bkcover";c.style.animationDelay=bk.style.animationDelay="-"+(el||0)+"ms";c.innerHTML='<div>'+tomato(88,"focus")+'<b>Adu\'s book</b><span>'+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</span></div>';
@@ -2573,6 +2594,36 @@ function creditPartial(at){if(tm.mode!=="focus"||!tm.total)return 0;
  if(tm.topic){st.tmin=st.tmin||{};st.tmin[tm.topic]=(st.tmin[tm.topic]||0)+fm}
  tm.total=0;persistNow();var nm="";try{nm=SUBJ[sk].name}catch(e){}
  ptoast("Logged "+fm+" min"+(nm?" of "+nm:"")+". Stopping early still counts.");return fm}
+
+
+/* ==================== v5.2: Adu's garden: a plant for every 2 hours of study in a subject ==================== */
+var GROW=120;
+var GPL={
+ p:["sunflower","sunflowers",'<path class="o" d="M20 46V20" stroke-width="2.4" fill="none" style="stroke:#4f8a43"/><path d="M20 34c-6-1-9-5-9-8 5 0 8 3 9 8zM20 30c6-1 9-5 9-8-5 0-8 3-9 8z" fill="#6aa35a" class="o" stroke-width="1.4"/><g fill="#f4c542" class="o" stroke-width="1.2"><ellipse cx="20" cy="8" rx="3.2" ry="5"/><ellipse cx="20" cy="24" rx="3.2" ry="5"/><ellipse cx="12" cy="16" rx="5" ry="3.2"/><ellipse cx="28" cy="16" rx="5" ry="3.2"/><ellipse cx="14.3" cy="10.3" rx="3" ry="4.6" transform="rotate(-45 14.3 10.3)"/><ellipse cx="25.7" cy="10.3" rx="3" ry="4.6" transform="rotate(45 25.7 10.3)"/><ellipse cx="14.3" cy="21.7" rx="3" ry="4.6" transform="rotate(45 14.3 21.7)"/><ellipse cx="25.7" cy="21.7" rx="3" ry="4.6" transform="rotate(-45 25.7 21.7)"/></g><circle cx="20" cy="16" r="5" fill="#8a5a2b" class="o" stroke-width="1.2"/>'],
+ c:["tulip","tulips",'<path d="M20 46V22" stroke-width="2.4" fill="none" style="stroke:#4f8a43"/><path d="M20 40c-7-2-9-9-8-14 5 2 8 7 8 14z" fill="#6aa35a" class="o" stroke-width="1.4"/><path d="M12 10l4 4 4-7 4 7 4-4v8c0 4-4 7-8 7s-8-3-8-7z" fill="#b27fd8" class="o" stroke-width="1.4" stroke-linejoin="round"/>'],
+ m:["tomato plant","tomato plants",'<path d="M20 46V12M20 30l-7-7M20 22l7-6" stroke-width="2.2" fill="none" style="stroke:#4f8a43" stroke-linecap="round"/><path d="M20 12c-3-3-6-3-8-2 3 1 4 3 5 4M20 12c3-3 6-3 8-2-3 1-4 3-5 4" fill="none" stroke="#4f8a43" stroke-width="1.6"/><circle cx="12" cy="26" r="5" fill="#e5533d" class="o" stroke-width="1.3"/><circle cx="28" cy="20" r="5" fill="#e5533d" class="o" stroke-width="1.3"/><circle cx="21" cy="38" r="4" fill="#e5533d" class="o" stroke-width="1.3"/>'],
+ s:["cactus","cacti",'<path d="M15 46V14a5 5 0 0 1 10 0v32z" fill="#5f9a4e" class="o" stroke-width="1.5"/><path d="M15 30h-4a3 3 0 0 1-3-3v-7a2.5 2.5 0 0 1 5 0v5h2M25 26h4a3 3 0 0 0 3-3v-6a2.5 2.5 0 0 0-5 0v4h-2" fill="#5f9a4e" class="o" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 14v30M18 20l-1-1M22 26l1-1M18 34l-1-1" stroke="#3f6e34" stroke-width="1" fill="none"/><circle cx="20" cy="8" r="3" fill="#f39a8c" class="o" stroke-width="1.2"/>'],
+ e:["daisy","daisies",'<path d="M20 46V20" stroke-width="2.4" fill="none" style="stroke:#4f8a43"/><path d="M20 36c-6 0-9-4-10-7 5-1 9 2 10 7z" fill="#6aa35a" class="o" stroke-width="1.4"/><g fill="#fffaf0" class="o" stroke-width="1.1"><ellipse cx="20" cy="8.5" rx="2.6" ry="4.6"/><ellipse cx="20" cy="23.5" rx="2.6" ry="4.6"/><ellipse cx="12.5" cy="16" rx="4.6" ry="2.6"/><ellipse cx="27.5" cy="16" rx="4.6" ry="2.6"/><ellipse cx="14.7" cy="10.7" rx="2.4" ry="4.4" transform="rotate(-45 14.7 10.7)"/><ellipse cx="25.3" cy="10.7" rx="2.4" ry="4.4" transform="rotate(45 25.3 10.7)"/><ellipse cx="14.7" cy="21.3" rx="2.4" ry="4.4" transform="rotate(45 14.7 21.3)"/><ellipse cx="25.3" cy="21.3" rx="2.4" ry="4.4" transform="rotate(-45 25.3 21.3)"/></g><circle cx="20" cy="16" r="4" fill="#f4c542" class="o" stroke-width="1.1"/>']};
+var SEED='<path d="M20 46V36" stroke="#4f8a43" stroke-width="2.2" fill="none"/><path d="M20 38c-5 0-8-3-8-6 4 0 7 2 8 6zM20 37c5-1 8-4 8-7-4 0-7 3-8 7z" fill="#8cc07a" class="o" stroke-width="1.2"/>';
+function gSvg(inner,cls,title){return '<svg class="gp'+(cls?" "+cls:"")+'" viewBox="0 0 40 48" role="img" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+inner+'</svg>'}
+function gardenData(){var L=st.log||{},tot={},grown={},ks=Object.keys(L).sort(function(a,b){return new Date(a.replace(/-/g,"/"))-new Date(b.replace(/-/g,"/"))});
+ Object.keys(GPL).forEach(function(k){tot[k]=0;grown[k]=[]});
+ ks.forEach(function(d){var day=L[d]||{};Object.keys(GPL).forEach(function(k){var v=+day[k]||0;if(!v)return;var before=Math.floor(tot[k]/GROW);tot[k]+=v;for(var n=before;n<Math.floor(tot[k]/GROW);n++)grown[k].push(d)})});
+ return {tot:tot,grown:grown}}
+var gNew={};
+function gardenCheck(){var g=gardenData(),seen=st.garden;
+ if(!seen||typeof seen!=="object"){st.garden={};Object.keys(GPL).forEach(function(k){st.garden[k]=g.grown[k].length});save(300);return}
+ var msg=[];Object.keys(GPL).forEach(function(k){var n=g.grown[k].length,o=+seen[k]||0;if(n>o){gNew[k]=n-o;msg.push((n-o===1?"A new ":(n-o)+" new ")+(n-o===1?GPL[k][0]:GPL[k][1]))}if(n!==o)seen[k]=n});
+ if(msg.length){save(300);var pt=document.querySelector(".ptoast");ptoast((pt?pt.textContent+" ":"")+msg.join(" and ")+" grew in your garden.");setTimeout(function(){gNew={}},4000)}}
+function gardenHTML(){var g=gardenData(),all=0,MAXV=bkWide()?10:(window.innerWidth<600?3:8);Object.keys(GPL).forEach(function(k){all+=g.grown[k].length});
+ var h='<div class="tcard gdn"><h2>Adu\'s garden</h2><p class="meta gtot">A new plant grows for every 2 hours of study in a subject. <b>'+all+' plant'+(all===1?"":"s")+' so far.</b></p>';
+ Object.keys(GPL).forEach(function(k){var P=GPL[k],n=g.grown[k].length,rest=g.tot[k]%GROW,left=GROW-rest,nm=SUBJ[k]?SUBJ[k].name:k,show=Math.min(n,MAXV),nw=gNew[k]||0;
+  h+='<div class="gbed"><div class="gname">'+esc(nm)+'<span>'+n+' '+(n===1?P[0]:P[1])+'</span></div><div class="grow">';
+  if(n>show)h+='<span class="gmore">+'+(n-show)+'</span>';
+  for(var i=n-show;i<n;i++){var dd=new Date(g.grown[k][i].replace(/-/g,"/"));h+=gSvg(P[2],i>=n-nw?"new":"",nm+" "+P[0]+", grew "+dd.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}
+  h+='<span class="gseed">'+gSvg(SEED,"","Seedling")+'<span class="gnext">'+(rest?hm(left):"2 h")+'<span class="gx"> to the '+(n||rest?"next":"first")+'</span><span class="gy"> to go</span></span></span></div></div>'});
+ return h+'</div>'}
+var render1=render;render=function(){gardenCheck();return render1.apply(this,arguments)};
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
