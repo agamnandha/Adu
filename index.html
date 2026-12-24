@@ -1007,6 +1007,24 @@ body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on
 @keyframes gpop{0%{transform:scale(0)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.gp.new{animation:none}}
 @media(max-width:1079px){.gdn .gbed{grid-template-columns:1fr;gap:2px}.gdn .gname{display:flex;gap:8px;align-items:baseline;padding:0}.gdn .gname span{display:inline}.gdn .gp{width:30px;height:40px}}
+
+/* ===== v5.3 zen garden ===== */
+.zenwrap{max-width:1100px}
+.zen{position:relative;width:100%;aspect-ratio:3/2;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#efe2c9;box-shadow:3px 3px 0 var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.zen canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.zen .zi{position:absolute;pointer-events:none;transform:translate(-50%,-100%)}
+.zen .zi.new{animation:zpop 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes zpop{0%{transform:translate(-50%,-100%) scale(0);opacity:0}100%{transform:translate(-50%,-100%) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.zen .zi.new{animation:none}}
+.zen .zempty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 13px/1.5 "Courier Prime",monospace;color:#8a6f4e;text-align:center;pointer-events:none;max-width:70%}
+.zenbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+.zenbar .sp{flex:1}
+.zenbar .znav{font:700 13px "Courier Prime",monospace;color:var(--ink)}
+.zenkey{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 18px;margin-top:14px}
+.zenkey .zk{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.zenkey svg{width:34px;height:34px;flex:0 0 auto}
+.zenkey b{font:700 13px "Courier Prime",monospace;display:block}
+.zenkey span{font-size:12px;color:var(--soft)}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1423,7 +1441,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button,a[d
 /* ---------- Retro window chrome ---------- */
 var ICONS='<svg width="64" height="16" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8H2M5 4.5L2 8l3 3.5"/><path d="M18 8h8M23 4.5L26 8l-3 3.5"/><path d="M42 5a5 5 0 1 0 1 4M43 3v3h-3"/><path d="M52 8l5-4.5L62 8M54 7v6h6V7"/></svg>';
 var STAR='<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="var(--folder)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-function chromeHTML(){var path=page==="today"?"today":page==="badges"?"badges":page==="plan"?"timetable":page==="exams"?"exams":page==="stickers"?"stickers":page==="themes"?"themes":SUBJ[subj].name.toLowerCase().replace(/ /g,"-")+"/unit-"+(cur+1);
+function chromeHTML(){var path=page==="today"?"today":page==="badges"?"badges":page==="plan"?"timetable":page==="exams"?"exams":page==="stickers"?"stickers":page==="themes"?"themes":page==="zen"?"zen-garden":SUBJ[subj].name.toLowerCase().replace(/ /g,"-")+"/unit-"+(cur+1);
  return '<div class="chrome"><div class="ctabs"><div class="ctab">adu\'s_tracker</div><button class="ctab ctab2" data-play="1" title="Mini games">arcade.exe</button></div><div class="cbar" style="color:var(--line)">'+ICONS+'<div class="addr">adu://'+esc(path)+'</div>'+STAR+'</div></div>'}
 function tbName(el){var h=el.querySelector("h2,h3,h4");var t=(h?h.textContent:"window").trim().toLowerCase().replace(/^\d+\.\s*/,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(t.length>28)t=t.slice(0,28);return t+".txt"}
 function decorate(root){(root||document).querySelectorAll(".panel,.tcard,.weakbox,.card:not(.cheer),.tpanel,.celmenu,.thmenu").forEach(function(el){if(el.firstElementChild&&el.firstElementChild.classList.contains("tbar"))return;
@@ -1446,7 +1464,7 @@ var IC={exam:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
  search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
  play:'<svg width="11" height="11" viewBox="0 0 12 12"><path d="M3 1.8v8.4L10 6z" fill="currentColor"/></svg>',
  tick:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" stroke="var(--line)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
-function goPage(p){page=p;var h=p==="today"?"#today":p==="badges"?"#badges":p==="plan"?"#timetable":p==="exams"?"#exams":p==="stickers"?"#stickers":p==="themes"?"#themes":"#"+subj+"-"+(cur+1);try{history.replaceState(null,"",h)}catch(_){location.hash=h}render();window.scrollTo(0,0)}
+function goPage(p){page=p;var h=p==="today"?"#today":p==="badges"?"#badges":p==="plan"?"#timetable":p==="exams"?"#exams":p==="stickers"?"#stickers":p==="themes"?"#themes":p==="zen"?"#zen":"#"+subj+"-"+(cur+1);try{history.replaceState(null,"",h)}catch(_){location.hash=h}render();window.scrollTo(0,0)}
 function dueList(){var now=Date.now(),due=[],soon=[];allTopics().forEach(function(t){var r=rvInfo(t.id);if(!r)return;if(r.due<=now)due.push([t,r]);else soon.push([t,r])});
  due.sort(function(a,b){return a[1].due-b[1].due});soon.sort(function(a,b){return a[1].due-b[1].due});return{due:due,soon:soon}}
 function sideHTML(){var h='<aside class="side"><div class="me"><button class="av" data-outfit="1" title="Tap: wardrobe. Double-tap: a trick">'+tomato(58,typeof isSleepy==="function"&&isSleepy()?"brk":"focus")+'</button><div class="mename"><b>Adu</b>'+flameHTML()+'</div></div>';
@@ -1528,8 +1546,8 @@ function badgesPage(){var got=Object.keys(st.badges||{}).length,h='<div class="b
  [[got+" / "+BADGES.length,"badges"],[hm(totalMins()),"focused in total"],[cnt(function(x){return x.s===2}),"topics practised"],[totalRev(),"revisions"]].forEach(function(s){h+='<div class="stat"><div class="v">'+s[0]+'</div><div class="k">'+s[1]+'</div></div>'});
  return h+'</div>'+badgesHTML()}
 function render(){var qf=document.activeElement&&document.activeElement.id==="q";
- var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":page==="exams"?"Adu's Exams":page==="stickers"?"Adu's Stickers":page==="themes"?"Adu's Themes":"Adu's "+SUBJ[subj].name;
- var inner=page==="today"?dashHTML():page==="badges"?badgesPage():page==="plan"?planEditorHTML():page==="exams"?examsPage():page==="stickers"?stickersPage():page==="themes"?themesPage():subjectsHTML();
+ var title=page==="today"?"Adu's Dashboard":page==="badges"?"Adu's Badges":page==="plan"?"Adu's Timetable":page==="exams"?"Adu's Exams":page==="stickers"?"Adu's Stickers":page==="themes"?"Adu's Themes":page==="zen"?"Adu's Zen Garden":"Adu's "+SUBJ[subj].name;
+ var inner=page==="today"?dashHTML():page==="badges"?badgesPage():page==="plan"?planEditorHTML():page==="exams"?examsPage():page==="stickers"?stickersPage():page==="themes"?themesPage():page==="zen"?zenPage():subjectsHTML();
  var h=shell(title,inner);if(fsOn)h+=fsHTML();
  $("#app").innerHTML=h;document.documentElement.style.setProperty("--sky",'url("'+(night?NSKY:DSKY)+'")');decorate();if(typeof bookSync==="function")bookSync();
  if(qf){var q=document.getElementById("q");q.focus();q.setSelectionRange(q.value.length,q.value.length);showResults()}}
@@ -1689,6 +1707,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["5.3","24 Dec 2026","Zen garden",["The garden now has its own page: open More, then Zen garden","Every 2 hours of study in a subject places something on the sand: stones for Physics, moss for Chemistry, little pines for Maths, stone lanterns for CS and cherry trees for English","Drag across the sand to rake it, or start over with Straight lines or Smooth sand","When a garden fills up with 24 pieces, a new one starts, and the old ones stay to look back at","The book is back to how it was, with the contract and postcard together under Extras"]],
 ["5.2","24 Dec 2026","Adu's garden",["A new plant grows for every 2 hours of study in a subject: sunflowers for Physics, tulips for Chemistry, tomato plants for Maths, cacti for CS and daisies for English","The garden is the last spread of the book, next to the daily postcard. The weekly contract now sits beside This week","A note pops up whenever something new grows"]],
 ["5.1","24 Dec 2026","A tomato on the tab",["The browser tab now shows a tomato instead of the plain globe","Adding the site to a phone home screen uses the tomato too"]],
 ["5.0","24 Dec 2026","Stopping early still counts",["If you skip, quit or restart a focus session part-way, the minutes you did are logged","Starting a different block mid-session logs the time from the one you left","A session left paused overnight is logged on the day you did it"]],
@@ -2357,8 +2376,8 @@ setInterval(nbPop,5000);
 /* ==================== v4.0: the dashboard is a book, the sidebar has a dropdown ==================== */
 function bkWide(){return window.innerWidth>=1080}
 function bookPages(){function or(h,t){return h||'<div class="tcard"><h2>'+t+'</h2><p class="rt">Nothing here yet.</p></div>'}
- return [{c:"Today",h:briefHTML()},{c:"Today",h:timelineHTML()},{c:"Plan",h:todoHTML()},{c:"Plan",h:calHTML()},{c:"Deadlines",h:or(eventsCardHTML(),"Deadlines")},{c:"Revision",h:or(revCardsHTML(),"Revision schedule")},{c:"This week",h:or(weekHTML(),"This week")},{c:"This week",h:contractHTML()},{c:"Garden",h:gardenHTML()},{c:"Extras",h:or(postcardCard(),"Today\'s postcard")}]}
-var BKCH=["Today","Plan","Deadlines","This week","Garden"];
+ return [{c:"Today",h:briefHTML()},{c:"Today",h:timelineHTML()},{c:"Plan",h:todoHTML()},{c:"Plan",h:calHTML()},{c:"Deadlines",h:or(eventsCardHTML(),"Deadlines")},{c:"Revision",h:or(revCardsHTML(),"Revision schedule")},{c:"This week",h:or(weekHTML(),"This week")},{c:"Extras",h:contractHTML()+postcardCard()}]}
+var BKCH=["Today","Plan","Deadlines","This week"];
 function pgHTML(p,i){return '<div class="pgin" data-pi="'+i+'"><div class="pgh"><span>'+p.c+'</span><span>adu\'s book</span></div><div class="pgb">'+p.h+'</div><div class="pgn">'+(i+1)+'</div></div><i class="pgsh"></i>'}
 function dashHTML(){var P=bookPages(),wide=bkWide(),n=P.length,S=wide?n/2:n,vh=window.innerHeight,stage=Math.max(500,vh-16),seg=Math.round(vh*(wide?.6:.5)),bh=stage-(wide?200:184),k;
  var h=bdayCardHTML()+nightBeforeHTML()+'<div class="bktrack" id="bktrack" data-s="'+S+'" data-seg="'+seg+'" style="height:'+(stage+(S-1)*seg)+'px"><div class="bkstage" style="height:'+stage+'px"><div class="bk '+(wide?"wide":"one")+'" id="bk" style="height:'+bh+'px">';
@@ -2410,7 +2429,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-more
 
 /* ==================== v4.1: livelier book ==================== */
 var bkCur=-1,bkIntroDue=true,bkLastP=0,bkDir=1,bkPgPrev=null;
-var BKT1=["Brief","Timeline","Tasks","Calendar","Deadlines","Revision","This week","Contract","Garden","Postcard"];
+var BKT1=["Brief","Timeline","Tasks","Calendar","Deadlines","Revision","This week","Extras"];
 function bkCalm(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
 var bkIntroT0=0;
 function bkIntro(bk,el){if(bkCalm())return;var c=document.createElement("div");c.className="bkcover";c.style.animationDelay=bk.style.animationDelay="-"+(el||0)+"ms";c.innerHTML='<div>'+tomato(88,"focus")+'<b>Adu\'s book</b><span>'+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+'</span></div>';
@@ -2476,7 +2495,7 @@ function sideHTML(){var open=moreOpen,running=tm.mode!=="idle",away=page!=="toda
  var lbl=!open&&running?'<span id="tmt">'+(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||")+'</span>':(away&&MORE_NAMES[page]?MORE_NAMES[page]:"More");
  h+='<button class="sn'+(open?" open":"")+(away||open?" on":"")+'" data-more="1" aria-expanded="'+open+'"><span class="ic">'+(!open&&running?tomato(30,tm.mode==="brk"?"brk":(tm.run?"focus":"")):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>')+'</span><span>'+lbl+'<span class="chev">&#9656;</span></span></button>';
  var tmr=sideTimer(),ti=tmr.indexOf("</button>")+9,tbtn=tmr.slice(0,ti)+'</div>',tpan=tmr.slice(ti,tmr.length-6);
- if(open)h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("subjects","book","Subjects")+it("plan","cal","Timetable")+it("exams","exam","Exams")+tbtn.replace('class="twrap sidet"','class="sidet"')+it("badges","star","Badges")+it("stickers","smile","Stickers")+it("themes","palette","Themes")+'</div>';
+ if(open)h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("subjects","book","Subjects")+it("plan","cal","Timetable")+it("exams","exam","Exams")+tbtn.replace('class="twrap sidet"','class="sidet"')+it("badges","star","Badges")+it("stickers","smile","Stickers")+it("zen","zen","Zen garden")+it("themes","palette","Themes")+'</div>';
  if(tOpen&&tpan)h+='<div class="twrap tfloat">'+tpan+'</div>';
  moreAnim=false;return h+'</aside>'}
 document.addEventListener("click",function(e){if(e.target.closest(".more #tmb")){moreOpen=false;setTimeout(function(){if(document.querySelector(".more"))render()},0);return}
@@ -2494,7 +2513,7 @@ function sideHTML(){var open=moreOpen,running=tm.mode!=="idle",away=page!=="toda
  var lbl=!open&&running?'<span id="tmt">'+(tm.mode==="brk"?"Break ":"")+fmt(remain())+(tm.run?"":" ||")+'</span>':(away&&MORE_NAMES[page]?MORE_NAMES[page]:"More");
  h+='<button class="sn'+(open?" open":"")+(away||open?" on":"")+'" data-more="1" aria-expanded="'+open+'"><span class="ic">'+(!open&&running?tomato(30,tm.mode==="brk"?"brk":(tm.run?"focus":"")):'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>')+'</span><span>'+lbl+'<span class="chev">&#9656;</span></span></button>';
  var tmr=sideTimer(),ti=tmr.indexOf("</button>")+9,tbtn=tmr.slice(0,ti)+'</div>',tpan=tmr.slice(ti,tmr.length-6);
- if(open)h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("plan","cal","Timetable")+it("exams","exam","Exams")+tbtn.replace('class="twrap sidet"','class="sidet"')+it("badges","star","Badges")+it("stickers","smile","Stickers")+it("themes","palette","Themes")+'</div>';
+ if(open)h+='<div class="more'+(moreAnim?" anim":"")+'">'+it("plan","cal","Timetable")+it("exams","exam","Exams")+tbtn.replace('class="twrap sidet"','class="sidet"')+it("badges","star","Badges")+it("stickers","smile","Stickers")+it("zen","zen","Zen garden")+it("themes","palette","Themes")+'</div>';
  if(tOpen&&tpan)h+='<div class="twrap tfloat">'+tpan+'</div>';
  moreAnim=false;return h+'</aside>'}
 
@@ -2624,6 +2643,67 @@ function gardenHTML(){var g=gardenData(),all=0,MAXV=bkWide()?10:(window.innerWid
   h+='<span class="gseed">'+gSvg(SEED,"","Seedling")+'<span class="gnext">'+(rest?hm(left):"2 h")+'<span class="gx"> to the '+(n||rest?"next":"first")+'</span><span class="gy"> to go</span></span></span></div></div>'});
  return h+'</div>'}
 var render1=render;render=function(){gardenCheck();return render1.apply(this,arguments)};
+
+
+/* ==================== v5.3: zen garden page: something new for every 2 hours of study ==================== */
+var ZEN={
+ p:["smooth stone","smooth stones",.075,'<ellipse cx="30" cy="55" rx="21" ry="3.5" fill="rgba(70,50,30,.18)"/><path d="M9 52c0-12 9-20 21-20s21 7 21 19c0 2-2 3-5 3H14c-3 0-5-1-5-2z" fill="#a19b92" stroke="#5d5750" stroke-width="1.6"/><path d="M17 42c3-4 8-6 13-6" stroke="#cfcac1" stroke-width="2.6" fill="none" stroke-linecap="round"/>',1],
+ c:["moss mound","moss mounds",.085,'<ellipse cx="30" cy="55" rx="23" ry="3.5" fill="rgba(70,50,30,.18)"/><path d="M7 54c0-10 7-17 14-16 3-6 13-8 18-2 8 0 13 8 13 18z" fill="#7fa660" stroke="#4d6b3a" stroke-width="1.6"/><g fill="#9cc27b"><circle cx="20" cy="45" r="2"/><circle cx="31" cy="40" r="2.2"/><circle cx="41" cy="47" r="1.8"/><circle cx="27" cy="49" r="1.5"/></g>',1],
+ m:["little pine","little pines",.12,'<ellipse cx="30" cy="56" rx="16" ry="3" fill="rgba(70,50,30,.18)"/><path d="M31 55c-2-9 3-14-2-22-2-4 1-8 4-11" stroke="#6b4a2e" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#4f7d4b" stroke="#2f5530" stroke-width="1.4"><ellipse cx="19" cy="33" rx="13" ry="6"/><ellipse cx="40" cy="25" rx="14" ry="6.5"/><ellipse cx="30" cy="14" rx="10" ry="5.5"/></g><path d="M22 56c0-4 4-6 9-6s9 2 9 6z" fill="#a19b92" stroke="#5d5750" stroke-width="1.3"/>',0],
+ s:["stone lantern","stone lanterns",.07,'<ellipse cx="30" cy="56" rx="14" ry="3" fill="rgba(70,50,30,.18)"/><g fill="#b3ada3" stroke="#5d5750" stroke-width="1.5" stroke-linejoin="round"><path d="M20 56v-5h20v5z"/><path d="M26 51V38h8v13z"/><path d="M21 38v-11h18v11z"/><path d="M14 27l7-8h18l7 8z"/><path d="M27 19v-4a3 3 0 0 1 6 0v4z"/></g><rect x="26" y="29" width="8" height="6" rx="1" fill="#ffd27a" stroke="#8a6a2e" stroke-width="1"/>',1],
+ e:["cherry tree","cherry trees",.13,'<ellipse cx="30" cy="56" rx="17" ry="3" fill="rgba(70,50,30,.18)"/><path d="M30 56c0-10 1-16-4-24M29 40c5-3 8-8 9-13" stroke="#6b4a2e" stroke-width="3.6" fill="none" stroke-linecap="round"/><g fill="#f5b8c4" stroke="#c97c8e" stroke-width="1.3"><circle cx="20" cy="26" r="9"/><circle cx="38" cy="22" r="10"/><circle cx="29" cy="14" r="9"/><circle cx="44" cy="33" r="6"/><circle cx="14" cy="35" r="5.5"/></g><g fill="#fff4f6"><circle cx="22" cy="23" r="1.3"/><circle cx="35" cy="18" r="1.3"/><circle cx="41" cy="25" r="1.2"/><circle cx="28" cy="11" r="1.2"/><circle cx="17" cy="33" r="1.1"/></g>',0]};
+var ZCAP=24,zenView=-1,zenCv=null,zenKey="",zenRip=[];
+function zSvg(k,w){return '<svg viewBox="0 0 60 60" width="'+w+'" height="'+w+'" aria-hidden="true">'+ZEN[k][3]+'</svg>'}
+function zenItems(){var g=gardenData(),all=[];Object.keys(ZEN).forEach(function(k){g.grown[k].forEach(function(d,i){all.push({k:k,d:d,n:i})})});
+ all.sort(function(a,b){var x=new Date(a.d.replace(/-/g,"/"))-new Date(b.d.replace(/-/g,"/"));return x||("pcmse".indexOf(a.k)-"pcmse".indexOf(b.k))||a.n-b.n});return {g:g,all:all}}
+function zRand(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function zenPlace(items,gi){var out=[];items.forEach(function(it,i){var r=zRand(gi*7919+i*104729+17),best=null,bd=-1;
+  for(var t=0;t<90;t++){var x=.08+r()*.84,y=.2+r()*.74,md=9;out.forEach(function(o){var dx=(o.x-x)*1.5,dy=o.y-y,d=Math.sqrt(dx*dx+dy*dy)-(ZEN[o.k][2]+ZEN[it.k][2])*.9;if(d<md)md=d});if(md>.05){best={x:x,y:y};break}if(md>bd){bd=md;best={x:x,y:y}}}
+  out.push({k:it.k,d:it.d,x:best.x,y:best.y,i:i})});return out}
+function gardenCheck(){var g=gardenData(),seen=st.garden;
+ if(!seen||typeof seen!=="object"){st.garden={};Object.keys(ZEN).forEach(function(k){st.garden[k]=g.grown[k].length});save(300);return}
+ var msg=[];Object.keys(ZEN).forEach(function(k){var n=g.grown[k].length,o=+seen[k]||0;if(n>o){gNew[k]=n-o;msg.push((n-o===1?"a new ":(n-o)+" new ")+(n-o===1?ZEN[k][0]:ZEN[k][1]))}if(n!==o)seen[k]=n});
+ if(msg.length){save(300);var pt=document.querySelector(".ptoast"),t=msg.join(" and ");ptoast((pt?pt.textContent+" ":"")+t.charAt(0).toUpperCase()+t.slice(1)+(msg.length>1?" appeared":" appeared")+" in your zen garden.");setTimeout(function(){gNew={}},4000)}}
+function zenPage(){var Z=zenItems(),all=Z.all,G=Math.max(1,Math.ceil(all.length/ZCAP)),v=zenView<0||zenView>=G?G-1:zenView,items=all.slice(v*ZCAP,v*ZCAP+ZCAP),P=zenPlace(items,v);
+ var fresh={};Object.keys(gNew).forEach(function(k){fresh[k]=gNew[k]});var last={};
+ for(var i=P.length-1;i>=0;i--){var k=P[i].k;if(fresh[k]>0&&v===G-1){P[i].nw=1;fresh[k]--}}
+ zenRip=P.filter(function(p){return ZEN[p.k][4]}).map(function(p){return {x:p.x,y:p.y,w:ZEN[p.k][2]}});
+ var h='<div class="tcard zenwrap"><h2>Adu\'s zen garden</h2><p class="meta">Every 2 hours of study in a subject places something new on the sand. Drag across the sand to rake it.</p>';
+ h+='<div class="zen" id="zen" data-key="'+v+':'+items.length+'">';
+ P.slice().sort(function(a,b){return a.y-b.y}).forEach(function(p){var w=ZEN[p.k][2]*100,dd=new Date(p.d.replace(/-/g,"/"));
+  h+='<div class="zi'+(p.nw?" new":"")+'" style="left:'+(p.x*100).toFixed(2)+'%;top:'+(p.y*100).toFixed(2)+'%;width:'+w.toFixed(2)+'%" title="'+esc(SUBJ[p.k].name+": "+ZEN[p.k][0]+", "+dd.toLocaleDateString("en-GB",{day:"numeric",month:"short"}))+'">'+'<svg viewBox="0 0 60 60" style="width:100%;height:auto;display:block" aria-hidden="true">'+ZEN[p.k][3]+'</svg></div>'});
+ if(!all.length)h+='<div class="zempty">The sand is waiting. Study for 2 hours in any subject and the first stone, moss, pine, lantern or cherry tree appears here.</div>';
+ h+='</div><div class="zenbar">'+(G>1?'<button class="btn alt" data-zen="prev"'+(v===0?" disabled":"")+' aria-label="Previous garden">&lsaquo;</button><span class="znav">Garden '+(v+1)+' of '+G+'</span><button class="btn alt" data-zen="next"'+(v===G-1?" disabled":"")+' aria-label="Next garden">&rsaquo;</button>':'<span class="znav">'+all.length+' of '+ZCAP+' spots filled</span>')+'<span class="sp"></span><button class="btn alt" data-zen="lines">Straight lines</button><button class="btn alt" data-zen="smooth">Smooth sand</button></div>';
+ if(G>1)h+='<p class="meta">Each garden holds '+ZCAP+' pieces. When one fills up, a new garden starts. '+all.length+' pieces so far.</p>';
+ h+='<div class="zenkey">';Object.keys(ZEN).forEach(function(k){var n=Z.g.grown[k].length,rest=Z.g.tot[k]%GROW;
+  h+='<div class="zk">'+zSvg(k,34)+'<div><b>'+esc(SUBJ[k].name)+'</b><span>'+n+' '+(n===1?ZEN[k][0]:ZEN[k][1])+' · '+(rest?hm(GROW-rest):"2 h")+' to the '+(n||rest?"next":"first")+'</span></div></div>'});
+ return h+'</div></div>'}
+/* sand: a canvas kept between redraws so raking is not wiped */
+function zenBase(mode){var c=zenCv,x=c.getContext("2d"),W=c.width,H=c.height,s=W/1000;x.setTransform(1,0,0,1,0,0);x.fillStyle="#efe2c9";x.fillRect(0,0,W,H);
+ if(mode!=="smooth"){x.lineWidth=1.6*s;for(var y=10*s;y<H;y+=11*s){x.strokeStyle="rgba(150,118,76,.30)";x.beginPath();for(var X=0;X<=W;X+=20*s){var yy=y+Math.sin(X/(120*s)+y/(90*s))*1.2*s;X?x.lineTo(X,yy):x.moveTo(X,yy)}x.stroke();
+  x.strokeStyle="rgba(255,250,236,.55)";x.beginPath();for(X=0;X<=W;X+=20*s){yy=y+2*s+Math.sin(X/(120*s)+y/(90*s))*1.2*s;X?x.lineTo(X,yy):x.moveTo(X,yy)}x.stroke()}}
+ zenRip.forEach(function(r){var cx=r.x*W,cy=(r.y-.012)*H,rx=r.w*W*.62;for(var j=0;j<4;j++){var R=rx+j*9*s;x.fillStyle="#efe2c9";x.beginPath();x.ellipse(cx,cy,R+4*s,(R+4*s)*.42,0,0,7);x.fill()}
+  for(j=3;j>=0;j--){R=rx+j*9*s;x.lineWidth=1.8*s;x.strokeStyle="rgba(150,118,76,.38)";x.beginPath();x.ellipse(cx,cy,R,R*.42,0,0,7);x.stroke();x.strokeStyle="rgba(255,250,236,.6)";x.beginPath();x.ellipse(cx,cy+2*s,R,R*.42,0,0,7);x.stroke()}})}
+var zLast=null;
+function zRake(a,b){var c=zenCv,x=c.getContext("2d"),s=c.width/1000,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.sqrt(dx*dx+dy*dy);if(L<1)return false;var nx=-dy/L,ny=dx/L,T=5,gap=7*s;
+ x.lineCap="round";x.lineWidth=(T*gap+6*s);x.strokeStyle="#efe2c9";x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();
+ for(var t=0;t<T;t++){var o=(t-(T-1)/2)*gap;x.lineWidth=2.2*s;x.strokeStyle="rgba(140,108,68,.42)";x.beginPath();x.moveTo(a[0]+nx*o,a[1]+ny*o);x.lineTo(b[0]+nx*o,b[1]+ny*o);x.stroke();
+  x.lineWidth=1.4*s;x.strokeStyle="rgba(255,250,236,.7)";x.beginPath();x.moveTo(a[0]+nx*(o+2*s),a[1]+ny*(o+2*s));x.lineTo(b[0]+nx*(o+2*s),b[1]+ny*(o+2*s));x.stroke()}return true}
+function zPt(e){var r=zenCv.getBoundingClientRect();return [(e.clientX-r.left)*zenCv.width/r.width,(e.clientY-r.top)*zenCv.height/r.height]}
+function zenMount(){var box=document.getElementById("zen");if(!box)return;var r=box.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr),key=box.dataset.key+"|"+W+"x"+H;
+ if(!zenCv){zenCv=document.createElement("canvas");zenCv.setAttribute("aria-label","Sand. Drag to rake.");zenCv.setAttribute("role","img");
+  zenCv.addEventListener("pointerdown",function(e){zLast=zPt(e);try{zenCv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  zenCv.addEventListener("pointermove",function(e){if(!zLast)return;var p=zPt(e);if(zRake(zLast,p))zLast=p});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){zenCv.addEventListener(t,function(){zLast=null})})}
+ box.insertBefore(zenCv,box.firstChild);if(key!==zenKey||!zenCv.width){zenCv.width=W;zenCv.height=H;zenKey=key;zenBase("lines")}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zen]");if(!b||page!=="zen")return;var a=b.dataset.zen;
+ if(a==="prev"||a==="next"){var Z=zenItems(),G=Math.max(1,Math.ceil(Z.all.length/ZCAP)),v=zenView<0?G-1:zenView;zenView=Math.max(0,Math.min(G-1,v+(a==="next"?1:-1)));if(zenView===G-1)zenView=-1;render()}
+ else if(zenCv){zenBase(a==="smooth"?"smooth":"lines")}});
+var zrT=null;window.addEventListener("resize",function(){if(page!=="zen")return;clearTimeout(zrT);zrT=setTimeout(zenMount,150)});
+var render2=render;render=function(){var r=render2.apply(this,arguments);if(page==="zen")zenMount();return r};
+MORE_NAMES.zen="Zen garden";
+IC.zen='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 19h18"/><path d="M4 15c3-2 6-2 8 0s5 2 8 0"/><path d="M8 19c0-3 2-5 4-5s4 2 4 5"/></svg>';
+if(location.hash==="#zen")page="zen";
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
