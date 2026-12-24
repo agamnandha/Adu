@@ -1025,6 +1025,51 @@ body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on
 .zenkey svg{width:34px;height:34px;flex:0 0 auto}
 .zenkey b{font:700 13px "Courier Prime",monospace;display:block}
 .zenkey span{font-size:12px;color:var(--soft)}
+
+/* ===== v5.4 greenhouse ===== */
+.ghw{max-width:1120px}
+.ghtabs{display:flex;gap:6px;margin:4px 0 14px}
+.ghtabs button{font:700 13px "Courier Prime",monospace;padding:7px 16px;border:2px solid var(--line);border-bottom-width:3px;border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer}
+.ghtabs button.on{background:var(--folder)}
+.ghtop{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:12px;font:700 14px "Courier Prime",monospace}
+.ghtop .gc{display:flex;align-items:center;gap:6px}
+.ghtop .gc svg{width:24px;height:24px}
+.ghtop .sp{flex:1}
+.ghtop .gnote{font:400 12px/1.4 "Courier Prime",monospace;color:var(--soft);width:100%}
+.gh{position:relative;border:2px solid var(--line);border-radius:12px;padding:22px 20px 16px;background:linear-gradient(180deg,#e7efd9,#d8e4c6);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 3px,transparent 3px 140px),repeating-linear-gradient(0deg,rgba(255,255,255,.45) 0 3px,transparent 3px 120px),linear-gradient(180deg,#e7efd9,#d8e4c6);box-shadow:3px 3px 0 var(--line)}
+.ghgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
+.ghs{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.ghp{position:relative;aspect-ratio:1/1;border:2px solid #8a6a3e;border-radius:8px;background:repeating-linear-gradient(0deg,#e8d09a 0 15px,#d7b97c 15px 17px);box-shadow:inset 0 -6px 0 rgba(120,85,40,.18),2px 3px 0 rgba(90,60,30,.25);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ghp svg.pl{width:86%;height:auto;display:block;margin-bottom:2%}
+.ghp.lock{filter:saturate(.55) brightness(.96)}
+.ghp.lock svg.pad{width:34%;margin:auto}
+.ghp .bdg{position:absolute;top:6px;right:6px;font:700 11px "Courier Prime",monospace;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink)}
+.ghp .bdg.dry{background:#d9ecff;border-color:#3f6f9e;color:#23466b;animation:ghbob 1.6s ease-in-out infinite}
+.ghp .bdg.rdy{background:#fff0b8;border-color:#a3801f;color:#6b5210}
+@keyframes ghbob{50%{transform:translateY(-3px)}}
+.ghp .drops{position:absolute;inset:0;pointer-events:none}
+.ghp .drops i{position:absolute;top:-12%;width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#6fb3e8;animation:ghdrop .9s ease-in forwards}
+@keyframes ghdrop{to{transform:translateY(560%);opacity:0}}
+.ghp.grow svg.pl{animation:ghgrow .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ghgrow{0%{transform:scale(.75)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.ghp .bdg.dry,.ghp .drops i,.ghp.grow svg.pl{animation:none}}
+.ghi{padding:8px 2px 0;text-align:center;font:12px/1.35 "Courier Prime",monospace;color:var(--ink)}
+.ghi b{display:block;font-size:13px}
+.ghi .st{color:var(--soft)}
+.ghbar{height:8px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);margin:5px 0 6px;overflow:hidden}
+.ghbar i{display:block;height:100%;background:#7fae5c}
+.ghi .btn{padding:6px 10px;font-size:12px;min-height:32px}
+.ghi .btn+.btn{margin-left:4px}
+.ghshop{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.ghshop .sign{font:700 22px "Courier Prime",monospace;border:2px solid #8a6a3e;background:repeating-linear-gradient(0deg,#e8d09a 0 15px,#d7b97c 15px 17px);padding:14px 26px;border-radius:8px;color:#5a3a1e;box-shadow:2px 3px 0 rgba(90,60,30,.25);transform:rotate(-2deg)}
+.ghshop p{max-width:440px;margin:0;color:var(--ink)}
+.seedlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.seedlist button{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:8px;cursor:pointer;font:12px "Courier Prime",monospace;color:var(--ink)}
+.seedlist button svg{width:64px;height:64px}
+.seedlist button b{font-size:13px}
+.seedlist button span{color:var(--soft)}
+@media(max-width:900px){.ghgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ghgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.gh{padding:14px 10px 12px}}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1707,6 +1752,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["5.4","24 Dec 2026","The greenhouse",["The zen garden is now a greenhouse with 12 pots: 4 open to start, and more to unlock with coins","12 kinds of plant to grow, from sunflowers and tulips to bonsai, pumpkins and lemon trees","Water a plant, then study: every minute you study grows every watered plant","Every 90 minutes of study earns a seed packet. You start with a few to get going","Fully grown plants sell for coins. A Shop tab is coming soon"]],
 ["5.3","24 Dec 2026","Zen garden",["The garden now has its own page: open More, then Zen garden","Every 2 hours of study in a subject places something on the sand: stones for Physics, moss for Chemistry, little pines for Maths, stone lanterns for CS and cherry trees for English","Drag across the sand to rake it, or start over with Straight lines or Smooth sand","When a garden fills up with 24 pieces, a new one starts, and the old ones stay to look back at","The book is back to how it was, with the contract and postcard together under Extras"]],
 ["5.2","24 Dec 2026","Adu's garden",["A new plant grows for every 2 hours of study in a subject: sunflowers for Physics, tulips for Chemistry, tomato plants for Maths, cacti for CS and daisies for English","The garden is the last spread of the book, next to the daily postcard. The weekly contract now sits beside This week","A note pops up whenever something new grows"]],
 ["5.1","24 Dec 2026","A tomato on the tab",["The browser tab now shows a tomato instead of the plain globe","Adding the site to a phone home screen uses the tomato too"]],
@@ -2704,6 +2750,97 @@ var render2=render;render=function(){var r=render2.apply(this,arguments);if(page
 MORE_NAMES.zen="Zen garden";
 IC.zen='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 19h18"/><path d="M4 15c3-2 6-2 8 0s5 2 8 0"/><path d="M8 19c0-3 2-5 4-5s4 2 4 5"/></svg>';
 if(location.hash==="#zen")page="zen";
+
+
+/* ==================== v5.4: greenhouse: plant, water, grow by studying, sell for coins ==================== */
+var GH_RAR={c:["Common",120,10,60],u:["Uncommon",180,18,30],r:["Rare",270,30,10]};
+function ghFace(x,y,s){s=s||1;return '<circle cx="'+(x-3*s)+'" cy="'+y+'" r="'+(1.1*s)+'" fill="#4a2c1f"/><circle cx="'+(x+3*s)+'" cy="'+y+'" r="'+(1.1*s)+'" fill="#4a2c1f"/><path d="M'+(x-2.2*s)+' '+(y+2.2*s)+'q'+(2.2*s)+' '+(2*s)+' '+(4.4*s)+' 0" stroke="#4a2c1f" stroke-width="'+(1.1*s)+'" fill="none" stroke-linecap="round"/>'}
+function ghRing(cx,cy,n,r,rx,ry,fill,stroke){var h='<g fill="'+fill+'" stroke="'+stroke+'" stroke-width="1">';for(var i=0;i<n;i++){var a=i*360/n,rad=a*Math.PI/180,x=cx+Math.sin(rad)*r,y=cy-Math.cos(rad)*r;h+='<ellipse cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+a.toFixed(1)+' '+x.toFixed(2)+' '+y.toFixed(2)+')"/>'}return h+'</g>'}
+var GS='<path d="M30 43V',GL='" stroke="#4f8a43" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+function ghLeaves(y){return '<path d="M30 '+y+'c-7-1-10-5-10-8 6 0 9 3 10 8zM30 '+(y-4)+'c7-1 10-5 10-8-6 0-9 3-10 8z" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.1"/>'}
+var GHP=[
+ ["sunflower","Sunflower","c","#f4c542",function(){return GS+'20'+GL+ghLeaves(36)+ghRing(30,15,11,8,2.6,5,"#f4c542","#a3801f")+'<circle cx="30" cy="15" r="5.8" fill="#8a5a2b" stroke="#5a3a1e" stroke-width="1"/>'+ghFace(30,14.5,.85)}],
+ ["tulip","Tulip","c","#e8607a",function(){return GS+'20'+GL+'<path d="M30 42c-9-2-12-10-11-17 6 3 10 9 11 17zM30 40c8-3 10-10 9-15-5 3-8 8-9 15z" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.1"/><path d="M22 9l4 4 4-7 4 7 4-4v9c0 5-4 8-8 8s-8-3-8-8z" fill="#e8607a" stroke="#9e3046" stroke-width="1.3" stroke-linejoin="round"/>'+ghFace(30,17,.8)}],
+ ["daisy","Daisy","c","#ffffff",function(){return GS+'20'+GL+ghLeaves(36)+ghRing(30,15,12,7.5,2.3,4.6,"#fffaf0","#8a7a66")+'<circle cx="30" cy="15" r="4.6" fill="#f4c542" stroke="#a3801f" stroke-width="1"/>'+ghFace(30,14.6,.7)}],
+ ["cactus","Cactus","c","#6aa35a",function(){return '<path d="M24 43V18a6 6 0 0 1 12 0v25z" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.4"/><path d="M24 32h-4a3 3 0 0 1-3-3v-7a2.5 2.5 0 0 1 5 0v5h2M36 28h4a3 3 0 0 0 3-3v-6a2.5 2.5 0 0 0-5 0v4h-2" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.4" stroke-linejoin="round"/><circle cx="30" cy="11" r="3.4" fill="#f39a8c" stroke="#b5574a" stroke-width="1"/>'+ghFace(30,25,.85)}],
+ ["strawberry","Strawberry","u","#e5533d",function(){function b(x,y){return '<g transform="translate('+x+' '+y+')"><path d="M-4.5-3q4.5-2.4 9 0 0 6.5-4.5 9.5Q-4.5 3.5-4.5-3z" fill="#e5533d" stroke="#9e3020" stroke-width="1"/><path d="M-3-3.5l3 1.5 3-1.5" stroke="#4f8a43" stroke-width="1.6" fill="none"/><g fill="#ffe6a6"><circle cx="-1.6" cy="0" r=".55"/><circle cx="1.6" cy=".4" r=".55"/><circle cx="0" cy="2.8" r=".55"/></g></g>'}
+   return '<path d="M30 43c-1-8-6-12-12-14M30 43c1-9 6-13 12-15M30 43V24" stroke="#4f8a43" stroke-width="2" fill="none"/><g fill="#6aa35a" stroke="#3f6e34" stroke-width="1.1"><path d="M18 29c-6-2-8-7-7-10 5 1 8 5 7 10z"/><path d="M42 28c6-2 8-7 7-10-5 1-8 5-7 10z"/><path d="M30 24c-4-4-4-9-2-12 3 2 5 7 2 12z"/><path d="M30 24c4-4 6-8 5-12-4 2-6 7-5 12z"/></g>'+b(19,33)+b(41,31)+b(30,36)}],
+ ["mushroom","Mushroom","u","#e5533d",function(){return '<path d="M25 43V27h10v16z" fill="#f3e6cf" stroke="#8a6a4a" stroke-width="1.3"/><path d="M13 28q17-26 34 0z" fill="#e5533d" stroke="#9e3020" stroke-width="1.4" stroke-linejoin="round"/><g fill="#fff8ec"><circle cx="22" cy="21" r="2.4"/><circle cx="31" cy="15" r="2.8"/><circle cx="39" cy="22" r="2"/></g>'+ghFace(30,34,.85)}],
+ ["lavender","Lavender","u","#9b7fd1",function(){var h='',tops=[[20,12],[25,8],[30,6],[35,8],[40,12]];tops.forEach(function(t){h+='<path d="M30 43Q'+((30+t[0])/2)+' 28 '+t[0]+' '+t[1]+'" stroke="#5f8f55" stroke-width="1.6" fill="none"/>';for(var j=0;j<4;j++){var f=j/4,x=t[0]+(30-t[0])*f*.35,y=t[1]+j*3.4;h+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="2.1" ry="1.7" fill="#9b7fd1" stroke="#5e4a8f" stroke-width=".7"/>'}});return h+'<path d="M30 43c-6-1-9-4-10-7 5 0 8 3 10 7zM30 43c6-1 9-4 10-7-5 0-8 3-10 7z" fill="#7da35f" stroke="#3f6e34" stroke-width="1"/>'}],
+ ["rose","Rose","u","#d9455f",function(){return GS+'18'+GL+'<path d="M30 33l-2-1M30 27l2-1" stroke="#3f6e34" stroke-width="1.2"/>'+ghLeaves(37)+'<circle cx="30" cy="13" r="8.5" fill="#d9455f" stroke="#8e2337" stroke-width="1.3"/><path d="M30 13c2-2 4 0 3 2s-5 2-6-1 2-6 6-5 6 4 5 7" fill="none" stroke="#8e2337" stroke-width="1.2" stroke-linecap="round"/>'}],
+ ["lotus","Lotus","r","#f2a7c3",function(){return '<ellipse cx="30" cy="41" rx="17" ry="3.2" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.1"/><g fill="#f2a7c3" stroke="#b5577c" stroke-width="1.1" stroke-linejoin="round"><path d="M30 38c-9-1-15-7-16-14 7 1 13 6 16 14z"/><path d="M30 38c9-1 15-7 16-14-7 1-13 6-16 14z"/><path d="M30 38c-6-3-9-10-7-18 5 4 8 10 7 18z"/><path d="M30 38c6-3 9-10 7-18-5 4-8 10-7 18z"/><path d="M30 38c-4-6-4-14 0-21 4 7 4 15 0 21z" fill="#f8c4d7"/></g>'+ghFace(30,31,.7)}],
+ ["bonsai","Bonsai","r","#4f7d4b",function(){return '<path d="M31 43c-2-8 3-12-1-19-2-4 1-8 4-10M30 30c-4-1-7-3-8-6" stroke="#6b4a2e" stroke-width="3.6" fill="none" stroke-linecap="round"/><g fill="#4f7d4b" stroke="#2f5530" stroke-width="1.3"><ellipse cx="19" cy="23" rx="10" ry="5"/><ellipse cx="38" cy="15" rx="12" ry="5.5"/><ellipse cx="29" cy="7" rx="8" ry="4.3"/></g>'}],
+ ["pumpkin","Pumpkin","r","#f08c2e",function(){return '<path d="M30 25c1-4 4-6 8-6" stroke="#4f8a43" stroke-width="2" fill="none"/><path d="M38 19c5-2 8 1 8 4-4 1-7 0-8-4z" fill="#6aa35a" stroke="#3f6e34" stroke-width="1"/><g stroke="#a35415" stroke-width="1.2" fill="#f08c2e"><ellipse cx="22" cy="34" rx="8" ry="9"/><ellipse cx="38" cy="34" rx="8" ry="9"/><ellipse cx="30" cy="34" rx="8.5" ry="9.5" fill="#f59a3c"/></g><rect x="28.6" y="22" width="2.8" height="4" rx="1" fill="#6b4a2e"/>'+ghFace(30,33,.9)}],
+ ["lemon","Lemon tree","r","#f6d34a",function(){return '<path d="M30 43V24M30 32l-5-4M30 29l5-3" stroke="#6b4a2e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="30" cy="17" r="14" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.3"/><g fill="#f6d34a" stroke="#a3801f" stroke-width="1"><ellipse cx="22" cy="15" rx="3" ry="2.3"/><ellipse cx="35" cy="10" rx="3" ry="2.3"/><ellipse cx="37" cy="22" rx="3" ry="2.3"/><ellipse cx="26" cy="24" rx="3" ry="2.3"/></g>'}]];
+var GHI={};GHP.forEach(function(p,i){GHI[p[0]]=i});
+var GH_POT='<path d="M15 44h30l-3 15H18z" fill="#c8693f" stroke="#6e3627" stroke-width="1.4" stroke-linejoin="round"/><rect x="12.5" y="40.5" width="35" height="6" rx="2" fill="#d97a4d" stroke="#6e3627" stroke-width="1.4"/><ellipse cx="30" cy="41.6" rx="15.5" ry="1.6" fill="#6b4a2e"/>';
+var GH_PAD='<svg class="pad" viewBox="0 0 40 46" aria-hidden="true"><path d="M11 20v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#5a5f7a" stroke-width="4"/><rect x="5" y="19" width="30" height="24" rx="5" fill="#8f95b8" stroke="#4a4f6a" stroke-width="2"/><circle cx="20" cy="29" r="3.2" fill="#3c4058"/><path d="M20 31v6" stroke="#3c4058" stroke-width="3" stroke-linecap="round"/></svg>';
+var GH_COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f4c542" stroke="#a3801f" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#a3801f" stroke-width="1"/><path d="M12 8v8M9.5 10.5h5" stroke="#a3801f" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var GH_SEED='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z" fill="#f3e6cf" stroke="#8a6a4a" stroke-width="1.5"/><path d="M12 17v-5M12 13c-3 0-4-2-4-4 2 0 4 1 4 4zM12 12c3 0 4-2 4-4-2 0-4 1-4 4z" stroke="#4f8a43" stroke-width="1.4" fill="#8cc07a"/></svg>';
+function ghStage(f){return f>=1?4:f>=.7?3:f>=.35?2:f>=.1?1:0}
+var GH_ST=["Seed","Sprout","Growing","Almost there","Ready to sell"];
+function ghArt(t,stage){var P=GHP[GHI[t]],a='';
+ if(stage===0)a='<ellipse cx="30" cy="39.6" rx="3" ry="2" fill="#c9a26a" stroke="#6e3627" stroke-width=".9"/>';
+ else if(stage===1)a='<path d="M30 41V33" stroke="#4f8a43" stroke-width="2.2"/><path d="M30 35c-5 0-8-3-8-6 4 0 7 2 8 6zM30 34c5-1 8-4 8-7-4 0-7 3-8 7z" fill="#8cc07a" stroke="#3f6e34" stroke-width="1"/>';
+ else if(stage===2)a=GS+'24'+GL+ghLeaves(37)+'<path d="M30 39c-5-1-7-4-7-6 4 0 6 2 7 6z" fill="#6aa35a" stroke="#3f6e34" stroke-width="1"/><ellipse cx="30" cy="22" rx="3.6" ry="4.6" fill="'+P[3]+'" stroke="#5a3a1e" stroke-width="1"/>';
+ else a='<g transform="translate(30 43) scale('+(stage===3?.8:1)+') translate(-30 -43)">'+P[4]()+'</g>'+(stage===4?'<g fill="#fff3b0" stroke="#c9a227" stroke-width=".8"><path d="M9 10l1.2 2.6 2.6 1.2-2.6 1.2L9 17.6l-1.2-2.6-2.6-1.2 2.6-1.2z"/><path d="M51 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></g>':'');
+ return '<svg class="pl" viewBox="0 0 60 60" aria-hidden="true">'+a+GH_POT+'</svg>'}
+function ghTotal(){var L=st.log||{},t=0;Object.keys(L).forEach(function(d){var o=L[d];if(o&&typeof o==="object")Object.keys(o).forEach(function(k){var v=+o[k];if(v>0&&isFinite(v))t+=v})});return Math.round(t)}
+function ghPick(){var r=Math.random()*100,rar=r<60?"c":r<90?"u":"r",list=GHP.filter(function(p){return p[2]===rar});return pick(list)[0]}
+var GH_N=12,GH_WATER=3*3600000,GH_WET=24*3600000,GH_SEEDMIN=90,ghTab="gh",ghFx={},ghMsg=[];
+function ghState(){var z=st.zg;if(!z||typeof z!=="object"||Array.isArray(z)){var tot=ghTotal(),s={sunflower:1,tulip:1,daisy:1},extra=Math.min(5,Math.floor(tot/GH_SEEDMIN));for(var i=0;i<extra;i++){var k=ghPick();s[k]=(s[k]||0)+1}
+  z=st.zg={coins:0,seeds:s,pots:[],open:4,seen:tot,seedMin:0,sold:{}};save(300)}
+ z.coins=Math.max(0,Math.floor(+z.coins||0));z.open=Math.max(4,Math.min(GH_N,Math.floor(+z.open||4)));z.seedMin=Math.max(0,+z.seedMin||0);z.seen=+z.seen||0;
+ if(!z.seeds||typeof z.seeds!=="object"||Array.isArray(z.seeds))z.seeds={};Object.keys(z.seeds).forEach(function(k){var n=Math.floor(+z.seeds[k]);if(GHI[k]==null||!(n>0))delete z.seeds[k];else z.seeds[k]=n});
+ if(!Array.isArray(z.pots))z.pots=[];for(var j=0;j<GH_N;j++){var p=z.pots[j];if(!p||typeof p!=="object"||GHI[p.t]==null)z.pots[j]=null;else{p.g=Math.max(0,+p.g||0);p.w=+p.w||0}}z.pots.length=GH_N;
+ if(!z.sold||typeof z.sold!=="object")z.sold={};return z}
+function ghNeed(t){return GH_RAR[GHP[GHI[t]][2]][1]}
+function ghPrice(t){return GH_RAR[GHP[GHI[t]][2]][2]}
+function ghUnlockCost(n){return 20+(n-5)*10}
+/* study minutes feed every watered plant; every 90 minutes of study earns a seed packet */
+function gardenCheck(){var z=ghState(),tot=ghTotal(),d=tot-z.seen,now=Date.now(),ch=false,ready=[];
+ if(d<0){z.seen=tot;save(300);return}
+ if(d>0){z.pots.forEach(function(p){if(!p)return;var need=ghNeed(p.t),was=p.g>=need;if(p.w&&now-p.w<GH_WET){p.g=Math.min(need,p.g+d);if(!was&&p.g>=need)ready.push(GHP[GHI[p.t]][1])}});
+  z.seedMin+=d;var got=[];while(z.seedMin>=GH_SEEDMIN){z.seedMin-=GH_SEEDMIN;var k=ghPick();z.seeds[k]=(z.seeds[k]||0)+1;got.push(GHP[GHI[k]][1])}
+  z.seen=tot;ch=true;
+  var m=[];if(ready.length)m.push((ready.length===1?"Your "+ready[0]+" is":ready.length+" plants are")+" ready to sell.");if(got.length)m.push("New seed packet"+(got.length>1?"s":"")+": "+got.join(", ")+".");
+  if(m.length){var pt=document.querySelector(".ptoast");ptoast((pt?pt.textContent+" ":"")+m.join(" "))}}
+ if(ch)save(300)}
+function ghSlot(z,i,now){var p=z.pots[i];
+ if(i>=z.open){if(i===z.open){var c=ghUnlockCost(i+1),ok=z.coins>=c;return '<div class="ghs"><div class="ghp lock">'+GH_PAD+'</div><div class="ghi"><b>Locked pot</b><button class="btn'+(ok?"":" alt")+'" data-gh="unlock"'+(ok?"":" disabled")+'>Unlock for '+c+' coins</button></div></div>'}
+  return '<div class="ghs"><div class="ghp lock">'+GH_PAD+'</div><div class="ghi"><b>Locked pot</b><span class="st">Unlock the one before</span></div></div>'}
+ if(!p)return '<div class="ghs"><div class="ghp">'+'<svg class="pl" viewBox="0 0 60 60" aria-hidden="true">'+GH_POT+'</svg></div><div class="ghi"><b>Empty pot</b><button class="btn" data-gh="plant" data-i="'+i+'">Plant a seed</button></div></div>';
+ var P=GHP[GHI[p.t]],need=ghNeed(p.t),f=Math.min(1,p.g/need),sg=ghStage(f),wet=p.w&&now-p.w<GH_WET,can=!p.w||now-p.w>=GH_WATER,fx=ghFx[i]&&now-ghFx[i].t<1500?ghFx[i].k:"";
+ var h='<div class="ghs"><div class="ghp'+(fx==="grow"?" grow":"")+'" title="'+esc(P[1]+" ("+GH_RAR[P[2]][0]+")")+'">'+ghArt(p.t,sg);
+ if(sg===4)h+='<span class="bdg rdy">Ready</span>';else if(!wet)h+='<span class="bdg dry">Thirsty</span>';
+ if(fx==="water"){h+='<span class="drops">';for(var k=0;k<7;k++)h+='<i style="left:'+(24+k*8)+'%;animation-delay:'+(k*.09).toFixed(2)+'s"></i>';h+='</span>'}
+ h+='</div><div class="ghi"><b>'+esc(P[1])+'</b><span class="st">'+GH_ST[sg]+(sg<4?' · '+Math.round(f*100)+'%':'')+'</span><div class="ghbar"><i style="width:'+Math.round(f*100)+'%"></i></div>';
+ if(sg===4)h+='<button class="btn" data-gh="sell" data-i="'+i+'">Sell for '+ghPrice(p.t)+' coins</button>';
+ else if(can)h+='<button class="btn" data-gh="water" data-i="'+i+'">Water</button>';
+ else h+='<span class="st">'+(wet?'Watered. Again in '+hm(Math.ceil((GH_WATER-(now-p.w))/60000)):'')+'</span>';
+ return h+'</div></div>'}
+function zenPage(){var z=ghState(),now=Date.now(),nseeds=0;Object.keys(z.seeds).forEach(function(k){nseeds+=z.seeds[k]});
+ var h='<div class="tcard ghw"><h2>Adu\'s zen garden</h2><div class="ghtabs" role="tablist"><button role="tab" aria-selected="'+(ghTab==="gh")+'" class="'+(ghTab==="gh"?"on":"")+'" data-gh="tab" data-t="gh">Greenhouse</button><button role="tab" aria-selected="'+(ghTab==="shop")+'" class="'+(ghTab==="shop"?"on":"")+'" data-gh="tab" data-t="shop">Shop</button></div>';
+ h+='<div class="ghtop"><span class="gc">'+GH_COIN+z.coins+' coin'+(z.coins===1?"":"s")+'</span><span class="gc">'+GH_SEED+nseeds+' seed packet'+(nseeds===1?"":"s")+'</span><span class="sp"></span><span class="gc" style="font-weight:400;font-size:12px;color:var(--soft)">Next seed packet in '+hm(Math.max(1,Math.ceil(GH_SEEDMIN-z.seedMin)))+' of study</span>';
+ if(ghTab==="shop"){h+='</div><div class="gh ghshop"><div class="sign">Shop: coming soon</div><p>Coins from selling plants will buy new pots, rare seeds and decorations here. For now, coins can unlock more pots in the greenhouse.</p></div></div>';return h}
+ h+='<span class="gnote">Water each plant, then study: every minute you study grows every watered plant. A watered plant stays fresh for a day, and can be watered again after 3 hours. Grown plants sell for coins.</span></div><div class="gh"><div class="ghgrid">';
+ for(var i=0;i<GH_N;i++)h+=ghSlot(z,i,now);
+ return h+'</div></div></div>'}
+function ghSeedModal(i){var z=ghState(),ks=Object.keys(z.seeds).sort(function(a,b){return GHI[a]-GHI[b]});
+ var inner='<h3>Plant a seed</h3>';
+ if(!ks.length)inner+='<p>No seed packets yet. You get one for every '+GH_SEEDMIN+' minutes of study. The next one comes in '+hm(Math.max(1,Math.ceil(GH_SEEDMIN-z.seedMin)))+'.</p><div class="acts"><button class="btn" data-x="close">OK</button></div>';
+ else{inner+='<p>Pick a seed packet for this pot.</p><div class="seedlist">';ks.forEach(function(k){var P=GHP[GHI[k]],R=GH_RAR[P[2]];inner+='<button data-seed="'+k+'"><svg viewBox="0 0 60 60" aria-hidden="true"><g transform="translate(30 43) scale(.9) translate(-30 -43)">'+P[4]()+'</g></svg><b>'+esc(P[1])+'</b><span>'+R[0]+' · x'+z.seeds[k]+'</span><span>'+hm(R[1])+' to grow · sells for '+R[2]+'</span></button>'});inner+='</div><div class="acts"><button class="link" data-x="close">Cancel</button></div>'}
+ var v=modal(inner);
+ v.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===v){v.remove();return}if(!b)return;
+  if(b.dataset.seed){var k=b.dataset.seed;if(z.seeds[k]>0&&!z.pots[i]&&i<z.open){z.seeds[k]--;if(!z.seeds[k])delete z.seeds[k];z.pots[i]={t:k,g:0,w:0,at:Date.now()};save(300);ptoast("Planted a "+GHP[GHI[k]][1]+". Give it some water.")}}
+  v.remove();render()})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gh]");if(!b||page!=="zen")return;var a=b.dataset.gh,z=ghState(),i=+b.dataset.i,p=z.pots[i],now=Date.now();
+ if(a==="tab"){ghTab=b.dataset.t==="shop"?"shop":"gh";render();return}
+ if(a==="plant"){ghSeedModal(i);return}
+ if(a==="water"&&p&&(!p.w||now-p.w>=GH_WATER)){var need=ghNeed(p.t),s0=ghStage(p.g/need);p.w=now;p.g=Math.min(need,p.g+10);ghFx[i]={k:"water",t:now};save(300);render();
+  if(ghStage(p.g/need)>s0)setTimeout(function(){ghFx[i]={k:"grow",t:Date.now()};if(page==="zen")render()},900);return}
+ if(a==="sell"&&p&&p.g>=ghNeed(p.t)){var pr=ghPrice(p.t),nm=GHP[GHI[p.t]][1];z.coins+=pr;z.sold[p.t]=(z.sold[p.t]||0)+1;z.pots[i]=null;save(300);render();ptoast("Sold a "+nm+" for "+pr+" coins.");return}
+ if(a==="unlock"){var c=ghUnlockCost(z.open+1);if(z.coins>=c&&z.open<GH_N){z.coins-=c;z.open++;save(300);render();ptoast("A new pot is ready.")}return}});
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
