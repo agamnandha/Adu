@@ -984,6 +984,9 @@ body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on
 
 /* ===== v4.7 save warning ===== */
 #savewarn{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;max-width:min(92vw,520px);background:var(--weak);color:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px;font:700 13px/1.4 "Courier Prime",monospace;box-shadow:3px 3px 0 var(--line)}
+
+/* ===== v5.0 small notice when time is logged ===== */
+.ptoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:9px 14px;font:700 13px/1.4 "Courier Prime",monospace;box-shadow:3px 3px 0 var(--line);pointer-events:none}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1162,7 +1165,7 @@ var STALE=30*60000;
    30+ min idle since the last session or break, a session paused for 3+ hours, or a new day. */
 function staleCheck(){var now=Date.now(),last=tm.last||0,newDay=tm.day&&tm.day!==dkey();
  if(tm.run&&tm.end&&now-tm.end>STALE){if(tm.mode==="focus")lateAsk();tm.mode="idle";tm.run=false;tm.left=0;tm.count=0;tm.topic="";tSave();return}
- if(!tm.run&&tm.mode!=="idle"&&(now-last>3*3600000||newDay)){tm.mode="idle";tm.left=0;tm.count=0;tm.topic="";tSave();return}
+ if(!tm.run&&tm.mode!=="idle"&&(now-last>3*3600000||newDay)){creditPartial(last);tm.mode="idle";tm.left=0;tm.count=0;tm.topic="";tSave();return}
  if(tm.mode==="idle"&&tm.count&&(now-last>STALE||newDay)){tm.count=0;tm.topic="";tSave()}}
 function lens(){if(tm.preset==="c")return{f:Math.max(1,+tm.cf||25),b:Math.max(1,+tm.cb||5),l:Math.max(1,(+tm.cb||5)*2)};return PRESETS[tm.preset]}
 function remain(){if(tm.mode==="idle")return lens().f*60000;return tm.run?Math.max(0,tm.end-Date.now()):tm.left}
@@ -1276,7 +1279,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");
  if(b.id==="tmb"){tOpen=!tOpen;stopFlash();render();return}
  if(b.dataset.pre){if(tm.mode==="idle"){tm.preset=b.dataset.pre;tSave();render()}return}
  if(b.dataset.focus){unlockAudio();tm.topic=b.dataset.focus;tm.tsubj=subj;staleCheck();var fresh=tm.mode!=="focus";if(fresh){startMode("focus",lens().f)}else tSave();tOpen=true;window.scrollTo(0,0);if(fresh)wind();else render();return}
- if(b.dataset.t){var a=b.dataset.t;unlockAudio();stopFlash();
+ if(b.dataset.t){var a=b.dataset.t;unlockAudio();stopFlash();if(a==="skip"||a==="reset"||a==="new")creditPartial();
   if(a==="fs"){setFs(!fsOn);return}
   if(a==="start"){staleCheck();if(tm.mode==="idle"){startMode("focus",lens().f);wind();return}else{tm.end=Date.now()+tm.left;tm.run=true;tSave()}}
   else if(a==="pause"){tm.left=remain();tm.run=false;tSave()}
@@ -1391,7 +1394,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("button,a[d
  if(b.dataset.day!=null){planDay=+b.dataset.day;render();return}
  if(b.dataset.go==="wrap"){e.preventDefault();var w=document.getElementById("wrap");if(w)w.scrollIntoView({behavior:"smooth"});return}
  if(b.dataset.pl!=null){var k=dkey();st.pl=st.pl||{};st.pl[k]=st.pl[k]||{};var i=b.dataset.pl;if(st.pl[k][i])delete st.pl[k][i];else{st.pl[k][i]=1;if(markDay())celebrate("WHOLE DAY DONE!","Every block on today's plan is ticked. Rest up, Adu.",6000);else celebrate(pick(["Block done!","Ticked. Onwards.","One more down."]),"Block ticked off.",3500)}render();save();return}
- if(b.dataset.slot!=null){var s=PLAN[new Date().getDay()][+b.dataset.slot];unlockAudio();tm.topic="";tm.tsubj=s[3];tm.slot={d:dkey(),i:+b.dataset.slot};tm.mode="idle";tm.run=false;startMode("focus",s[4]);tOpen=true;window.scrollTo(0,0);wind();return}
+ if(b.dataset.slot!=null){var s=PLAN[new Date().getDay()][+b.dataset.slot];unlockAudio();creditPartial();tm.topic="";tm.tsubj=s[3];tm.slot={d:dkey(),i:+b.dataset.slot};tm.mode="idle";tm.run=false;startMode("focus",s[4]);tOpen=true;window.scrollTo(0,0);wind();return}
  if(b.dataset.rev){var r=rvInfo(b.dataset.rev);st.rv[b.dataset.rev]={n:r.n+1,last:Date.now()};var k2=dkey();st.revlog=st.revlog||{};st.revlog[k2]=(st.revlog[k2]||0)+1;var nx=rvInfo(b.dataset.rev);render();celebrate("Revised!","Next look in "+nx.iv+" days.",3500);return}
  if(b.dataset.shaky){var x=T(b.dataset.shaky);x.r="weak";st.rv[b.dataset.shaky]={n:0,last:Date.now()};render();softCel("No stress.","It comes back tomorrow and goes on your 'needs another look' list.");return}
 });
@@ -1567,7 +1570,7 @@ function dayModal(y,m,dd){var d=new Date(y,m,dd),k=dkey(d),today=new Date();toda
   if(bb.dataset.x==="now"){v.remove();var nx=nextSlot();if(nx>=0)startSlot(nx)}
   if(bb.dataset.x==="addev"){v.remove();eventModal(null,iso)}
   if(bb.dataset.ev){v.remove();eventModal(findEv(bb.dataset.ev))}})}
-function startSlot(i){var s=PLAN[new Date().getDay()][i];unlockAudio();tm.topic="";tm.tsubj=s[3];tm.slot={d:dkey(),i:i};tm.mode="idle";tm.run=false;startMode("focus",s[4]);tOpen=true;window.scrollTo(0,0);wind()}
+function startSlot(i){var s=PLAN[new Date().getDay()][i];unlockAudio();creditPartial();tm.topic="";tm.tsubj=s[3];tm.slot={d:dkey(),i:i};tm.mode="idle";tm.run=false;startMode("focus",s[4]);tOpen=true;window.scrollTo(0,0);wind()}
 function focusTopic(id){unlockAudio();if(typeof staleCheck==="function")staleCheck();tm.topic=id;tm.tsubj=subjOf(id);var fresh=tm.mode!=="focus";if(fresh)startMode("focus",lens().f);else tSave();tOpen=true;window.scrollTo(0,0);if(fresh)wind();else render()}
 function doRevise(id){lastSubj=subjOf(id);var r=rvInfo(id);if(!r)return;st.rv[id]={n:r.n+1,last:Date.now()};var k2=dkey();st.revlog=st.revlog||{};st.revlog[k2]=(st.revlog[k2]||0)+1;var nx=rvInfo(id);render();celebrate("Revised!","Next look in "+nx.iv+" days.",3500)}
 function doShaky(id){lastSubj=subjOf(id);var x=T(id);x.r="weak";st.rv=st.rv||{};st.rv[id]={n:0,last:Date.now()};render();softCel("No stress.","It comes back tomorrow and goes on your 'needs another look' list.")}
@@ -1666,6 +1669,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["5.0","24 Dec 2026","Stopping early still counts",["If you skip, quit or restart a focus session part-way, the minutes you did are logged","Starting a different block mid-session logs the time from the one you left","A session left paused overnight is logged on the day you did it"]],
 ["4.9","23 Dec 2026","Brighter at night",["The page no longer dims after 11 pm (or after 10 pm the night before a test or paper)","The sleepy tomato and the goodnight note are still there"]],
 ["4.8","22 Dec 2026","A plan for every date",["The timeline now follows a date-by-date plan from 23 Dec to 11 Mar: classes, tests, practicals and papers are all built in","The new Physics class (Tue, Thu, Sat 3:30 to 5:30) is in","Winter break days get two morning blocks, and days between papers are full study days","To change a day, open Timetable and use One date only"]],
 ["4.7","22 Dec 2026","Safer saving",["Two tabs open at once no longer overwrite each other","Restoring an old backup works properly, and a damaged save can no longer leave a blank page","If a focus session runs out while the laptop is asleep, the tracker asks whether to count it","Old practised topics now come back for revision when they should","The bell and the Revise button turn the book to the Revision page","A tab left open overnight moves to the new day, and half-typed text survives a redraw","A warning appears if the browser stops saving"]],
@@ -2558,6 +2562,16 @@ render=function(){var a=document.activeElement,app=document.getElementById("app"
  var r=render0.apply(this,arguments);
  if(keep&&keep.k){try{var n=document.querySelector(keep.k);if(n&&n!==document.activeElement){if(n.value!==keep.v)n.value=keep.v;n.focus({preventScroll:true});if(keep.s!=null)try{n.setSelectionRange(keep.s,keep.e)}catch(_){}}}catch(_){}}
  return r};
+
+
+/* ==================== v5.0: a session stopped early still counts ==================== */
+function ptoast(msg){var o=document.querySelector(".ptoast");if(o)o.remove();var t=document.createElement("div");t.className="ptoast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},4200)}
+function creditPartial(at){if(tm.mode!=="focus"||!tm.total)return 0;
+ var el=Math.min(tm.total,Math.max(0,tm.total-remain())),fm=Math.round(el/60000);if(fm<1)return 0;
+ var k=dkey(at?new Date(at):new Date()),sk=tm.tsubj||subj;st.log=st.log||{};st.log[k]=st.log[k]||{};st.log[k][sk]=(st.log[k][sk]||0)+fm;
+ if(tm.topic){st.tmin=st.tmin||{};st.tmin[tm.topic]=(st.tmin[tm.topic]||0)+fm}
+ tm.total=0;persistNow();var nm="";try{nm=SUBJ[sk].name}catch(e){}
+ ptoast("Logged "+fm+" min"+(nm?" of "+nm:"")+". Stopping early still counts.");return fm}
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
