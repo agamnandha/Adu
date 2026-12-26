@@ -1113,6 +1113,83 @@ body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on
 @keyframes sqbob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(8px) scaleY(.95)}}
 @keyframes sqtear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sorry svg,.sorry .tear{animation:none}}
+
+/* ===== v5.6 the shop, park editing, coupons ===== */
+.park{aspect-ratio:16/10}
+@media(max-width:600px){.park{aspect-ratio:5/4}}
+.shop{display:flex;flex-direction:column;gap:20px}
+.shsec h3{margin:0 0 2px;font:700 16px "Courier Prime",monospace}
+.shsec .shp{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--soft)}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.shc{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 10px 12px;display:flex;flex-direction:column;gap:4px;text-align:center}
+.shc .shi svg{width:62px;height:62px;display:block;margin:0 auto 2px}
+.shc b{font:700 14px "Courier Prime",monospace}
+.shc .shd{font-size:12px;line-height:1.4;color:var(--soft);flex:1}
+.shc .shn{font:700 11px "Courier Prime",monospace;color:#3f6e34}
+.shc .btn{display:block;width:100%;margin:4px 0 0;font-size:12px;padding:6px 8px;min-height:34px}
+.shc .shown{font:700 12px "Courier Prime",monospace;color:#3f6e34;margin-top:6px}
+.shc.own{border-color:#6aa35a}
+.shc.soon{border-style:dashed;justify-content:center;min-height:170px}
+.shc.top{border-color:#c9a227;box-shadow:0 0 0 2px #f4e3a0 inset}
+.cps{display:flex;flex-direction:column;gap:8px}
+.cp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:2px dashed #8a6a3e;border-radius:10px;padding:8px 12px;background:repeating-linear-gradient(0deg,#f1dcae 0 15px,#e3c68c 15px 17px);color:#3d2a1a}
+.cp.got{background:var(--paper);color:var(--ink);border-color:var(--line);opacity:.75}
+.cp .cpi svg{width:44px;height:44px;display:block}
+.cp .cpt{flex:1;min-width:160px;display:flex;flex-direction:column;gap:1px;font-size:12px}
+.cp .cpt b{font:700 14px "Courier Prime",monospace}
+.cp .cpt .code{font:700 13px "Courier Prime",monospace;letter-spacing:.08em}
+.cp .cpa{display:flex;flex-wrap:wrap;gap:6px}
+.cp .cpa .btn{margin:0;font-size:12px;padding:6px 10px;min-height:34px}
+.ghtop .boost{display:inline-flex;align-items:center;gap:6px;font:400 12px "Courier Prime",monospace;background:#eaf5df;border:1.5px solid #6aa35a;border-radius:20px;padding:3px 10px;color:#2f4f26}
+.ghtop .btn{margin:0;min-height:34px;padding:6px 12px;font-size:13px}
+.sndrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px;font-size:12px}
+.sndrow button,.pkwx button{font:700 12px "Courier Prime",monospace;padding:5px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;min-height:32px}
+.fs .sndrow{justify-content:center;margin-top:14px}
+.sndrow button.on,.pkwx button.on{background:var(--folder)}
+.pkbar .btn{margin:0}
+.pkwx{display:flex;gap:4px;flex-wrap:wrap}
+.pktools{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px;padding:8px 10px;border:2px dashed var(--line);border-radius:10px;font-size:12px;line-height:1.4}
+.pktools .btn{margin:0;font-size:12px;padding:5px 10px;min-height:34px}
+.pktools .sp{flex:1}
+.park.edit .pk{outline:2px dashed rgba(255,255,255,.9);outline-offset:1px;border-radius:6px;touch-action:none;cursor:grab}
+.park.edit .pk svg,.park.edit .pk .ey{animation:none}
+.park.edit .pk.sel{outline:3px solid #f4c542;background:rgba(255,248,210,.35)}
+.park.edit .pk.drag{cursor:grabbing;z-index:999!important}
+.pk.pdc{pointer-events:none;cursor:default}
+.pk.pdc svg{animation:none}
+.pk .sw{transform-origin:30px 10px;animation:pkswing 2.6s ease-in-out infinite alternate}
+@keyframes pkswing{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.pk .fw{animation:pkfw 1.4s ease-in-out infinite alternate}
+@keyframes pkfw{from{opacity:.55}to{opacity:1}}
+.pk .lg{opacity:0}
+body.night .pk .lg,.park.wx-sunset .pk .lg{opacity:.55}
+body.night .glow,.park.wx-sunset .glow{filter:drop-shadow(0 0 2px #fff6b0) drop-shadow(0 0 5px #fff6b0)}
+.pk .jt{transform-box:fill-box;transform-origin:50% 100%}
+.pk.snap .jt{animation:pksnap .7s ease-in-out}
+@keyframes pksnap{0%,100%{transform:scaleY(1)}25%,60%{transform:scaleY(-.4)}}
+.pet{position:absolute;left:4%;width:7%;pointer-events:none;animation:pkwalk 46s linear infinite}
+.pet svg{display:block;width:100%;height:auto;animation:petbob .45s ease-in-out infinite alternate}
+@keyframes pkwalk{0%{left:5%;transform:translate(-50%,-100%) scaleX(1)}48%{left:88%;transform:translate(-50%,-100%) scaleX(1)}50%{left:88%;transform:translate(-50%,-100%) scaleX(-1)}98%{left:5%;transform:translate(-50%,-100%) scaleX(-1)}100%{left:5%;transform:translate(-50%,-100%) scaleX(1)}}
+@keyframes petbob{from{transform:translateY(0)}to{transform:translateY(-5%)}}
+@media(max-width:600px){.pet{width:10%}}
+.bfly{position:absolute;width:4%;pointer-events:none;z-index:150;animation:bf1 22s ease-in-out infinite}
+.bfly svg{display:block;width:100%;height:auto;animation:bflap .22s ease-in-out infinite alternate}
+.bfly.b2{animation-name:bf2;animation-duration:27s}.bfly.b3{animation-name:bf3;animation-duration:31s}
+@keyframes bflap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+@keyframes bf1{0%,100%{left:18%;top:58%}25%{left:34%;top:46%}50%{left:52%;top:60%}75%{left:38%;top:70%}}
+@keyframes bf2{0%,100%{left:70%;top:52%}25%{left:84%;top:64%}50%{left:66%;top:74%}75%{left:58%;top:58%}}
+@keyframes bf3{0%,100%{left:44%;top:66%}30%{left:28%;top:78%}60%{left:60%;top:84%}80%{left:50%;top:70%}}
+.ffl{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff3a0;box-shadow:0 0 8px 3px rgba(255,240,140,.85);pointer-events:none;z-index:150;animation:ffl 3.2s ease-in-out infinite alternate}
+@keyframes ffl{0%{opacity:.1;transform:translate(0,0)}100%{opacity:1;transform:translate(10px,-14px)}}
+.wxl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wxl.sunset{background:linear-gradient(180deg,rgba(255,128,96,.62),rgba(255,176,120,.42) 38%,rgba(255,160,110,.12) 55%,rgba(110,60,130,.2));z-index:1}
+.wxl.rain{background:rgba(70,95,130,.16);z-index:200}
+.wxl.rain i{position:absolute;top:-10%;width:1.5px;height:8%;background:linear-gradient(rgba(230,240,255,0),rgba(230,240,255,.9));animation:wxfall .75s linear infinite}
+.wxl.snow{z-index:200}
+.wxl.snow i{position:absolute;top:-4%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(120,140,170,.6);animation:wxsnow 8s linear infinite}
+@keyframes wxfall{to{top:105%}}
+@keyframes wxsnow{0%{top:-4%;transform:translateX(0)}50%{transform:translateX(14px)}100%{top:104%;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.pet,.pet svg,.bfly,.bfly svg,.ffl,.wxl i,.pk .sw,.pk .fw,.pk.snap .jt{animation:none}.wxl i{display:none}}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1795,6 +1872,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["5.6","26 Dec 2026","The shop is open",["The Shop tab now sells things for the coins you get from selling plants","Grow faster: fertiliser, focus food, a golden watering can and extra pots","Six shop-only seeds, from a moonflower to a cherry blossom and the lily, the most special of all, plus a mystery seed","For the park: lanterns, a swing, a fountain, butterflies, fireflies, a cat, a bunny, a duck, rain, snow, a sunset, and hats and bows for your plants","Edit park: drag anything to where you like it. The park is a little bigger too","For the timer: rain, café and library sounds while you focus, and three new dial colours","Real-life rewards: pens, a notebook, and one day off from study a month. Buy a coupon and send it to Agam"]],
 ["5.5","26 Dec 2026","The park",["A new Park tab in the zen garden: an open park where grown plants can live forever","When a plant is fully grown, choose Plant in the park or Sell","A gift basket with four grown plants: a tulip, a cactus, a sunflower and a pumpkin","Every plant now has a cute face, and the ones in the park sway, blink and say hello when tapped"]],
 ["5.4","24 Dec 2026","The greenhouse",["The zen garden is now a greenhouse with 12 pots: 4 open to start, and more to unlock with coins","12 kinds of plant to grow, from sunflowers and tulips to bonsai, pumpkins and lemon trees","Water a plant, then study: every minute you study grows every watered plant","Every 90 minutes of study earns a seed packet. You start with a few to get going","Fully grown plants sell for coins. A Shop tab is coming soon"]],
 ["5.3","24 Dec 2026","Zen garden",["The garden now has its own page: open More, then Zen garden","Every 2 hours of study in a subject places something on the sand: stones for Physics, moss for Chemistry, little pines for Maths, stone lanterns for CS and cherry trees for English","Drag across the sand to rake it, or start over with Straight lines or Smooth sand","When a garden fills up with 24 pieces, a new one starts, and the old ones stay to look back at","The book is back to how it was, with the contract and postcard together under Extras"]],
@@ -2969,6 +3047,261 @@ var SORRY_SVG='<svg viewBox="0 0 220 230" aria-hidden="true"><ellipse cx="110" c
  var t=setInterval(function(){if(holding||document.querySelector(".veil")||fsOn)return;clearInterval(t);try{localStorage.setItem("adu-sorry",SORRY_ID)}catch(e){}
   var v=modal('<div class="sorry"><div class="sbub">Sorry!</div>'+SORRY_SVG+'<button class="btn" data-ok="1">It\'s okay</button></div>',"terms");
   v.addEventListener("click",function(e){if(e.target.closest("[data-ok]")||e.target===v){v.remove();setTimeout(function(){ptoast("A gift is waiting for you in the zen garden: open More, then Zen garden.")},400)}})},800)})();
+
+
+/* ==================== v5.6: the shop, park editing, real-life coupons ==================== */
+function sv(s,vb){return '<svg viewBox="'+(vb||"0 0 60 60")+'" aria-hidden="true">'+s+'</svg>'}
+/* --- shop-only plants --- */
+GH_RAR.s=["Shop only",0,0,0];
+var SPX={moonflower:[300,40,60],flytrap:[300,45,70],rainbow:[360,60,90],exam:[240,55,80],cherry:[480,120,180],lily:[600,200,300]};
+var SPD={moonflower:"A white flower that glows softly when the site is in a dark theme.",flytrap:"Snaps its jaws when you tap it in the park.",rainbow:"Its petals turn a new colour every day.",exam:"Grows only from study in exam weeks: the 7 days before each exam, and the exam day itself.",cherry:"A cherry blossom tree, the rarest tree you can grow.",lily:"A pink and white lily. The most special plant in the shop."};
+function rbHue(){return (Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)*53)%360}
+function fyTeeth(y,up){var s='';for(var x=16.5;x<43;x+=3)s+='M'+x+' '+y+'l1.5 '+(up?-3:3)+'l1.5 '+(up?3:-3);return '<path d="'+s+'" stroke="#f6f2dc" stroke-width="1" fill="none" stroke-linejoin="round"/>'}
+GHP.push(
+ ["moonflower","Moonflower","s","#f4f1d8",function(){return GS+'19'+GL+ghLeaves(37)+'<g class="glow">'+ghRing(30,15,5,5.5,3.9,5.6,"#fbf8e6","#b9b28a")+'<circle cx="30" cy="15" r="4.2" fill="#fff7c2" stroke="#c9bb6a" stroke-width="1"/></g>'+ghFace(30,14.6,.72)}],
+ ["flytrap","Venus flytrap","s","#7fbf5a",function(){return '<path d="M30 43V27" stroke="#4f8a43" stroke-width="2.6"/>'+ghLeaves(38)+'<g><path d="M15 26q15 13 30 0z" fill="#7fbf5a" stroke="#3f6e34" stroke-width="1.3"/><path d="M18 26q12 8 24 0z" fill="#e5707a"/>'+fyTeeth(26,false)+'</g><g class="jt"><path d="M15 26q15-19 30 0z" fill="#7fbf5a" stroke="#3f6e34" stroke-width="1.3"/><path d="M18 26q12-12 24 0z" fill="#e5707a"/>'+fyTeeth(26,true)+ghFace(30,19,.75)+'</g>'}],
+ ["rainbow","Rainbow rose","s","#c58be0",function(){var h=rbHue(),f="hsl("+h+",75%,62%)",s="hsl("+h+",55%,32%)";return GS+'18'+GL+'<path d="M30 33l-2-1M30 27l2-1" stroke="#3f6e34" stroke-width="1.2"/>'+ghLeaves(37)+'<circle cx="30" cy="13" r="8.5" fill="'+f+'" stroke="'+s+'" stroke-width="1.3"/><path d="M30 13c2-2 4 0 3 2s-5 2-6-1 2-6 6-5 6 4 5 7" fill="none" stroke="'+s+'" stroke-width="1.2" stroke-linecap="round"/>'+ghFace(30,13.5,.8)}],
+ ["exam","Exam bloom","s","#7b8cff",function(){return GS+'20'+GL+ghLeaves(36)+ghRing(30,15,8,7,2.6,5,"#8f9cff","#3f4fa6")+'<circle cx="30" cy="15" r="4.6" fill="#f4c542" stroke="#a3801f" stroke-width="1"/>'+ghFace(30,14.6,.7)+'<path d="M23 5.5l7-3 7 3-7 3z" fill="#2f3a7a"/><path d="M36 5.5v4" stroke="#f4c542" stroke-width="1"/>'}],
+ ["cherry","Cherry blossom","s","#f7b7cf",function(){return '<path d="M31 43c-1-6 1-10-1-16M30 31c-4-2-6-5-7-8M31 28c3-2 6-5 7-9" stroke="#6b4a2e" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#f7b7cf" stroke="#c97c8e" stroke-width="1.1"><circle cx="19" cy="19" r="8"/><circle cx="41" cy="19" r="8"/><circle cx="30" cy="12" r="9.5"/><circle cx="24" cy="25" r="6.5"/><circle cx="37" cy="25" r="6.5"/></g><g fill="#fff"><circle cx="17" cy="16" r="1.3"/><circle cx="25" cy="8" r="1.3"/><circle cx="36" cy="9" r="1.3"/><circle cx="43" cy="17" r="1.3"/><circle cx="22" cy="26" r="1.1"/><circle cx="39" cy="26" r="1.1"/></g><path d="M47 33c2 0 3 1 3 2-2 0-3-1-3-2zM12 36c2 0 3 1 3 2-2 0-3-1-3-2z" fill="#f7b7cf"/>'+ghFace(30,17,.85)}],
+ ["lily","Lily","s","#f2a7c3",function(){var p='';for(var a=0;a<360;a+=60)p+='<path transform="rotate('+a+' 30 17)" d="M30 17q-5.5-6 0-14q5.5 8 0 14z" fill="#fff0f4" stroke="#d27a96" stroke-width="1"/><path transform="rotate('+a+' 30 17)" d="M30 15.5v-9" stroke="#f2a7c3" stroke-width="1.4" stroke-linecap="round"/>';
+   return '<path d="M30 43V22" stroke="#4f8a43" stroke-width="2.6"/><path d="M30 42c-10-3-14-11-14-18 6 3 11 10 14 18zM30 40c9-4 12-11 12-17-6 4-10 10-12 17z" fill="#6aa35a" stroke="#3f6e34" stroke-width="1.1"/>'+p+'<g stroke="#c9a227" stroke-width=".9"><path d="M30 17l-4-5M30 17l4-5M30 17l0-6"/></g><g fill="#f08c2e"><circle cx="26" cy="12" r="1.1"/><circle cx="34" cy="12" r="1.1"/><circle cx="30" cy="11" r="1.1"/></g>'+ghFace(30,18.5,.6)}]
+);
+GHI={};GHP.forEach(function(p,i){GHI[p[0]]=i});
+ghNeed=function(t){return SPX[t]?SPX[t][0]:GH_RAR[GHP[GHI[t]][2]][1]};
+ghPrice=function(t){return SPX[t]?SPX[t][1]:GH_RAR[GHP[GHI[t]][2]][2]};
+function pnm(t){var n=GHP[GHI[t]][1];return t==="flytrap"?n:n.toLowerCase()}
+function exSeason(){return EXAMS.some(function(e){var d=daysTo(e.d);return d>=0&&d<=7})}
+var ACC_Y={sunflower:2,tulip:6,daisy:3,cactus:7.6,strawberry:13,mushroom:12,lavender:5,rose:4.5,lotus:17,bonsai:2.7,pumpkin:20,lemon:3,moonflower:4,flytrap:14,rainbow:4.5,exam:2.5,cherry:2.5,lily:3};
+/* --- icons --- */
+var ICO={
+ fert:sv('<path d="M16 18h28l3 34H13z" fill="#b8895a" stroke="#6e4a2a" stroke-width="2" stroke-linejoin="round"/><path d="M16 18l3-6h22l3 6" fill="#d7ae7c" stroke="#6e4a2a" stroke-width="2" stroke-linejoin="round"/><path d="M30 47V36M30 39c-6 0-8-4-8-7 5 0 8 3 8 7zM30 37c6 0 8-4 8-7-5 0-8 3-8 7z" fill="#8cc07a" stroke="#3f6e34" stroke-width="1.6"/><text x="30" y="30" font-size="9" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" fill="#4a2c1f">2x</text>'),
+ focus:sv('<path d="M24 12h12v7l6 8v23a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V27l6-8z" fill="#cfeaf3" stroke="#3f7f99" stroke-width="2" stroke-linejoin="round"/><path d="M18 34h24v16a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z" fill="#6fb3cc"/><rect x="22" y="6" width="16" height="7" rx="2" fill="#e5533d" stroke="#9e3020" stroke-width="1.6"/><text x="30" y="48" font-size="10" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" fill="#fff">3x</text>'),
+ can:sv('<path d="M20 26c0-9 14-9 14 0" fill="none" stroke="#a3801f" stroke-width="3"/><path d="M14 30c-8 0-8 14 0 14" fill="none" stroke="#a3801f" stroke-width="3"/><path d="M40 33l12-10 3 3-11 13" fill="#f4c542" stroke="#a3801f" stroke-width="2" stroke-linejoin="round"/><path d="M14 26h26v22a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#f4c542" stroke="#a3801f" stroke-width="2"/><path d="M20 33l4 4 6-7" stroke="#fff8d0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M50 10l1.2 2.6 2.6 1.2-2.6 1.2L50 17.6l-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#fff3b0" stroke="#c9a227" stroke-width=".8"/>'),
+ pot:sv(GH_POT+'<path d="M30 22v12M24 28h12" stroke="#3f6e34" stroke-width="3" stroke-linecap="round"/>',"0 14 60 48"),
+ mystery:sv('<path d="M14 8h32v46H14z" fill="#c9b6f0" stroke="#5e4a8f" stroke-width="2"/><path d="M14 8l4 5 4-5 4 5 4-5 4 5 4-5 4 5 4-5" fill="none" stroke="#5e4a8f" stroke-width="1.6"/><text x="30" y="43" font-size="24" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" fill="#fff" stroke="#5e4a8f" stroke-width="1">?</text>'),
+ bfly:sv('<g transform="translate(30 30)"><path d="M0 0c-6-12-20-12-18-2 2 8 12 6 18 2zM0 0c6-12 20-12 18-2-2 8-12 6-18 2z" fill="#f7b3c2" stroke="#b5577c" stroke-width="1.6"/><path d="M0 0c-5 6-14 12-14 6 0-4 8-6 14-6zM0 0c5 6 14 12 14 6 0-4-8-6-14-6z" fill="#c9b6f0" stroke="#5e4a8f" stroke-width="1.6"/><path d="M0-6v14" stroke="#4a2c1f" stroke-width="2.4" stroke-linecap="round"/></g>'),
+ ffly:sv('<circle cx="30" cy="30" r="24" fill="#2b2f4a"/><g fill="#fff3a0"><circle cx="22" cy="26" r="3"/><circle cx="36" cy="19" r="2"/><circle cx="39" cy="36" r="3.4"/><circle cx="24" cy="41" r="2"/></g>'),
+ rain:sv('<path d="M16 34a10 10 0 0 1 4-19 13 13 0 0 1 24 3 8 8 0 0 1 0 16z" fill="#e6ecf2" stroke="#6f7f91" stroke-width="2"/><path d="M22 40l-3 8M31 40l-3 8M40 40l-3 8" stroke="#4f97b8" stroke-width="2.6" stroke-linecap="round"/>'),
+ snow:sv('<g stroke="#6aa6d6" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 10v40M13 20l34 20M13 40l34-20"/><path d="M25 13l5 4 5-4M25 47l5-4 5 4"/></g>'),
+ sunset:sv('<rect x="6" y="6" width="48" height="48" rx="8" fill="#f7a58c"/><circle cx="30" cy="38" r="12" fill="#ffe08a"/><path d="M6 38h48v8a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#7a5a9a"/>'),
+ hat:sv('<ellipse cx="30" cy="40" rx="20" ry="5" fill="#4a4f6a"/><path d="M19 40V22a11 4 0 0 1 22 0v18z" fill="#4a4f6a"/><rect x="19" y="32" width="22" height="5" fill="#e5533d"/>'),
+ bow:sv('<path d="M30 30L12 20v20zM30 30l18-10v20z" fill="#f28ab0" stroke="#b5577c" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="30" r="5" fill="#e5709a" stroke="#b5577c" stroke-width="2"/>'),
+ srain:sv('<path d="M30 8c8 12 14 20 14 28a14 14 0 0 1-28 0c0-8 6-16 14-28z" fill="#8fd0e8" stroke="#4f97b8" stroke-width="2"/><path d="M23 36a7 7 0 0 0 5 7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'),
+ scafe:sv('<path d="M14 24h28v14a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z" fill="#f3e6cf" stroke="#8a6a4a" stroke-width="2"/><path d="M42 28a6 6 0 0 1 0 12" fill="none" stroke="#8a6a4a" stroke-width="2.6"/><path d="M22 19c0-4 4-4 4-8M31 19c0-4 4-4 4-8" stroke="#a89a8a" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+ slib:sv('<path d="M30 16c-6-4-14-4-20-2v34c6-2 14-2 20 2 6-4 14-4 20-2V14c-6-2-14-2-20 2z" fill="#fffaf0" stroke="#6e3627" stroke-width="2" stroke-linejoin="round"/><path d="M30 16v34M15 22h10M15 28h10M35 22h10M35 28h10" stroke="#6e3627" stroke-width="1.6"/>'),
+ pens:sv('<g transform="rotate(-30 30 30)"><rect x="10" y="21" width="34" height="7" rx="2" fill="#5b6fd1" stroke="#2f3a7a" stroke-width="1.6"/><path d="M44 21l8 3.5-8 3.5z" fill="#f3e6cf" stroke="#2f3a7a" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="32" width="34" height="7" rx="2" fill="#e5533d" stroke="#9e3020" stroke-width="1.6"/><path d="M44 32l8 3.5-8 3.5z" fill="#f3e6cf" stroke="#9e3020" stroke-width="1.6" stroke-linejoin="round"/></g>'),
+ notebook:sv('<rect x="14" y="8" width="32" height="44" rx="3" fill="#6aa35a" stroke="#3f6e34" stroke-width="2"/><path d="M11 14h7M11 22h7M11 30h7M11 38h7M11 46h7" stroke="#3f6e34" stroke-width="2.4" stroke-linecap="round"/><rect x="23" y="16" width="17" height="8" rx="1.5" fill="#fffaf0"/>'),
+ dayoff:sv('<rect x="10" y="12" width="40" height="38" rx="4" fill="#fffaf0" stroke="#6e3627" stroke-width="2"/><path d="M10 22V16a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v6z" fill="#e5533d" stroke="#6e3627" stroke-width="2"/><path d="M20 8v8M40 8v8" stroke="#6e3627" stroke-width="3" stroke-linecap="round"/><text x="30" y="43" font-size="14" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" fill="#4a2c1f">OFF</text>'),
+ soon:sv('<rect x="12" y="24" width="36" height="28" rx="2" fill="none" stroke="#8a7a66" stroke-width="2" stroke-dasharray="4 3"/><path d="M10 24h40v-7H10zM30 17v35" fill="none" stroke="#8a7a66" stroke-width="2" stroke-dasharray="4 3"/><text x="30" y="46" font-size="14" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" fill="#8a7a66">?</text>')
+};
+var DEC={
+ lantern:{n:"Lantern",s:.75,svg:'<circle class="lg" cx="30" cy="18" r="13" fill="#fff3b0"/><rect x="28" y="24" width="4" height="32" fill="#4a4f6a"/><rect x="22" y="54" width="16" height="4" rx="1" fill="#4a4f6a"/><path d="M23 12h14l-2 12H25z" fill="#ffe8a0" stroke="#4a4f6a" stroke-width="2" stroke-linejoin="round"/><path d="M21 12h18l-9-6z" fill="#4a4f6a"/>'},
+ swing:{n:"Swing",s:1.25,svg:'<path d="M8 58L18 8M52 58L42 8" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M14 9h32" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><g class="sw"><path d="M24 10v30M36 10v30" stroke="#6b4a2e" stroke-width="1.6"/><rect x="20" y="39" width="20" height="5" rx="2" fill="#e5533d" stroke="#9e3020" stroke-width="1.5"/></g>'},
+ fountain:{n:"Fountain",s:1.35,svg:'<ellipse cx="30" cy="52" rx="25" ry="6.5" fill="#9fb3c8" stroke="#5f7388" stroke-width="2"/><ellipse cx="30" cy="50" rx="20" ry="4" fill="#8fd0e8"/><rect x="27" y="27" width="6" height="23" fill="#b8c6d6" stroke="#5f7388" stroke-width="1.6"/><ellipse cx="30" cy="27" rx="12" ry="3.5" fill="#b8c6d6" stroke="#5f7388" stroke-width="1.6"/><g class="fw" fill="none" stroke="#8fd0e8" stroke-width="2.2" stroke-linecap="round"><path d="M30 24c0-10-12-9-16 3"/><path d="M30 24c0-10 12-9 16 3"/><path d="M30 24V12"/></g>'}};
+var PETS={
+ cat:{n:"Cat",p:80,svg:'<path d="M12 26c-6-2-8-10-4-16" stroke="#d98a45" stroke-width="4.5" fill="none" stroke-linecap="round"/><g fill="#d98a45"><rect x="16" y="30" width="4.5" height="10" rx="2"/><rect x="24" y="31" width="4.5" height="10" rx="2"/><rect x="33" y="31" width="4.5" height="10" rx="2"/><rect x="40" y="30" width="4.5" height="10" rx="2"/></g><ellipse cx="29" cy="27" rx="17" ry="9" fill="#f0a35e" stroke="#a35f2a" stroke-width="1.6"/><path d="M22 21l2 4M28 19.5l1.5 4" stroke="#a35f2a" stroke-width="1.4" stroke-linecap="round"/><path d="M39 15l2-9 6 6zM46 12l5-7 2 9z" fill="#f0a35e" stroke="#a35f2a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="46" cy="18" r="9" fill="#f0a35e" stroke="#a35f2a" stroke-width="1.6"/><circle cx="43.5" cy="17" r="1.3" fill="#3a2a24"/><circle cx="49.5" cy="17" r="1.3" fill="#3a2a24"/><path d="M45 21q1.5 1.5 3 0" stroke="#3a2a24" stroke-width="1.2" fill="none"/><circle cx="41.5" cy="20.5" r="1.4" fill="#f39a8c" opacity=".7"/><circle cx="51.5" cy="20.5" r="1.4" fill="#f39a8c" opacity=".7"/>'},
+ bunny:{n:"Bunny",p:80,svg:'<circle cx="10" cy="27" r="4.5" fill="#fff" stroke="#9a8f86" stroke-width="1.4"/><g fill="#f7f3ee" stroke="#9a8f86" stroke-width="1.6"><ellipse cx="18" cy="38" rx="5" ry="2.5"/><ellipse cx="33" cy="38" rx="5" ry="2.5"/><ellipse cx="25" cy="29" rx="15" ry="10"/><ellipse cx="40" cy="8" rx="3.2" ry="9" transform="rotate(-12 40 8)"/><ellipse cx="47" cy="8" rx="3.2" ry="9" transform="rotate(14 47 8)"/></g><ellipse cx="40" cy="8.5" rx="1.3" ry="6" fill="#f5b8c4" transform="rotate(-12 40 8)"/><ellipse cx="47" cy="8.5" rx="1.3" ry="6" fill="#f5b8c4" transform="rotate(14 47 8)"/><circle cx="43.5" cy="21" r="8.5" fill="#f7f3ee" stroke="#9a8f86" stroke-width="1.6"/><circle cx="41" cy="20" r="1.3" fill="#3a2a24"/><circle cx="46.5" cy="20" r="1.3" fill="#3a2a24"/><path d="M43 23.2h1.8l-.9 1.1z" fill="#e5709a"/><circle cx="39" cy="23.5" r="1.4" fill="#f39a8c" opacity=".7"/><circle cx="48.5" cy="23.5" r="1.4" fill="#f39a8c" opacity=".7"/>'},
+ duck:{n:"Duck",p:70,svg:'<path d="M22 39v4M30 39v4" stroke="#f08c2e" stroke-width="2.4" stroke-linecap="round"/><path d="M10 26l-4-5 8 2z" fill="#f6d34a" stroke="#a3801f" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="26" cy="30" rx="16" ry="10" fill="#f6d34a" stroke="#a3801f" stroke-width="1.6"/><path d="M19 28q7 8 15 0" fill="#e8c23a" stroke="#a3801f" stroke-width="1.2"/><circle cx="40" cy="17" r="8" fill="#f6d34a" stroke="#a3801f" stroke-width="1.6"/><path d="M47 17.5l7 1.5-7 2.5z" fill="#f08c2e" stroke="#a35415" stroke-width="1.2" stroke-linejoin="round"/><circle cx="38.5" cy="15.5" r="1.2" fill="#3a2a24"/><circle cx="43.5" cy="15.5" r="1.2" fill="#3a2a24"/><circle cx="37" cy="19" r="1.4" fill="#f39a8c" opacity=".7"/>'}};
+var WXN={rain:"Rain",snow:"Snow",sunset:"Sunset"},SNDN={rain:"Rain",cafe:"Café",lib:"Library"};
+var SKINS={lemon:["Lemon","#f2c94c","#c99a1e","#e6b83a"],blueberry:["Blueberry","#5b6fd1","#3f4fa6","#4d60c0"],peach:["Peach","#f4a07a","#d9774f","#ea8f68"]};
+var REAL={pens:["Pens",60,"A new set of pens."],notebook:["Notebook",80,"A new notebook."],dayoff:["Day off from study",120,"One whole day off, with your streak kept safe. One a month."]};
+/* --- state --- */
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function nPos(v){return typeof v==="number"&&isFinite(v)}
+ghState=function(){var z=ghState0();
+ if(!Array.isArray(z.held))z.held=[];z.held=z.held.filter(function(h){return h&&typeof h==="object"&&GHI[h.t]!=null}).map(function(h){return {t:h.t}});
+ if(!Array.isArray(z.park))z.park=[];z.park=z.park.filter(function(h){return h&&typeof h==="object"&&GHI[h.t]!=null}).map(function(h){var o={t:h.t,d:typeof h.d==="string"&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(h.d)?h.d:""};if(nPos(h.x)&&nPos(h.y)){o.x=cl(h.x,.03,.97);o.y=cl(h.y,.56,.98)}if(h.a==="hat"||h.a==="bow")o.a=h.a;return o});
+ if(!z.gift1){z.gift1=1;GIFT1.forEach(function(t){z.held.push({t:t})});save(300)}
+ z.fert=Math.max(0,+z.fert||0);z.focus=Math.max(0,Math.floor(+z.focus||0));z.can=z.can?1:0;
+ var inv=z.inv&&typeof z.inv==="object"&&!Array.isArray(z.inv)?z.inv:{};z.inv={};["lantern","swing","fountain","hat","bow"].forEach(function(k){var n=Math.floor(+inv[k]||0);if(n>0)z.inv[k]=n});
+ z.decor=(Array.isArray(z.decor)?z.decor:[]).filter(function(d){return d&&DEC[d.k]&&nPos(d.x)&&nPos(d.y)}).map(function(d){return {k:d.k,x:cl(d.x,.03,.97),y:cl(d.y,.56,.98),m:Math.max(0,Math.floor(+d.m||0))}});
+ var pets=Array.isArray(z.pets)?z.pets:[];z.pets=[];pets.forEach(function(p){if(PETS[p]&&z.pets.indexOf(p)<0)z.pets.push(p)});
+ function own(o,keys){var r={};o=o&&typeof o==="object"?o:{};keys.forEach(function(k){if(o[k])r[k]=1});return r}
+ z.amb=own(z.amb,["bfly","ffly"]);z.wx=own(z.wx,Object.keys(WXN));z.snd=own(z.snd,Object.keys(SNDN));z.skins=own(z.skins,Object.keys(SKINS));
+ if(!z.wx[z.wxOn])z.wxOn="";if(!z.snd[z.sndOn])z.sndOn="";if(!z.skins[z.skinOn])z.skinOn="";
+ z.cp=(Array.isArray(z.cp)?z.cp:[]).filter(function(c){return c&&REAL[c.k]&&typeof c.code==="string"}).map(function(c){var o={k:c.k,code:c.code,at:String(c.at||"")};if(c.got)o.got=String(c.got);if(c.used)o.used=String(c.used);return o});
+ return z};
+/* --- growth: fertiliser, focus food, exam bloom --- */
+var gardenCheck1=gardenCheck;
+gardenCheck=function(){var z=ghState(),tot=ghTotal(),d=tot-z.seen,now=Date.now();
+ if(!(d>0))return gardenCheck1();
+ var before=z.pots.map(function(p){return p?p.g:0}),fu=0,extra=0;
+ if(z.fert>0){fu=Math.min(d,z.fert);z.fert-=fu;extra+=fu;z.seedMin+=fu}
+ if(z.focus>0&&d>=45&&z.pots.some(function(p){return p&&p.w&&now-p.w<GH_WET&&p.g<ghNeed(p.t)})){z.focus--;extra+=2*d}
+ gardenCheck1();
+ var ex=exSeason(),ready=[];
+ z.pots.forEach(function(p,i){if(!p)return;var need=ghNeed(p.t),wet=p.w&&now-p.w<GH_WET;
+  if(p.t==="exam"&&!ex){p.g=before[i];return}
+  if(wet&&extra>0&&p.g<need){p.g=Math.min(need,p.g+extra);if(p.g>=need)ready.push(GHP[GHI[p.t]][1])}});
+ if(ready.length){var pt=document.querySelector(".ptoast");ptoast((pt?pt.textContent+" ":"")+(ready.length===1?"Your "+ready[0]+" is":ready.length+" plants are")+" ready.")}
+ save(300)};
+var ghSlot2=ghSlot;
+ghSlot=function(z,i,now){var h=ghSlot2(z,i,now),p=z.pots[i];
+ if(p&&p.t==="exam"&&p.g<ghNeed(p.t)&&!exSeason()){var j=h.lastIndexOf("</div></div>");if(j>0)h=h.slice(0,j)+'<span class="st">Grows in exam weeks only</span>'+h.slice(j)}
+ return h};
+function ghSeedModal(i){var z=ghState(),ks=Object.keys(z.seeds).sort(function(a,b){return GHI[a]-GHI[b]});
+ var inner='<h3>Plant a seed</h3>';
+ if(!ks.length)inner+='<p>No seed packets yet. You get one for every '+GH_SEEDMIN+' minutes of study, and the Shop sells more. The next one comes in '+hm(Math.max(1,Math.ceil(GH_SEEDMIN-z.seedMin)))+'.</p><div class="acts"><button class="btn" data-x="close">OK</button></div>';
+ else{inner+='<p>Pick a seed packet for this pot.</p><div class="seedlist">';ks.forEach(function(k){var P=GHP[GHI[k]],R=GH_RAR[P[2]];inner+='<button data-seed="'+k+'"><svg viewBox="0 0 60 60" aria-hidden="true"><g transform="translate(30 43) scale(.9) translate(-30 -43)">'+P[4]()+'</g></svg><b>'+esc(P[1])+'</b><span>'+R[0]+' · x'+z.seeds[k]+'</span><span>'+hm(ghNeed(k))+' to grow · sells for '+ghPrice(k)+'</span>'+(k==="exam"?'<span>Grows in exam weeks only</span>':'')+'</button>'});inner+='</div><div class="acts"><button class="link" data-x="close">Cancel</button></div>'}
+ var v=modal(inner);
+ v.addEventListener("click",function(e){var b=e.target.closest("button");if(e.target===v){v.remove();return}if(!b)return;
+  if(b.dataset.seed){var k=b.dataset.seed;if(z.seeds[k]>0&&!z.pots[i]&&i<z.open){z.seeds[k]--;if(!z.seeds[k])delete z.seeds[k];z.pots[i]={t:k,g:0,w:0,at:Date.now()};save(300);ptoast("Planted a "+pnm(k)+". Give it some water.")}}
+  v.remove();render()})}
+/* --- the shop --- */
+function cpCode(){var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",s="AD-";for(var i=0;i<4;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function ymOf(k){var p=String(k).split("-");return p[0]+"-"+(+p[1])}
+function nextMonthName(){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+1);return d.toLocaleDateString("en-GB",{month:"long"})}
+function dShort(k){if(!k)return "";var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+var SHOP=[];
+function SI(o){SHOP.push(o)}
+SI({id:"fert",sec:"grow",n:"Fertiliser",p:12,ic:ICO.fert,d:"Plants grow twice as fast for your next 60 minutes of study, and seed packets come twice as fast too.",cnt:function(z){return z.fert?hm(Math.ceil(z.fert))+" of 2x growth left":""},buy:function(z){z.fert+=60;return "Fertiliser added. Your next 60 minutes of study count double in the garden."}});
+SI({id:"focus",sec:"grow",n:"Focus food",p:15,ic:ICO.focus,d:"Plants grow three times as fast in your next focus session of 45 minutes or more.",cnt:function(z){return z.focus?"You have "+z.focus:""},buy:function(z){z.focus++;return "Focus food is ready for your next long session."}});
+SI({id:"can",sec:"grow",n:"Golden watering can",p:60,ic:ICO.can,d:"Water every thirsty plant with one tap. Yours to keep.",own:function(z){return z.can},buy:function(z){z.can=1;return "The golden watering can is in the greenhouse. Tap Water all."}});
+SI({id:"pot",sec:"grow",n:"Extra pot",ic:ICO.pot,d:"Opens the next locked pot in the greenhouse, so more plants grow at once.",price:function(z){return ghUnlockCost(z.open+1)},block:function(z){return z.open>=GH_N?"All 12 pots are open":""},cnt:function(z){return z.open+" of "+GH_N+" pots open"},buy:function(z){z.open++;return "A new pot is ready in the greenhouse."}});
+SI({id:"mystery",sec:"plants",n:"Mystery seed",p:8,ic:ICO.mystery,d:"Could be anything. Rare plants are likelier than in a normal packet, and now and then it is a shop-only plant.",buy:function(z){var k;if(Math.random()<.06)k=pick(["moonflower","flytrap","rainbow","cherry"]);else{var q=Math.random()*100,rar=q<45?"c":q<80?"u":"r";k=pick(GHP.filter(function(p){return p[2]===rar}))[0]}z.seeds[k]=(z.seeds[k]||0)+1;return "The mystery seed is a "+pnm(k)+"! It is waiting in the greenhouse."}});
+["moonflower","flytrap","rainbow","exam","cherry","lily"].forEach(function(t){SI({id:"seed-"+t,sec:"plants",n:GHP[GHI[t]][1]+" seed",p:SPX[t][2],top:t==="lily",ic:function(){return ghArtBare(t,1.25)},d:SPD[t]+" Grows in "+hm(SPX[t][0])+" of study and sells for "+SPX[t][1]+" coins.",cnt:function(z){return z.seeds[t]?"You have "+z.seeds[t]+" to plant":""},buy:function(z){z.seeds[t]=(z.seeds[t]||0)+1;return "A "+pnm(t)+" seed packet is waiting in the greenhouse."}})});
+[["lantern",15,"Glows at night and at sunset."],["swing",35,"Swings gently in the breeze."],["fountain",40,"A little fountain with running water."]].forEach(function(a){SI({id:"dec-"+a[0],sec:"park",n:DEC[a[0]].n,p:a[1],ic:sv(DEC[a[0]].svg),d:a[2]+" Place it anywhere in Edit park.",cnt:function(z){return z.inv[a[0]]?z.inv[a[0]]+" waiting to be placed":""},buy:function(z){z.inv[a[0]]=(z.inv[a[0]]||0)+1;return "Open the Park tab and tap Edit park to place your "+DEC[a[0]].n.toLowerCase()+"."}})});
+SI({id:"bfly",sec:"park",n:"Butterflies",p:25,ic:ICO.bfly,d:"Three butterflies that flutter around the park.",own:function(z){return z.amb.bfly},buy:function(z){z.amb.bfly=1;return "Butterflies are in the park."}});
+SI({id:"ffly",sec:"park",n:"Fireflies",p:25,ic:ICO.ffly,d:"Little lights that come out in a dark theme or at sunset.",own:function(z){return z.amb.ffly},buy:function(z){z.amb.ffly=1;return "Fireflies come out in a dark theme or at sunset."}});
+Object.keys(PETS).forEach(function(k){SI({id:"pet-"+k,sec:"park",n:PETS[k].n,p:PETS[k].p,ic:sv(PETS[k].svg,"0 0 60 44"),d:"A "+PETS[k].n.toLowerCase()+" that wanders around your park.",own:function(z){return z.pets.indexOf(k)>=0},buy:function(z){z.pets.push(k);return "Your "+PETS[k].n.toLowerCase()+" is exploring the park."}})});
+Object.keys(WXN).forEach(function(k){SI({id:"wx-"+k,sec:"park",n:WXN[k],p:30,ic:ICO[k],d:{rain:"Gentle rain over the park.",snow:"Snow drifting over the park.",sunset:"A warm sunset sky."}[k]+" Switch it on and off in the Park tab.",own:function(z){return z.wx[k]},use:function(z){return z.wxOn===k},toggle:function(z){z.wxOn=z.wxOn===k?"":k},buy:function(z){z.wx[k]=1;z.wxOn=k;return WXN[k]+" is on in the park."}})});
+[["hat","Hat","A little top hat for one plant."],["bow","Bow","A pink bow for one plant."]].forEach(function(a){SI({id:"acc-"+a[0],sec:"park",n:a[1],p:10,ic:ICO[a[0]],d:a[2]+" Put it on in Edit park.",cnt:function(z){return z.inv[a[0]]?"You have "+z.inv[a[0]]:""},buy:function(z){z.inv[a[0]]=(z.inv[a[0]]||0)+1;return "Open Edit park and tap a plant to give it a "+a[0]+"."}})});
+Object.keys(SNDN).forEach(function(k){SI({id:"snd-"+k,sec:"timer",n:SNDN[k]+" sounds",p:30,ic:ICO["s"+k],d:{rain:"Soft rain while you focus.",cafe:"A quiet café hum with the odd clink of cups.",lib:"A hushed library, with a page turning now and then."}[k],hear:k,own:function(z){return z.snd[k]},use:function(z){return z.sndOn===k},toggle:function(z){z.sndOn=z.sndOn===k?"":k},buy:function(z){z.snd[k]=1;z.sndOn=k;return SNDN[k]+" sounds will play during focus sessions."}})});
+Object.keys(SKINS).forEach(function(k){var S=SKINS[k];SI({id:"skin-"+k,sec:"timer",n:S[0]+" timer",p:25,ic:sv('<circle cx="30" cy="32" r="22" fill="'+S[1]+'" stroke="'+S[2]+'" stroke-width="3"/><circle cx="30" cy="32" r="11" fill="'+S[3]+'" opacity=".6"/><path d="M30 24l-4-8 6 4 4-7 1 8 8-1-6 6" fill="#5f8f4e" stroke="#4a7340" stroke-width="1.2" stroke-linejoin="round"/>'),d:"Changes the colour of the timer dial.",own:function(z){return z.skins[k]},use:function(z){return z.skinOn===k},toggle:function(z){z.skinOn=z.skinOn===k?"":k},buy:function(z){z.skins[k]=1;z.skinOn=k;return "The timer is now "+S[0].toLowerCase()+" coloured."}})});
+Object.keys(REAL).forEach(function(k){var R=REAL[k];SI({id:"real-"+k,sec:"real",n:R[0],p:R[1],ic:ICO[k],d:R[2],block:k==="dayoff"?function(z){var m=ymOf(dkey());return z.cp.some(function(c){return c.k==="dayoff"&&ymOf(c.at)===m})?"Next one from 1 "+nextMonthName():""}:null,buy:function(z){z.cp.push({k:k,code:cpCode(),at:dkey()});return "Coupon added under My coupons. Send it to Agam."}})});
+var SHOPI={};SHOP.forEach(function(it){SHOPI[it.id]=it});
+var SECS=[["grow","Grow faster",""],["plants","Seeds","Shop-only plants grow from seeds bought here. Plant them in the greenhouse like any other seed."],["park","For the park","Decorations and hats wait in Edit park until you place them."],["timer","For the timer","Sounds play while a focus session is running."],["real","Real-life rewards","Buying one gives you a coupon. Send it to Agam and he will get you the real thing."]];
+function shPrice(it,z){return it.price?it.price(z):it.p}
+function shopCard(it,z){var p=shPrice(it,z),own=it.own&&it.own(z),blk=it.block&&it.block(z),cnt=it.cnt&&it.cnt(z),ic=typeof it.ic==="function"?it.ic():it.ic;
+ var h='<div class="shc'+(own?" own":"")+(it.top?" top":"")+'"><div class="shi">'+ic+'</div><b>'+esc(it.n)+'</b><span class="shd">'+esc(it.d)+'</span>'+(cnt?'<span class="shn">'+esc(cnt)+'</span>':'');
+ if(it.hear)h+='<button class="btn alt" data-gh="hear" data-k="'+it.hear+'">Listen</button>';
+ if(own){if(it.use){var on=it.use(z);h+='<button class="btn'+(on?" alt":"")+'" data-gh="use" data-k="'+it.id+'" aria-pressed="'+on+'">'+(on?"In use. Turn off":"Use this")+'</button>'}else h+='<span class="shown">Owned</span>'}
+ else if(blk)h+='<span class="shown">'+esc(blk)+'</span>';
+ else{var ok=z.coins>=p;h+='<button class="btn'+(ok?"":" alt")+'" data-gh="buy" data-k="'+it.id+'"'+(ok?"":" disabled")+'>'+(ok?"Buy for "+p+" coins":"Costs "+p+" coins")+'</button>'}
+ return h+'</div>'}
+function shopHTML(z){var h='<div class="shop">';
+ SECS.forEach(function(s){h+='<section class="shsec" aria-label="'+s[1]+'"><h3>'+s[1]+'</h3>'+(s[2]?'<p class="shp">'+s[2]+'</p>':'')+'<div class="shgrid">';
+  SHOP.forEach(function(it){if(it.sec===s[0])h+=shopCard(it,z)});
+  if(s[0]==="real")h+='<div class="shc soon"><div class="shi">'+ICO.soon+'</div><b>More coming soon</b><span class="shd">New rewards will appear here.</span></div>';
+  h+='</div></section>'});
+ if(z.cp.length){h+='<section class="shsec" id="mycp"><h3>My coupons</h3><p class="shp">Send a coupon to Agam, and tap I got it once you have it.</p><div class="cps">';
+  for(var i=z.cp.length-1;i>=0;i--){var c=z.cp[i],R=REAL[c.k];
+   h+='<div class="cp'+(c.got?" got":"")+'"><div class="cpi">'+ICO[c.k]+'</div><div class="cpt"><b>'+esc(R[0])+'</b><span class="code">'+esc(c.code)+'</span><span>Bought '+dShort(c.at)+(c.got?". Received "+dShort(c.got):"")+(c.used?". Day off taken "+dShort(c.used):"")+'</span></div><div class="cpa">';
+   if(c.k==="dayoff"&&!c.used)h+='<button class="btn" data-gh="cpuse" data-i="'+i+'">Take today off</button>';
+   if(!c.got)h+='<button class="btn'+(c.k==="dayoff"&&!c.used?" alt":"")+'" data-gh="cpsend" data-i="'+i+'">Send to Agam</button><button class="btn alt" data-gh="cpgot" data-i="'+i+'">I got it</button>';
+   h+='</div></div>'}
+  h+='</div></section>'}
+ return h+'</div>'}
+function shopBuy(id){var z=ghState(),it=SHOPI[id];if(!it)return;var p=shPrice(it,z);
+ if(p==null||(it.own&&it.own(z))||(it.block&&it.block(z))||z.coins<p)return;
+ z.coins-=p;var msg=it.buy(z);save(300);render();ptoast(msg)}
+function cpShow(txt){var v=modal('<h3>Send this to Agam</h3><p>'+esc(txt)+'</p><p>Take a screenshot, or copy the words into a message.</p><div class="acts"><button class="btn" data-x="close">Done</button></div>');v.addEventListener("click",function(e){if(e.target===v||e.target.closest("[data-x]"))v.remove()})}
+/* --- timer sounds and colours --- */
+var amb=null,ambBuf={};
+function ambBufOf(type){if(ambBuf[type])return ambBuf[type];var n=actx.sampleRate*2,b=actx.createBuffer(1,n,actx.sampleRate),d=b.getChannelData(0),last=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;if(type==="brown"){last=(last+.02*w)/1.02;d[i]=last*3.5}else d[i]=w}return ambBuf[type]=b}
+function ambSrc(type){var s=actx.createBufferSource();s.buffer=ambBufOf(type);s.loop=true;return s}
+function ambChain(src,out,list){var n=src;list.forEach(function(f){n.connect(f);n=f});n.connect(out)}
+function ambFilt(type,f,q){var b=actx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b}
+function ambGain(v){var g=actx.createGain();g.gain.value=v;return g}
+function ambBlip(out,f,dur,vol,type){var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.7,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)}
+function ambBurst(out,f,dur,vol){var s=ambSrc("white"),bp=ambFilt("bandpass",f,1.2),g=actx.createGain(),t=actx.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.35);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(bp);bp.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.05)}
+function ambStop(){if(!amb)return;var a=amb;amb=null;clearInterval(a.iv);try{a.out.gain.cancelScheduledValues(actx.currentTime);a.out.gain.setValueAtTime(a.out.gain.value,actx.currentTime);a.out.gain.linearRampToValueAtTime(0,actx.currentTime+.6)}catch(e){}setTimeout(function(){a.src.forEach(function(s){try{s.stop()}catch(e){}});try{a.out.disconnect()}catch(e){}},800)}
+function ambStart(k,preview){try{unlockAudio();if(!actx)return;ambStop();var out=actx.createGain(),t=actx.currentTime,src=[],iv;out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.5);out.connect(actx.destination);
+ if(k==="rain"){var s=ambSrc("white");ambChain(s,out,[ambFilt("highpass",500),ambFilt("lowpass",5200),ambGain(.07)]);var s2=ambSrc("brown");ambChain(s2,out,[ambFilt("lowpass",900),ambGain(.25)]);s.start();s2.start();src.push(s,s2);iv=setInterval(function(){if(Math.random()<.45)ambBlip(out,1700+Math.random()*1600,.05,.012)},300)}
+ else if(k==="cafe"){var c=ambSrc("brown");ambChain(c,out,[ambFilt("lowpass",650),ambGain(.32)]);var m=ambSrc("white"),mg=ambGain(.03),lfo=actx.createOscillator(),lg=ambGain(.02);lfo.frequency.value=.23;lfo.connect(lg);lg.connect(mg.gain);ambChain(m,out,[ambFilt("bandpass",520,.9),mg]);c.start();m.start();lfo.start();src.push(c,m,lfo);iv=setInterval(function(){if(Math.random()<.22){var f=2300+Math.random()*1500;ambBlip(out,f,.3,.02,"triangle");setTimeout(function(){if(amb)ambBlip(out,f*1.18,.25,.014,"triangle")},90)}},1000)}
+ else{var l=ambSrc("brown");ambChain(l,out,[ambFilt("lowpass",420),ambGain(.16)]);l.start();src.push(l);iv=setInterval(function(){if(Math.random()<.06)ambBurst(out,2600,.4,.05)},1000)}
+ amb={k:k,out:out,src:src,iv:iv,preview:!!preview}}catch(e){amb=null}}
+setInterval(function(){var z=st.zg,want=z&&z.sndOn&&tm&&tm.mode==="focus"&&tm.run?z.sndOn:"";if(amb&&amb.preview)return;if(want&&(!amb||amb.k!==want))ambStart(want);else if(!want&&amb)ambStop()},1000);
+var dial1=dial;
+dial=function(sz,mode){var h=dial1(sz,mode),z=st.zg,S=z&&z.skinOn&&z.skins&&z.skins[z.skinOn]&&SKINS[z.skinOn];if(S)h=h.split("#e2553f").join(S[1]).split("#c4412e").join(S[2]).split("#d94b36").join(S[3]);return h};
+function sndRow(){var z=st.zg,ks=z&&z.snd?Object.keys(SNDN).filter(function(k){return z.snd[k]}):[];if(!ks.length)return "";
+ return '<div class="sndrow" role="group" aria-label="Focus sounds"><span>Sound:</span>'+[""].concat(ks).map(function(k){var on=(z.sndOn||"")===k;return '<button data-snd="'+k+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+(k?SNDN[k]:"Off")+'</button>'}).join("")+'</div>'}
+var timerHTML1=timerHTML;
+timerHTML=function(){var h=timerHTML1(),r=sndRow();if(r&&h.indexOf('<div class="tstats">')>0)h=h.replace('<div class="tstats">',r+'<div class="tstats">');return h};
+var fsHTML1=fsHTML;
+fsHTML=function(){var h=fsHTML1(),r=sndRow(),i=h.indexOf('<div class="tctl">');if(r&&i>0){var j=h.indexOf('</div>',i)+6;h=h.slice(0,j)+r+h.slice(j)}return h};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-snd]");if(!b)return;e.stopPropagation();var z=ghState(),k=b.dataset.snd;if(k&&!z.snd[k])return;z.sndOn=k;unlockAudio();save(300);render()},true);
+/* --- streak keeps a day off --- */
+function streak(){var n=0,d=new Date(),L=st.log||{},O=st.dayoff||{};function did(x){var o=L[dkey(x)]||{};for(var k in o)if(o[k]>0)return true;return false}function has(x){return did(x)||!!O[dkey(x)]}
+ if(!has(d))d.setDate(d.getDate()-1);while(has(d)){if(did(d))n++;d.setDate(d.getDate()-1)}return n}
+/* --- the park, bigger and editable --- */
+var PCAP=30,pkEdit=false,pkSel=null,pkDrag=null;
+var PL={sunflower:"sunflowers",tulip:"tulips",daisy:"daisies",cactus:"cacti",strawberry:"strawberry plants",mushroom:"mushrooms",lavender:"lavender plants",rose:"roses",lotus:"lotuses",bonsai:"bonsai trees",pumpkin:"pumpkins",lemon:"lemon trees",moonflower:"moonflowers",flytrap:"Venus flytraps",rainbow:"rainbow roses",exam:"exam blooms",cherry:"cherry blossoms",lily:"lilies"};
+function pkArt(it){var a='',y=ACC_Y[it.t]||4;if(it.a==="hat")a='<g transform="translate(30 '+(y+2.2)+') scale(.27) translate(-30 -44)">'+ICO.hat.replace(/^<svg[^>]*>|<\/svg>$/g,"")+'</g>';if(it.a==="bow")a='<g transform="translate(36 '+(y+3)+') scale(.2) translate(-30 -30)">'+ICO.bow.replace(/^<svg[^>]*>|<\/svg>$/g,"")+'</g>';
+ return '<svg viewBox="0 0 60 60" aria-hidden="true">'+GHP[GHI[it.t]][4]()+a+'</svg>'}
+function pkMeadow(z){var G=Math.max(1,Math.ceil(z.park.length/PCAP));return {G:G,v:pkView<0||pkView>=G?G-1:pkView}}
+function parkHTML(z){var M=pkMeadow(z),G=M.G,v=M.v,items=z.park.slice(v*PCAP,v*PCAP+PCAP),pos=pkPlace(items.length,v),now=Date.now(),wide=window.innerWidth<600,objs=[];
+ items.forEach(function(it,i){var gi=v*PCAP+i;objs.push({k:"p",i:gi,x:it.x!=null?it.x:pos[i].x,y:it.y!=null?it.y:pos[i].y,it:it})});
+ z.decor.forEach(function(d,j){if(d.m===v)objs.push({k:"d",i:j,x:d.x,y:d.y,it:d})});
+ if(pkSel&&!objs.some(function(o){return o.k===pkSel.k&&o.i===pkSel.i}))pkSel=null;
+ objs.sort(function(a,b){return a.y-b.y});
+ var night=document.body.classList.contains("night"),h='<div class="park'+(pkEdit?" edit":"")+(z.wxOn?" wx-"+z.wxOn:"")+'">'+pkBg();
+ if(z.wxOn==="sunset")h+='<div class="wxl sunset"></div>';
+ objs.forEach(function(o){var sc=Math.max(.55,.65+(o.y-.6)/.36*.55),st2='left:'+(o.x*100).toFixed(2)+'%;top:'+(o.y*100).toFixed(2)+'%;z-index:'+Math.round(o.y*100),sel=pkSel&&pkSel.k===o.k&&pkSel.i===o.i;
+  if(o.k==="p"){var it=o.it,P=GHP[GHI[it.t]],w=((wide?17:12.5)*sc).toFixed(2),dd=it.d?dShort(it.d):"",lab=esc(P[1]+(dd?", planted "+dd:"")+(it.a?", wearing a "+it.a:"")),say=!pkEdit&&pkSay&&pkSay.i===o.i&&now-pkSay.t<2600;
+   h+='<button class="pk'+(say?" hop":"")+(say&&it.t==="flytrap"?" snap":"")+(o.i===pkNew?" new":"")+(sel?" sel":"")+'" data-gh="'+(pkEdit?"pke":"pk")+'" data-pk="p" data-k="'+o.i+'" style="'+st2+';width:'+w+'%;--d:-'+((o.i*1.37)%4.5).toFixed(2)+'s" aria-label="'+lab+'"'+(pkEdit?' aria-pressed="'+!!sel+'"':'')+' title="'+lab+'">'+(say?'<span class="say">'+esc(pkSay.s)+'</span>':'')+pkArt(it)+'</button>'}
+  else{var D=DEC[o.it.k],w2=((wide?17:12.5)*sc*D.s).toFixed(2);
+   if(pkEdit)h+='<button class="pk'+(sel?" sel":"")+'" data-gh="pke" data-pk="d" data-k="'+o.i+'" style="'+st2+';width:'+w2+'%" aria-label="'+D.n+'" aria-pressed="'+!!sel+'" title="'+D.n+'">'+sv(D.svg)+'</button>';
+   else h+='<div class="pk pdc" style="'+st2+';width:'+w2+'%">'+sv(D.svg)+'</div>'}});
+ var ts=now/1000;
+ z.pets.forEach(function(k,j){var top=61+j*5;h+='<div class="pet" style="top:'+top+'%;z-index:'+top+';animation-delay:-'+((ts+j*17)%46).toFixed(1)+'s">'+sv(PETS[k].svg,"0 0 60 44")+'</div>'});
+ if(z.amb.bfly)["","b2","b3"].forEach(function(c,j){h+='<div class="bfly '+c+'" style="animation-delay:-'+((ts+j*7)%22).toFixed(1)+'s">'+ICO.bfly+'</div>'});
+ if(z.amb.ffly&&(night||z.wxOn==="sunset")){var r=zRand(777);for(var f=0;f<14;f++)h+='<span class="ffl" style="left:'+(5+r()*90).toFixed(1)+'%;top:'+(52+r()*44).toFixed(1)+'%;animation-delay:-'+(r()*3).toFixed(2)+'s"></span>'}
+ if(z.wxOn==="rain"||z.wxOn==="snow"){var r2=zRand(z.wxOn==="rain"?31:57),n=z.wxOn==="rain"?55:40;h+='<div class="wxl '+z.wxOn+'">';for(var q=0;q<n;q++)h+='<i style="left:'+(r2()*100).toFixed(1)+'%;animation-delay:-'+(r2()*(z.wxOn==="rain"?.75:8)).toFixed(2)+'s'+(z.wxOn==="snow"?';animation-duration:'+(6+r2()*5).toFixed(1)+'s':'')+'"></i>';h+='</div>'}
+ if(!z.park.length&&!z.decor.length)h+='<div class="pempty">The park is waiting for its first plant. When something is fully grown, choose Plant in the park and it will live here for good.</div>';
+ h+='</div><div class="pkbar">'+(G>1?'<button class="btn alt" data-gh="pkprev"'+(v===0?" disabled":"")+' aria-label="Previous meadow">&lsaquo;</button><span class="znav">Meadow '+(v+1)+' of '+G+'</span><button class="btn alt" data-gh="pknext"'+(v===G-1?" disabled":"")+' aria-label="Next meadow">&rsaquo;</button>':'<span class="znav">'+z.park.length+' plant'+(z.park.length===1?"":"s")+' living here</span>')+'<span class="sp"></span>';
+ var wk=Object.keys(WXN).filter(function(k){return z.wx[k]});
+ if(wk.length)h+='<span class="pkwx" role="group" aria-label="Weather">'+[""].concat(wk).map(function(k){var on=(z.wxOn||"")===k;return '<button data-gh="wx" data-w="'+k+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+(k?WXN[k]:"Clear")+'</button>'}).join("")+'</span>';
+ h+='<button class="btn'+(pkEdit?"":" alt")+'" data-gh="pkedit" aria-pressed="'+pkEdit+'">'+(pkEdit?"Done":"Edit park")+'</button></div>';
+ if(pkEdit){var t='<div class="pktools">';
+  if(pkSel&&pkSel.k==="p"){var it2=z.park[pkSel.i];t+='<b>'+esc(GHP[GHI[it2.t]][1])+'</b>';["hat","bow"].forEach(function(k){var n=z.inv[k]||0;t+='<button class="btn" data-gh="acc" data-a="'+k+'"'+(n?"":" disabled")+'>Give it a '+k+' ('+n+' left)</button>'});if(it2.a)t+='<button class="btn alt" data-gh="accoff">Take off the '+it2.a+'</button>'}
+  else if(pkSel&&pkSel.k==="d")t+='<b>'+DEC[z.decor[pkSel.i].k].n+'</b><button class="btn alt" data-gh="putaway">Put it away</button>';
+  else t+='<span>Drag anything to move it. Tap a plant to give it a hat or a bow.'+(!z.inv.hat&&!z.inv.bow&&!z.inv.lantern&&!z.inv.swing&&!z.inv.fountain?' Hats, bows and decorations come from the Shop.':'')+'</span>';
+  var di=Object.keys(DEC).filter(function(k){return z.inv[k]});if(di.length){t+='<span class="sp"></span>';di.forEach(function(k){t+='<button class="btn" data-gh="place" data-d="'+k+'">Place a '+DEC[k].n.toLowerCase()+' ('+z.inv[k]+')</button>'})}
+  h+=t+'</div>'}
+ else{h+='<div class="pkcount">Tap a plant to say hello.</div>';
+  if(z.park.length){var c={};z.park.forEach(function(it){c[it.t]=(c[it.t]||0)+1});h+='<div class="pkcount">'+Object.keys(c).sort(function(a,b){return GHI[a]-GHI[b]}).map(function(k){return c[k]+" "+(c[k]>1?PL[k]:pnm(k))}).join(", ")+(G>1?". Each meadow holds "+PCAP+" plants.":"")+'</div>'}}
+ return h}
+/* dragging in Edit park */
+document.addEventListener("pointerdown",function(e){if(page!=="zen"||!pkEdit||e.button>0)return;var b=e.target.closest&&e.target.closest(".park.edit [data-gh=pke]");if(!b)return;e.preventDefault();var park=b.closest(".park"),r=park.getBoundingClientRect(),lx=parseFloat(b.style.left)/100,ly=parseFloat(b.style.top)/100;
+ pkDrag={b:b,k:b.dataset.pk,i:+b.dataset.k,r:r,sx:e.clientX,sy:e.clientY,ox:lx-(e.clientX-r.left)/r.width,oy:ly-(e.clientY-r.top)/r.height,moved:false,x:lx,y:ly};try{b.setPointerCapture(e.pointerId)}catch(_){}},true);
+document.addEventListener("pointermove",function(e){var d=pkDrag;if(!d)return;if(!d.moved&&Math.abs(e.clientX-d.sx)+Math.abs(e.clientY-d.sy)<6)return;d.moved=true;d.b.classList.add("drag");
+ d.x=cl((e.clientX-d.r.left)/d.r.width+d.ox,.03,.97);d.y=cl((e.clientY-d.r.top)/d.r.height+d.oy,.56,.98);d.b.style.left=(d.x*100)+"%";d.b.style.top=(d.y*100)+"%"},true);
+function pkEnd(e){var d=pkDrag;if(!d)return;pkDrag=null;var z=ghState();
+ if(d.moved){var o=d.k==="p"?z.park[d.i]:z.decor[d.i];if(o){o.x=+d.x.toFixed(4);o.y=+d.y.toFixed(4)}pkSel={k:d.k,i:d.i};save(300)}
+ else pkSel=pkSel&&pkSel.k===d.k&&pkSel.i===d.i?null:{k:d.k,i:d.i};
+ render();pkFocus()}
+document.addEventListener("pointerup",pkEnd,true);
+document.addEventListener("pointercancel",function(){if(pkDrag){pkDrag=null;render()}},true);
+function pkFocus(){if(!pkSel)return;var el=document.querySelector('.park.edit [data-pk="'+pkSel.k+'"][data-k="'+pkSel.i+'"]');if(el)try{el.focus({preventScroll:true})}catch(_){}}
+document.addEventListener("keydown",function(e){if(page!=="zen"||!pkEdit||!pkSel)return;var dx={ArrowLeft:-1,ArrowRight:1}[e.key]||0,dy={ArrowUp:-1,ArrowDown:1}[e.key]||0;if(!dx&&!dy)return;if(!(e.target.closest&&e.target.closest(".park")))return;e.preventDefault();var z=ghState(),o=pkSel.k==="p"?z.park[pkSel.i]:z.decor[pkSel.i];if(!o)return;
+ if(pkSel.k==="p"&&o.x==null){var M=pkMeadow(z),pp=pkPlace(Math.min(PCAP,z.park.length-M.v*PCAP),M.v)[pkSel.i-M.v*PCAP];o.x=pp.x;o.y=pp.y}
+ o.x=cl(o.x+dx*.01,.03,.97);o.y=cl(o.y+dy*.01,.56,.98);save(300);render();pkFocus()});
+/* zen garden page: shop tab, boosts, water all */
+var zenPage2=zenPage;
+zenPage=function(){var z=ghState(),h=zenPage2(),now=Date.now();
+ if(ghTab==="shop"){var i=h.indexOf('<div class="gh ghshop">');if(i>0)h=h.slice(0,i)+shopHTML(z)+'</div>'}
+ else if(ghTab==="gh"){var ch='';if(z.fert>0)ch+='<span class="gc boost">Fertiliser: '+hm(Math.ceil(z.fert))+' of 2x growth left</span>';if(z.focus>0)ch+='<span class="gc boost">Focus food'+(z.focus>1?" x"+z.focus:"")+': ready for your next 45-minute session</span>';
+  if(z.can){var n=z.pots.filter(function(p,j){return p&&j<z.open&&(!p.w||now-p.w>=GH_WATER)&&p.g<ghNeed(p.t)}).length;ch+='<button class="btn" data-gh="waterall"'+(n?"":" disabled")+'>'+(n?"Water all ("+n+")":"All watered")+'</button>'}
+  h=h.replace('<span class="sp"></span>',ch+'<span class="sp"></span>')}
+ return h};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gh]");if(!b||page!=="zen")return;var a=b.dataset.gh,z,now=Date.now();
+ if(a==="buy"){shopBuy(b.dataset.k);return}
+ if(a==="use"){var it=SHOPI[b.dataset.k];z=ghState();if(it&&it.toggle&&it.own(z)){it.toggle(z);save(300);render()}return}
+ if(a==="hear"){if(tm.run&&tm.mode==="focus"&&amb)return;ambStart(b.dataset.k,true);setTimeout(function(){if(amb&&amb.preview)ambStop()},5000);ptoast("Playing a 5-second sample.");return}
+ if(a==="waterall"){z=ghState();var c=0;z.pots.forEach(function(p,j){if(p&&j<z.open&&(!p.w||now-p.w>=GH_WATER)&&p.g<ghNeed(p.t)){p.w=now;p.g=Math.min(ghNeed(p.t),p.g+10);ghFx[j]={k:"water",t:now};c++}});if(c){save(300);render();ptoast("Watered "+c+" plant"+(c>1?"s":"")+".")}return}
+ if(a==="cpsend"){z=ghState();var cp=z.cp[+b.dataset.i];if(!cp)return;var txt="Hi Agam! I bought a reward in my study tracker: "+REAL[cp.k][0]+". Coupon code "+cp.code+".";
+  if(navigator.share)navigator.share({text:txt}).catch(function(){});else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){ptoast("Copied. Paste it in a message to Agam.")},function(){cpShow(txt)});else cpShow(txt);return}
+ if(a==="cpgot"){z=ghState();var cg=z.cp[+b.dataset.i];if(cg&&!cg.got){cg.got=dkey();save(300);render();ptoast("Enjoy your "+REAL[cg.k][0].toLowerCase()+"!")}return}
+ if(a==="cpuse"){z=ghState();var cu=z.cp[+b.dataset.i];if(cu&&!cu.used){cu.used=dkey();st.dayoff=st.dayoff||{};st.dayoff[dkey()]=1;save(300);render();ptoast("Today is your day off. Your streak is safe.")}return}
+ if(a==="pkedit"){pkEdit=!pkEdit;pkSel=null;pkSay=null;render();return}
+ if(a==="wx"){z=ghState();var w=b.dataset.w;if(!w||z.wx[w]){z.wxOn=w;save(300);render()}return}
+ if(a==="pke"){if(e.detail===0){var k2=b.dataset.pk,i2=+b.dataset.k;pkSel=pkSel&&pkSel.k===k2&&pkSel.i===i2?null:{k:k2,i:i2};render();pkFocus()}return}
+ if(a==="acc"){z=ghState();var k=b.dataset.a,pl=pkSel&&pkSel.k==="p"&&z.park[pkSel.i];if(pl&&z.inv[k]>0){if(pl.a)z.inv[pl.a]=(z.inv[pl.a]||0)+1;pl.a=k;z.inv[k]--;save(300);render();pkFocus()}return}
+ if(a==="accoff"){z=ghState();var pl2=pkSel&&pkSel.k==="p"&&z.park[pkSel.i];if(pl2&&pl2.a){z.inv[pl2.a]=(z.inv[pl2.a]||0)+1;delete pl2.a;save(300);render();pkFocus()}return}
+ if(a==="place"){z=ghState();var dk=b.dataset.d;if(z.inv[dk]>0){z.inv[dk]--;z.decor.push({k:dk,x:+(.42+Math.random()*.16).toFixed(3),y:.82,m:pkMeadow(z).v});pkSel={k:"d",i:z.decor.length-1};save(300);render();ptoast("Drag the "+DEC[dk].n.toLowerCase()+" to where you want it.")}return}
+ if(a==="putaway"){z=ghState();var dd=pkSel&&pkSel.k==="d"&&z.decor[pkSel.i];if(dd){z.decor.splice(pkSel.i,1);z.inv[dd.k]=(z.inv[dd.k]||0)+1;pkSel=null;save(300);render()}return}
+ if(a==="tab"){pkEdit=false;pkSel=null}},true);
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
