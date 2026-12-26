@@ -1070,6 +1070,49 @@ body.night .ctab2,body.night .dl2:not(.past),body.night .wd.on,body.night .wd.on
 .seedlist button span{color:var(--soft)}
 @media(max-width:900px){.ghgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ghgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.gh{padding:14px 10px 12px}}
+
+/* ===== v5.5 park, gift basket, sorry note ===== */
+.ghready .btn{display:block;width:100%;margin:4px 0 0}
+.ghi .btn+.btn{margin-left:0}
+.gift{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:var(--paper)}
+.gift h3{margin:0 0 2px;font:700 15px "Courier Prime",monospace}
+.gift p{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.giftrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.giftrow .gi{border:2px solid #8a6a3e;border-radius:8px;background:repeating-linear-gradient(0deg,#e8d09a 0 15px,#d7b97c 15px 17px);padding:6px 6px 8px;text-align:center;font:12px "Courier Prime",monospace;color:#3d2a1a}
+.giftrow .gi svg{width:76px;height:76px;display:block;margin:0 auto}
+.giftrow .gi b{display:block;font-size:13px;margin-bottom:4px}
+.giftrow .gi .btn{display:block;width:100%;margin-top:4px;padding:5px 6px;font-size:12px;min-height:30px}
+.park{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:3px 3px 0 var(--line);background:#9fd07f}
+.park>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.park .cl{animation:pkcloud 60s linear infinite}
+.park .cl2{animation-duration:90s}
+@keyframes pkcloud{from{transform:translateX(-260px)}to{transform:translateX(1860px)}}
+.pk{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;cursor:pointer}
+.pk svg{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:pksway 4.5s ease-in-out infinite;animation-delay:var(--d)}
+.pk .ey{transform-box:fill-box;transform-origin:center;animation:pkblink 5.5s infinite;animation-delay:var(--d)}
+.pk.hop svg{animation:pkhop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pksway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes pkblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes pkhop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-18%) scale(1.05,.95)}100%{transform:translateY(0) scale(1)}}
+.pk .say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:#fffdf6;border:2px solid var(--line);border-radius:10px;padding:4px 9px;font:700 12px "Courier Prime",monospace;color:#3d2a1a;box-shadow:2px 2px 0 var(--line);pointer-events:none;z-index:3}
+.pk .say:after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--line)}
+.pk.new svg{animation:pkpop 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pkpop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.park .pempty{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);max-width:70%;text-align:center;font:700 14px/1.5 "Courier Prime",monospace;color:#2f4f26;background:rgba(255,253,246,.85);border:2px solid var(--line);border-radius:10px;padding:10px 14px}
+.pkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.pkbar .sp{flex:1}
+.pkbar .znav{font:700 13px "Courier Prime",monospace;color:var(--ink)}
+.pkcount{font-size:12px;color:var(--soft);margin-top:8px}
+@media(prefers-reduced-motion:reduce){.park .cl,.pk svg,.pk .ey,.pk.hop svg,.pk.new svg{animation:none}}
+@media(max-width:600px){.park{aspect-ratio:4/3}}
+.sorry{text-align:center}
+.sorry .sbub{display:inline-block;font:700 26px "Courier Prime",monospace;color:#3d2a1a;background:#fffdf6;border:2px solid var(--line);border-radius:14px;padding:6px 18px;box-shadow:3px 3px 0 var(--line);position:relative;margin:4px 0 0}
+.sorry .sbub:after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--line)}
+.sorry svg{width:200px;height:auto;display:block;margin:6px auto 10px;animation:sqbob 1.1s ease-in-out infinite;transform-origin:50% 100%}
+.sorry .tear{animation:sqtear 1.6s ease-in infinite}
+@keyframes sqbob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(8px) scaleY(.95)}}
+@keyframes sqtear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sorry svg,.sorry .tear{animation:none}}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"topics":{},"updated":0,"cel":"random"}</script><script id="app-js">
 (function(){
 var SUBJ={p:{name:"Physics",units:[{n:"Physical World and Measurement",w:23/3,g:[["Units and Measurements",["Need for measurement and SI units","Base and derived units","Measuring length, mass and time","Errors in measurement","Significant figures","Dimensional formulae and analysis"]]]},
@@ -1752,6 +1795,7 @@ function subjLabel(){var k=lastSubj||subj;return (SUBJ[k]?SUBJ[k].name:"this").t
 
 /* ---------- Update log ---------- */
 var VERSIONS=[
+["5.5","26 Dec 2026","The park",["A new Park tab in the zen garden: an open park where grown plants can live forever","When a plant is fully grown, choose Plant in the park or Sell","A gift basket with four grown plants: a tulip, a cactus, a sunflower and a pumpkin","Every plant now has a cute face, and the ones in the park sway, blink and say hello when tapped"]],
 ["5.4","24 Dec 2026","The greenhouse",["The zen garden is now a greenhouse with 12 pots: 4 open to start, and more to unlock with coins","12 kinds of plant to grow, from sunflowers and tulips to bonsai, pumpkins and lemon trees","Water a plant, then study: every minute you study grows every watered plant","Every 90 minutes of study earns a seed packet. You start with a few to get going","Fully grown plants sell for coins. A Shop tab is coming soon"]],
 ["5.3","24 Dec 2026","Zen garden",["The garden now has its own page: open More, then Zen garden","Every 2 hours of study in a subject places something on the sand: stones for Physics, moss for Chemistry, little pines for Maths, stone lanterns for CS and cherry trees for English","Drag across the sand to rake it, or start over with Straight lines or Smooth sand","When a garden fills up with 24 pieces, a new one starts, and the old ones stay to look back at","The book is back to how it was, with the contract and postcard together under Extras"]],
 ["5.2","24 Dec 2026","Adu's garden",["A new plant grows for every 2 hours of study in a subject: sunflowers for Physics, tulips for Chemistry, tomato plants for Maths, cacti for CS and daisies for English","The garden is the last spread of the book, next to the daily postcard. The weekly contract now sits beside This week","A note pops up whenever something new grows"]],
@@ -2841,6 +2885,90 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   if(ghStage(p.g/need)>s0)setTimeout(function(){ghFx[i]={k:"grow",t:Date.now()};if(page==="zen")render()},900);return}
  if(a==="sell"&&p&&p.g>=ghNeed(p.t)){var pr=ghPrice(p.t),nm=GHP[GHI[p.t]][1];z.coins+=pr;z.sold[p.t]=(z.sold[p.t]||0)+1;z.pots[i]=null;save(300);render();ptoast("Sold a "+nm+" for "+pr+" coins.");return}
  if(a==="unlock"){var c=ghUnlockCost(z.open+1);if(z.coins>=c&&z.open<GH_N){z.coins-=c;z.open++;save(300);render();ptoast("A new pot is ready.")}return}});
+
+
+/* ==================== v5.5: the park, a gift basket, cute faces for every plant ==================== */
+function ghFace(x,y,s){s=s||1;return '<circle class="ey" cx="'+(x-3*s)+'" cy="'+y+'" r="'+(1.1*s)+'" fill="#4a2c1f"/><circle class="ey" cx="'+(x+3*s)+'" cy="'+y+'" r="'+(1.1*s)+'" fill="#4a2c1f"/><path d="M'+(x-2.2*s)+' '+(y+2.2*s)+'q'+(2.2*s)+' '+(2*s)+' '+(4.4*s)+' 0" stroke="#4a2c1f" stroke-width="'+(1.1*s)+'" fill="none" stroke-linecap="round"/><circle cx="'+(x-5*s)+'" cy="'+(y+2.2*s)+'" r="'+(1.3*s)+'" fill="#f39a8c" opacity=".55"/><circle cx="'+(x+5*s)+'" cy="'+(y+2.2*s)+'" r="'+(1.3*s)+'" fill="#f39a8c" opacity=".55"/>'}
+(function(){var add={strawberry:[30,37,.55],lavender:[30,40.2,.55],rose:[30,13.5,.8],bonsai:[38,15,.7],lemon:[30,19.5,.9]};
+ Object.keys(add).forEach(function(k){var P=GHP[GHI[k]],f=P[4],a=add[k];P[4]=function(){return f()+ghFace(a[0],a[1],a[2])}})})();
+var GIFT1=["tulip","cactus","sunflower","pumpkin"];
+var ghState0=ghState;
+ghState=function(){var z=ghState0();
+ if(!Array.isArray(z.held))z.held=[];z.held=z.held.filter(function(h){return h&&typeof h==="object"&&GHI[h.t]!=null}).map(function(h){return {t:h.t}});
+ if(!Array.isArray(z.park))z.park=[];z.park=z.park.filter(function(h){return h&&typeof h==="object"&&GHI[h.t]!=null}).map(function(h){return {t:h.t,d:typeof h.d==="string"&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(h.d)?h.d:""}});
+ if(!z.gift1){z.gift1=1;GIFT1.forEach(function(t){z.held.push({t:t})});save(300)}
+ return z};
+function ghArtBare(t,sc){return '<svg viewBox="0 0 60 60" aria-hidden="true"><g transform="translate(30 43) scale('+(sc||1)+') translate(-30 -43)">'+GHP[GHI[t]][4]()+'</g></svg>'}
+/* the greenhouse slot: a ready plant can be sold or moved to the park */
+var ghSlot0=ghSlot;
+ghSlot=function(z,i,now){var h=ghSlot0(z,i,now),p=z.pots[i];
+ if(p&&p.g>=ghNeed(p.t)){h=h.replace('<div class="ghi">','<div class="ghi ghready">').replace('<button class="btn" data-gh="sell" data-i="'+i+'">Sell for '+ghPrice(p.t)+' coins</button>','<button class="btn" data-gh="park" data-i="'+i+'">Plant in the park</button><button class="btn alt" data-gh="sell" data-i="'+i+'">Sell for '+ghPrice(p.t)+' coins</button>')}
+ return h};
+function giftHTML(z){if(!z.held.length)return '';
+ var h='<div class="gift"><h3>A gift for you</h3><p>'+(z.held.length===1?'This plant is':'These plants are')+' already grown. Give each one a home in the park, or sell it for coins.</p><div class="giftrow">';
+ z.held.forEach(function(g,j){var P=GHP[GHI[g.t]];h+='<div class="gi">'+ghArtBare(g.t,.95)+'<b>'+esc(P[1])+'</b><button class="btn" data-gh="hpark" data-j="'+j+'">Plant in the park</button><button class="btn alt" data-gh="hsell" data-j="'+j+'">Sell for '+ghPrice(g.t)+' coins</button></div>'});
+ return h+'</div></div>'}
+/* the park */
+var PCAP=24,pkView=-1,pkSay=null,pkNew=-1;
+function pkPathX(y){return .5+.07*Math.sin((y-.53)/.47*Math.PI*1.1)}
+function pkPathW(y){return .012+.085*(y-.53)/.47}
+function pkBg(){var L=[],R=[];for(var k=0;k<=24;k++){var y=.53+.47*k/24,x=pkPathX(y),w=pkPathW(y);L.push(((x-w)*1600).toFixed(0)+","+(y*900).toFixed(0));R.unshift(((x+w)*1600).toFixed(0)+","+(y*900).toFixed(0))}
+ var dots='';var r=zRand(4242);for(var i=0;i<70;i++){var x=r()*1600,y=500+r()*400,c=["#fff6a8","#ffffff","#f7b3c2","#c9b6f0"][i%4];dots+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(3+r()*2).toFixed(1)+'" fill="'+c+'" opacity=".9"/>'}
+ return '<svg class="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="pksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#eef8fb"/></linearGradient><linearGradient id="pkgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6d487"/><stop offset="1" stop-color="#7fb862"/></linearGradient></defs>'
+ +'<rect width="1600" height="900" fill="url(#pksky)"/>'
+ +'<g transform="translate(1380 120)"><circle r="62" fill="#ffe08a" stroke="#e0b445" stroke-width="5"/><circle class="ey" cx="-18" cy="-6" r="6" fill="#6b4a1e"/><circle class="ey" cx="18" cy="-6" r="6" fill="#6b4a1e"/><path d="M-14 14q14 14 28 0" stroke="#6b4a1e" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-32" cy="14" r="8" fill="#f7a58c" opacity=".6"/><circle cx="32" cy="14" r="8" fill="#f7a58c" opacity=".6"/></g>'
+ +'<g class="cl"><g fill="#fff" opacity=".95"><ellipse cx="200" cy="140" rx="70" ry="30"/><ellipse cx="250" cy="120" rx="55" ry="34"/><ellipse cx="300" cy="145" rx="60" ry="26"/></g></g>'
+ +'<g class="cl cl2" style="animation-delay:-40s"><g fill="#fff" opacity=".9"><ellipse cx="700" cy="90" rx="60" ry="24"/><ellipse cx="745" cy="74" rx="46" ry="28"/><ellipse cx="790" cy="94" rx="50" ry="22"/></g></g>'
+ +'<path d="M0 470C200 380 420 400 620 450S1000 390 1200 430 1500 400 1600 420V900H0z" fill="#b9dca0"/>'
+ +'<path d="M0 520C260 460 520 500 800 480S1300 450 1600 500V900H0z" fill="url(#pkgr)"/>'
+ +'<g stroke="#9a7348" stroke-width="6" stroke-linecap="round"><path d="M40 505H560M1040 495H1560"/><path d="M40 488H560M1040 478H1560" stroke-width="5"/></g><g fill="#b88a58" stroke="#7a5532" stroke-width="3">'+[60,140,220,300,380,460,540,1060,1140,1220,1300,1380,1460,1540].map(function(x){return '<rect x="'+(x-7)+'" y="'+(x<800?468:458)+'" width="14" height="46" rx="3"/>'}).join('')+'</g>'
+ +'<polygon points="'+L.concat(R).join(" ")+'" fill="#efdcb2" stroke="#d5bd88" stroke-width="3"/>'
+ +dots
+ +'<ellipse cx="300" cy="700" rx="170" ry="55" fill="#8fd0e8" stroke="#5aa6c4" stroke-width="5"/><ellipse cx="270" cy="690" rx="70" ry="14" fill="#c4e9f5" opacity=".7"/><g fill="#6aa35a" stroke="#3f6e34" stroke-width="3"><path d="M360 712a22 10 0 1 0 1 0z"/><path d="M210 715a18 8 0 1 0 1 0z"/></g><circle cx="368" cy="704" r="7" fill="#f7b3c2" stroke="#c97c8e" stroke-width="2"/>'
+ +'<g transform="translate(1200 560)"><rect x="-70" y="-30" width="140" height="12" rx="4" fill="#b88a58" stroke="#7a5532" stroke-width="3"/><rect x="-70" y="-52" width="140" height="12" rx="4" fill="#b88a58" stroke="#7a5532" stroke-width="3"/><rect x="-62" y="-18" width="10" height="30" fill="#7a5532"/><rect x="52" y="-18" width="10" height="30" fill="#7a5532"/></g>'
+ +'</svg>'}
+function pkOk(x,y){if(Math.abs(x-pkPathX(y))<pkPathW(y)+.035)return false;var dx=(x-.1875)/.135,dy=(y-.778)/.095;if(dx*dx+dy*dy<1)return false;if(Math.abs(x-.75)<.065&&y>.56&&y<.66)return false;return true}
+function pkPlace(n,pg){var out=[];for(var i=0;i<n;i++){var r=zRand(pg*7919+i*104729+99),best=null,bd=-1;
+  for(var t=0;t<120;t++){var x=.05+r()*.9,y=.6+r()*.36;if(!pkOk(x,y))continue;var md=9;out.forEach(function(o){var dx=(o.x-x)*1.78,dy=(o.y-y)*1.0,d=Math.sqrt(dx*dx+dy*dy);if(d<md)md=d});if(md>.13){best={x:x,y:y};break}if(md>bd){bd=md;best={x:x,y:y}}}
+  out.push(best||{x:.1+.8*r(),y:.9})}return out}
+var PK_SAY=["Hi Adu!","You're doing great.","I love it here.","Proud of you!","Keep going!","Drink some water too.","The sun is nice today.","One more chapter?","Good job today.","We're cheering for you!"];
+function parkHTML(z){var all=z.park,G=Math.max(1,Math.ceil(all.length/PCAP)),v=pkView<0||pkView>=G?G-1:pkView,items=all.slice(v*PCAP,v*PCAP+PCAP),pos=pkPlace(items.length,v),now=Date.now();
+ var h='<div class="park">'+pkBg(),order=items.map(function(it,i){return i}).sort(function(a,b){return pos[a].y-pos[b].y});
+ order.forEach(function(i){var it=items[i],p=pos[i],gi=v*PCAP+i,sc=.65+(p.y-.6)/.36*.55,w=((window.innerWidth<600?17:12.5)*sc).toFixed(2),P=GHP[GHI[it.t]],dd=it.d?new Date(it.d.replace(/-/g,"/")):null,say=pkSay&&pkSay.i===gi&&now-pkSay.t<2600;
+  h+='<button class="pk'+(say?" hop":"")+(gi===pkNew?" new":"")+'" data-gh="pk" data-k="'+gi+'" style="left:'+(p.x*100).toFixed(2)+'%;top:'+(p.y*100).toFixed(2)+'%;width:'+w+'%;--d:-'+((gi*1.37)%4.5).toFixed(2)+'s;z-index:'+Math.round(p.y*100)+'" aria-label="'+esc(P[1]+(dd?", planted "+dd.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""))+'" title="'+esc(P[1]+(dd?", planted "+dd.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):""))+'">'+(say?'<span class="say">'+esc(pkSay.s)+'</span>':'')+ghArtBare(it.t)+'</button>'});
+ if(!all.length)h+='<div class="pempty">The park is waiting for its first plant. When something is fully grown, choose Plant in the park and it will live here for good.</div>';
+ h+='</div><div class="pkbar">'+(G>1?'<button class="btn alt" data-gh="pkprev"'+(v===0?" disabled":"")+' aria-label="Previous meadow">&lsaquo;</button><span class="znav">Meadow '+(v+1)+' of '+G+'</span><button class="btn alt" data-gh="pknext"'+(v===G-1?" disabled":"")+' aria-label="Next meadow">&rsaquo;</button>':'<span class="znav">'+all.length+' plant'+(all.length===1?"":"s")+' living here</span>')+'<span class="sp"></span><span class="pkcount">Tap a plant to say hello.</span></div>';
+ if(all.length){var c={},PL={sunflower:"sunflowers",tulip:"tulips",daisy:"daisies",cactus:"cacti",strawberry:"strawberry plants",mushroom:"mushrooms",lavender:"lavender plants",rose:"roses",lotus:"lotuses",bonsai:"bonsai trees",pumpkin:"pumpkins",lemon:"lemon trees"};all.forEach(function(it){c[it.t]=(c[it.t]||0)+1});h+='<div class="pkcount">'+Object.keys(c).sort(function(a,b){return GHI[a]-GHI[b]}).map(function(k){var one=GHP[GHI[k]][1].toLowerCase();return c[k]+" "+(c[k]>1?(PL[k]||one+"s"):one)}).join(", ")+(G>1?". Each meadow holds "+PCAP+" plants.":"")+'</div>'}
+ return h}
+var zenPage0=zenPage;
+zenPage=function(){var z=ghState(),h=zenPage0();
+ var ks=h.indexOf('data-t="shop"'),bs=h.lastIndexOf('<button',ks);if(ks>0&&bs>0)h=h.slice(0,bs)+'<button role="tab" aria-selected="'+(ghTab==="park")+'" class="'+(ghTab==="park"?"on":"")+'" data-gh="tab" data-t="park">Park</button>'+h.slice(bs);
+ if(ghTab==="park"){var i=h.indexOf('<span class="gnote">'),j=h.lastIndexOf('</div></div></div>');if(i>0&&j>i)h=h.slice(0,i)+'<span class="gnote">Plants you move here stay in the park forever.</span></div>'+parkHTML(z)+'</div>'}
+ else if(ghTab==="gh"){h=h.replace('<div class="gh"><div class="ghgrid">',giftHTML(z)+'<div class="gh"><div class="ghgrid">')}
+ return h};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gh]");if(!b||page!=="zen")return;var a=b.dataset.gh,z=ghState(),now=Date.now();
+ if(a==="tab"&&b.dataset.t==="park"){e.stopImmediatePropagation();ghTab="park";render();return}
+ if(a==="park"){var i=+b.dataset.i,p=z.pots[i];if(p&&p.g>=ghNeed(p.t)){z.park.push({t:p.t,d:dkey()});z.pots[i]=null;pkNew=z.park.length-1;pkView=-1;save(300);render();ptoast("Your "+GHP[GHI[p.t]][1]+" now lives in the park.");setTimeout(function(){pkNew=-1},1500)}return}
+ if(a==="hpark"||a==="hsell"){var j=+b.dataset.j,g=z.held[j];if(!g)return;z.held.splice(j,1);
+  if(a==="hpark"){z.park.push({t:g.t,d:dkey()});pkNew=z.park.length-1;pkView=-1;ptoast("Your "+GHP[GHI[g.t]][1]+" now lives in the park.");setTimeout(function(){pkNew=-1},1500)}
+  else{var pr=ghPrice(g.t);z.coins+=pr;z.sold[g.t]=(z.sold[g.t]||0)+1;ptoast("Sold a "+GHP[GHI[g.t]][1]+" for "+pr+" coins.")}save(300);render();return}
+ if(a==="pk"){var k=+b.dataset.k;pkSay={i:k,s:pick(PK_SAY),t:now};render();setTimeout(function(){if(pkSay&&pkSay.i===k&&page==="zen"&&Date.now()-pkSay.t>=2500){pkSay=null;render()}},2700);return}
+ if(a==="pkprev"||a==="pknext"){var G=Math.max(1,Math.ceil(z.park.length/PCAP)),v=pkView<0?G-1:pkView;pkView=Math.max(0,Math.min(G-1,v+(a==="pknext"?1:-1)));if(pkView===G-1)pkView=-1;render();return}},true);
+/* a one-time sorry from the tomato */
+var SORRY_ID="sorry-2026-12-26";
+var SORRY_SVG='<svg viewBox="0 0 220 230" aria-hidden="true"><ellipse cx="110" cy="222" rx="58" ry="7" fill="rgba(80,40,30,.15)"/><path d="M84 205l-6 14M136 205l6 14" stroke="#6e3627" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="132" r="76" fill="#e5533d" stroke="#6e3627" stroke-width="5"/><ellipse cx="80" cy="98" rx="18" ry="11" fill="#f28a76" opacity=".7" transform="rotate(-25 80 98)"/><path d="M110 60l-12-16 14 6 10-14 2 16 18-4-14 12" fill="#6aa35a" stroke="#3f6e34" stroke-width="4" stroke-linejoin="round"/><path d="M110 60v-14" stroke="#3f6e34" stroke-width="5" stroke-linecap="round"/>'
+ +'<path d="M72 112q10-10 22-4M148 112q-10-10-22-4" stroke="#4a2c1f" stroke-width="4" fill="none" stroke-linecap="round"/>'
+ +'<path d="M78 128q8 7 16 0M126 128q8 7 16 0" stroke="#4a2c1f" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+ +'<path d="M98 160q12-9 24 0" stroke="#4a2c1f" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="70" cy="148" r="10" fill="#f7a58c" opacity=".7"/><circle cx="150" cy="148" r="10" fill="#f7a58c" opacity=".7"/>'
+ +'<path class="tear" d="M80 138q-5 8 0 11 5-3 0-11z" fill="#8fd0e8" stroke="#4f97b8" stroke-width="1.5"/><path class="tear" style="animation-delay:.8s" d="M140 138q-5 8 0 11 5-3 0-11z" fill="#8fd0e8" stroke="#4f97b8" stroke-width="1.5"/>'
+ +'<path d="M44 168Q70 205 110 184Q150 205 176 168" stroke="none" fill="none"/>'
+ +'<path d="M52 170Q90 214 152 118L166 104" stroke="#6e3627" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M168 170Q130 214 68 118L54 104" stroke="#6e3627" stroke-width="7" fill="none" stroke-linecap="round"/>'
+ +'<circle cx="168" cy="102" r="11" fill="#f08a77" stroke="#6e3627" stroke-width="4"/><circle cx="52" cy="102" r="11" fill="#f08a77" stroke="#6e3627" stroke-width="4"/>'
+ +'<path d="M182 70q6 10 0 14-6-4 0-14z" fill="#bfe3f5" stroke="#4f97b8" stroke-width="2"/></svg>';
+(function(){var seen=false;try{seen=localStorage.getItem("adu-sorry")===SORRY_ID}catch(e){}if(seen)return;
+ var t=setInterval(function(){if(holding||document.querySelector(".veil")||fsOn)return;clearInterval(t);try{localStorage.setItem("adu-sorry",SORRY_ID)}catch(e){}
+  var v=modal('<div class="sorry"><div class="sbub">Sorry!</div>'+SORRY_SVG+'<button class="btn" data-ok="1">It\'s okay</button></div>',"terms");
+  v.addEventListener("click",function(e){if(e.target.closest("[data-ok]")||e.target===v){v.remove();setTimeout(function(){ptoast("A gift is waiting for you in the zen garden: open More, then Zen garden.")},400)}})},800)})();
 
 render();
 try{var sy=sessionStorage.getItem("adu-scroll");if(sy){sessionStorage.removeItem("adu-scroll");window.scrollTo(0,+sy)}}catch(e){}
